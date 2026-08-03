@@ -1,13 +1,15 @@
 import { 
     registerSchema, 
     loginSchema,
-    updateProfileSchema
+    updateProfileSchema,
+    changePasswordSchema
 } from "../validators/auth.validator.js";
 import { 
     registerUser,
     loginUser,
     getUserProfile,
-    updateUserProfile
+    updateUserProfile,
+    changeUserPassword
 } from "../services/auth.service.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
@@ -116,7 +118,33 @@ export const updateProfile = asyncHandler(async (req, res) => {
 
 });
 
-// Keep the other functions as placeholders for now.
-export const changePassword = async (req, res) => {
-    res.json({ success: true, message: "Change password endpoint" });
-};
+export const changePassword = asyncHandler(async (req, res) => {
+
+    const { error } =
+        changePasswordSchema.validate(req.body);
+
+    if (error) {
+        throw new ApiError(
+            error.details[0].message,
+            400
+        );
+    }
+
+    const {
+        currentPassword,
+        newPassword
+    } = req.body;
+
+    await changeUserPassword(
+        req.user.id,
+        currentPassword,
+        newPassword
+    );
+
+    return ApiResponse.success(
+        res,
+        null,
+        "Password changed successfully."
+    );
+
+});

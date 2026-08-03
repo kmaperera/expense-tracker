@@ -124,3 +124,53 @@ export const updateUserProfile = async (
     return await getUserProfile(userId);
 
 };
+
+export const changeUserPassword = async (
+    userId,
+    currentPassword,
+    newPassword
+) => {
+
+    const [users] = await pool.query(
+        `
+        SELECT password
+        FROM users
+        WHERE id = ?
+        `,
+        [userId]
+    );
+
+    if (users.length === 0) {
+        throw new ApiError("User not found.", 404);
+    }
+
+    const user = users[0];
+
+    const isMatch = await bcrypt.compare(
+        currentPassword,
+        user.password
+    );
+
+    if (!isMatch) {
+        throw new ApiError(
+            "Current password is incorrect.",
+            400
+        );
+    }
+
+    const hashedPassword = await bcrypt.hash(
+        newPassword,
+        10
+    );
+
+    await pool.query(
+        `
+        UPDATE users
+        SET password = ?
+        WHERE id = ?
+        `,
+        [hashedPassword, userId]
+    );
+
+    return;
+};
