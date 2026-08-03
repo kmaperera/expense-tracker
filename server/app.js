@@ -1,15 +1,34 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import authRoutes from "./routes/auth.routes.js";
 import errorHandler from "./middleware/error.middleware.js";
 
 const app = express();
 
+// Security Headers
+app.use(helmet());
+
+// Rate Limiter
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 100,
+    message: {
+        success: false,
+        message: "Too many requests. Please try again later."
+    }
+});
+
+app.use(limiter);
+
+// Middleware
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
+// Health Check
 app.get("/", (req, res) => {
     res.json({
         success: true,
@@ -17,13 +36,18 @@ app.get("/", (req, res) => {
     });
 });
 
+// Routes
 app.use("/api/auth", authRoutes);
+
+// Invalid Routes
 app.use((req, res) => {
     return res.status(404).json({
         success: false,
         message: "Route not found."
     });
 });
+
+// Error Handler
 app.use(errorHandler);
 
 export default app;

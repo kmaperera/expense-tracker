@@ -13,72 +13,36 @@ import {
 } from "../services/auth.service.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
-import ApiError from "../utils/ApiError.js";
+import validate from "../utils/validate.js";
 
-export const register = async (req, res) => {
+export const register = asyncHandler(async (req, res) => {
 
-    try {
+    validate(registerSchema, req.body);
 
-        // Validate request
-        const { error } = registerSchema.validate(req.body);
+    const user = await registerUser(req.body);
 
-        if (error) {
-            return res.status(400).json({
-                success: false,
-                message: error.details[0].message
-            });
-        }
+    return ApiResponse.success(
+        res,
+        user,
+        "User registered successfully.",
+        201
+    );
 
-        const user = await registerUser(req.body);
+});
 
-        return res.status(201).json({
-            success: true,
-            message: "User registered successfully.",
-            data: user
-        });
+export const login = asyncHandler(async (req, res) => {
 
-    } catch (err) {
+    validate(loginSchema, req.body);
 
-        return res.status(400).json({
-            success: false,
-            message: err.message
-        });
+    const result = await loginUser(req.body);
 
-    }
+    return ApiResponse.success(
+        res,
+        result,
+        "Login successful."
+    );
 
-};
-
-export const login = async (req, res) => {
-
-    try {
-
-        const { error } = loginSchema.validate(req.body);
-
-        if (error) {
-            return res.status(400).json({
-                success: false,
-                message: error.details[0].message
-            });
-        }
-
-        const result = await loginUser(req.body);
-
-        return res.status(200).json({
-            success: true,
-            message: "Login successful.",
-            data: result
-        });
-
-    } catch (err) {
-
-        return res.status(401).json({
-            success: false,
-            message: err.message
-        });
-
-    }
-
-};
+});
 
 export const getProfile = asyncHandler(async (req, res) => {
 
@@ -94,15 +58,7 @@ export const getProfile = asyncHandler(async (req, res) => {
 
 export const updateProfile = asyncHandler(async (req, res) => {
 
-    const { error } =
-        updateProfileSchema.validate(req.body);
-
-    if (error) {
-        throw new ApiError(
-            error.details[0].message,
-            400
-        );
-    }
+    validate(updateProfileSchema, req.body);
 
     const profile =
         await updateUserProfile(
@@ -120,15 +76,7 @@ export const updateProfile = asyncHandler(async (req, res) => {
 
 export const changePassword = asyncHandler(async (req, res) => {
 
-    const { error } =
-        changePasswordSchema.validate(req.body);
-
-    if (error) {
-        throw new ApiError(
-            error.details[0].message,
-            400
-        );
-    }
+    validate(changePasswordSchema, req.body);
 
     const {
         currentPassword,
