@@ -5,6 +5,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import authRoutes from "./routes/auth.routes.js";
 import errorHandler from "./middleware/error.middleware.js";
+import categoryRoutes from "./routes/category.routes.js";
 
 const app = express();
 
@@ -49,5 +50,8 @@ app.use((req, res) => {
 
 // Error Handler
 app.use(errorHandler);
+
+// Category Routes
+app.use("/api/categories", categoryRoutes);
 
 export default app;

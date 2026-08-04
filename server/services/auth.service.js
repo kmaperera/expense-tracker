@@ -2,6 +2,7 @@ import pool from "../config/db.js";
 import bcrypt from "bcrypt";
 import { generateToken } from "../utils/jwt.js";
 import ApiError from "../utils/ApiError.js";
+import { createDefaultCategories } from "./category.service.js";
 
 export const registerUser = async ({ name, email, password }) => {
 
@@ -26,6 +27,8 @@ export const registerUser = async ({ name, email, password }) => {
         `,
         [name, email, hashedPassword]
     );
+
+    await createDefaultCategories(result.insertId);
 
     return {
         id: result.insertId,
