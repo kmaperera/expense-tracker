@@ -44,3 +44,29 @@ export const getUserCategories = async (userId) => {
     return categories;
 
 };
+
+export const getUserCategoriesByType = async (
+    userId,
+    type
+) => {
+
+    const [categories] = await pool.query(
+        `
+        SELECT
+            id,
+            name,
+            type,
+            is_system,
+            created_at,
+            updated_at
+        FROM categories
+        WHERE
+            user_id = ?
+            AND type = ?
+        ORDER BY name ASC
+        `,
+        [userId, type]
+    );
+
+    return categories;
+};

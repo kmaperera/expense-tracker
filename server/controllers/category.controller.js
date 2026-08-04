@@ -1,8 +1,10 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
-
+import { categoryTypeSchema } from "../validators/category.validator.js";
+import validate from "../utils/validate.js";
 import {
-    getUserCategories
+    getUserCategories,
+    getUserCategoriesByType
 } from "../services/category.service.js";
 
 export const getCategories = asyncHandler(async (req, res) => {
@@ -18,15 +20,20 @@ export const getCategories = asyncHandler(async (req, res) => {
 
 });
 
-// export const getCategoryType = asyncHandler(async (req, res) => {
+export const getCategoriesByType = asyncHandler(async (req, res) => {
 
-//     const categories =
-//         await getCategoriesByType(req.params.type);
+    validate(categoryTypeSchema, req.params);
 
-//     return ApiResponse.success(
-//         res,
-//         categories,
-//         "Categories retrieved successfully."
-//     );
+    const categories =
+        await getUserCategoriesByType(
+            req.user.id,
+            req.params.type
+        );
 
-// });
+    return ApiResponse.success(
+        res,
+        categories,
+        `${req.params.type} categories retrieved successfully.`
+    );
+
+});
