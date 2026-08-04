@@ -72,29 +72,12 @@ export const getUserCategoriesByType = async (
     return categories;
 };
 
-const categoryExists = async (userId, name, type) => {
-
-    const [rows] = await pool.query(
-        `
-        SELECT id
-        FROM categories
-        WHERE
-            user_id = ?
-            AND name = ?
-            AND type = ?
-        `,
-        [userId, name, type]
-    );
-
-    return rows.length > 0;
-};
-
 export const createCategory = async (
     userId,
     { name, type }
 ) => {
 
-    const exists = await categoryExists(
+    const exists = await categoryNameExists(
         userId,
         name,
         type
@@ -144,29 +127,13 @@ export const createCategory = async (
     return rows[0];
 };
 
-const getCategoryById = async (categoryId, userId) => {
-
-    const [rows] = await pool.query(
-        `
-        SELECT *
-        FROM categories
-        WHERE
-            id = ?
-            AND user_id = ?
-        `,
-        [categoryId, userId]
-    );
-
-    return rows[0];
-};
-
 export const updateCategory = async (
     categoryId,
     userId,
     { name }
 ) => {
 
-    const category = await getCategoryById(
+    const category = await findCategoryById(
         categoryId,
         userId
     );
@@ -178,26 +145,14 @@ export const updateCategory = async (
         );
     }
 
-    // Check duplicate name within the same type
-    const [duplicate] = await pool.query(
-        `
-        SELECT id
-        FROM categories
-        WHERE
-            user_id = ?
-            AND name = ?
-            AND type = ?
-            AND id <> ?
-        `,
-        [
-            userId,
-            name,
-            category.type,
-            categoryId
-        ]
+    const exists = await categoryNameExists(
+        userId,
+        name,
+        category.type,
+        categoryId
     );
 
-    if (duplicate.length > 0) {
+    if (exists) {
         throw new ApiError(
             "Category already exists.",
             400
@@ -217,9 +172,112 @@ export const updateCategory = async (
         ]
     );
 
-    return await getCategoryById(
+    return await findCategoryById(
         categoryId,
         userId
     );
 
+};
+
+const findCategoryById = async (categoryId, userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            user_id,
+            name,
+            type,
+            is_system,
+            created_at,
+            updated_at
+        FROM categories
+        WHERE
+            id = ?
+            AND user_id = ?
+        `,
+        [categoryId, userId]
+    );
+
+    return rows[0] || null;
+};
+
+const categoryNameExists = async (
+    userId,
+    name,
+    type,
+    excludeId = null
+) => {
+
+    let query = `
+        SELECT id
+        FROM categories
+        WHERE
+            user_id = ?
+            AND name = ?
+            AND type = ?
+    `;
+
+    const params = [userId, name, type];
+
+    if (excludeId) {
+        query += " AND id <> ?";
+        params.push(excludeId);
+    }
+
+    const [rows] = await pool.query(query, params);
+
+    return rows.length > 0;
+};
+
+const isCategoryInUse = async (categoryId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT id
+        FROM transactions
+        WHERE category_id = ?
+        LIMIT 1
+        `,
+        [categoryId]
+    );
+
+    return rows.length > 0;
+};
+
+export const deleteCategory = async (
+    categoryId,
+    userId
+) => {
+
+    const category = await findCategoryById(
+        categoryId,
+        userId
+    );
+
+    if (!category) {
+        throw new ApiError(
+            "Category not found.",
+            404
+        );
+    }
+
+    const inUse = await isCategoryInUse(categoryId);
+
+    if (inUse) {
+        throw new ApiError(
+            "Cannot delete category because it is used by existing transactions.",
+            400
+        );
+    }
+
+    await pool.query(
+        `
+        DELETE FROM categories
+        WHERE id = ?
+        `,
+        [categoryId]
+    );
+
+    return null;
 };

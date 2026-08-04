@@ -3,14 +3,16 @@ import ApiResponse from "../utils/ApiResponse.js";
 import { 
     categoryTypeSchema,
     createCategorySchema,
-    updateCategorySchema
+    updateCategorySchema,
+    categoryIdSchema
 } from "../validators/category.validator.js";
 import validate from "../utils/validate.js";
 import {
     getUserCategories,
     getUserCategoriesByType,
     createCategory,
-    updateCategory
+    updateCategory,
+    deleteCategory
 } from "../services/category.service.js";
 
 export const getCategories = asyncHandler(async (req, res) => {
@@ -84,6 +86,23 @@ export const editCategory = asyncHandler(async (req, res) => {
         res,
         category,
         "Category updated successfully."
+    );
+
+});
+
+export const removeCategory = asyncHandler(async (req, res) => {
+
+    validate(categoryIdSchema, req.params);
+
+    await deleteCategory(
+        req.params.id,
+        req.user.id
+    );
+
+    return ApiResponse.success(
+        res,
+        null,
+        "Category deleted successfully."
     );
 
 });

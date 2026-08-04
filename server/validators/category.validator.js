@@ -30,3 +30,10 @@ export const updateCategorySchema = Joi.object({
         .required()
 
 });
+
+export const categoryIdSchema = Joi.object({
+    id: Joi.number()
+        .integer()
+        .positive()
+        .required()
+});
