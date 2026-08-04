@@ -1,5 +1,6 @@
 import pool from "../config/db.js";
 import { DEFAULT_CATEGORIES } from "../constants/defaultCategories.js";
+import ApiError from "../utils/ApiError.js";
 
 export const createDefaultCategories = async (userId) => {
 
@@ -69,4 +70,76 @@ export const getUserCategoriesByType = async (
     );
 
     return categories;
+};
+
+const categoryExists = async (userId, name, type) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT id
+        FROM categories
+        WHERE
+            user_id = ?
+            AND name = ?
+            AND type = ?
+        `,
+        [userId, name, type]
+    );
+
+    return rows.length > 0;
+};
+
+export const createCategory = async (
+    userId,
+    { name, type }
+) => {
+
+    const exists = await categoryExists(
+        userId,
+        name,
+        type
+    );
+
+    if (exists) {
+        throw new ApiError(
+            "Category already exists.",
+            400
+        );
+    }
+
+    const [result] = await pool.query(
+        `
+        INSERT INTO categories
+        (
+            user_id,
+            name,
+            type,
+            is_system
+        )
+        VALUES (?, ?, ?, ?)
+        `,
+        [
+            userId,
+            name,
+            type,
+            false
+        ]
+    );
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            name,
+            type,
+            is_system,
+            created_at,
+            updated_at
+        FROM categories
+        WHERE id = ?
+        `,
+        [result.insertId]
+    );
+
+    return rows[0];
 };

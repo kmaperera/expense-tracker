@@ -6,3 +6,17 @@ export const categoryTypeSchema = Joi.object({
         .valid(...Object.values(CATEGORY_TYPES))
         .required()
 });
+
+export const createCategorySchema = Joi.object({
+
+    name: Joi.string()
+        .trim()
+        .min(2)
+        .max(100)
+        .required(),
+
+    type: Joi.string()
+        .valid(...Object.values(CATEGORY_TYPES))
+        .required()
+
+});
