@@ -20,3 +20,27 @@ export const createDefaultCategories = async (userId) => {
     );
 
 };
+
+export const getUserCategories = async (userId) => {
+
+    const [categories] = await pool.query(
+        `
+        SELECT
+            id,
+            name,
+            type,
+            is_system,
+            created_at,
+            updated_at
+        FROM categories
+        WHERE user_id = ?
+        ORDER BY
+            type ASC,
+            name ASC
+        `,
+        [userId]
+    );
+
+    return categories;
+
+};

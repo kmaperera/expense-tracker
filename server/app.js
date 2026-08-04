@@ -37,8 +37,14 @@ app.get("/", (req, res) => {
     });
 });
 
-// Routes
+// Auth Routes
 app.use("/api/auth", authRoutes);
+
+// Category Routes
+app.use("/api/categories", categoryRoutes);
+
+// Error Handler
+app.use(errorHandler);
 
 // Invalid Routes
 app.use((req, res) => {
@@ -47,11 +53,5 @@ app.use((req, res) => {
         message: "Route not found."
     });
 });
-
-// Error Handler
-app.use(errorHandler);
-
-// Category Routes
-app.use("/api/categories", categoryRoutes);
 
 export default app;

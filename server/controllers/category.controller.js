@@ -1,22 +1,22 @@
-// import asyncHandler from "../utils/asyncHandler.js";
-// import ApiResponse from "../utils/ApiResponse.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import ApiResponse from "../utils/ApiResponse.js";
 
-// import {
-//     getAllCategories,
-//     getCategoriesByType
-// } from "../services/category.service.js";
+import {
+    getUserCategories
+} from "../services/category.service.js";
 
-// export const getCategories = asyncHandler(async (req, res) => {
+export const getCategories = asyncHandler(async (req, res) => {
 
-//     const categories = await getAllCategories();
+    const categories =
+        await getUserCategories(req.user.id);
 
-//     return ApiResponse.success(
-//         res,
-//         categories,
-//         "Categories retrieved successfully."
-//     );
+    return ApiResponse.success(
+        res,
+        categories,
+        "Categories retrieved successfully."
+    );
 
-// });
+});
 
 // export const getCategoryType = asyncHandler(async (req, res) => {
 
