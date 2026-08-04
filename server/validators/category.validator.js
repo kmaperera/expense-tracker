@@ -20,3 +20,13 @@ export const createCategorySchema = Joi.object({
         .required()
 
 });
+
+export const updateCategorySchema = Joi.object({
+
+    name: Joi.string()
+        .trim()
+        .min(2)
+        .max(100)
+        .required()
+
+});

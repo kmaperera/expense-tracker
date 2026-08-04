@@ -143,3 +143,83 @@ export const createCategory = async (
 
     return rows[0];
 };
+
+const getCategoryById = async (categoryId, userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT *
+        FROM categories
+        WHERE
+            id = ?
+            AND user_id = ?
+        `,
+        [categoryId, userId]
+    );
+
+    return rows[0];
+};
+
+export const updateCategory = async (
+    categoryId,
+    userId,
+    { name }
+) => {
+
+    const category = await getCategoryById(
+        categoryId,
+        userId
+    );
+
+    if (!category) {
+        throw new ApiError(
+            "Category not found.",
+            404
+        );
+    }
+
+    // Check duplicate name within the same type
+    const [duplicate] = await pool.query(
+        `
+        SELECT id
+        FROM categories
+        WHERE
+            user_id = ?
+            AND name = ?
+            AND type = ?
+            AND id <> ?
+        `,
+        [
+            userId,
+            name,
+            category.type,
+            categoryId
+        ]
+    );
+
+    if (duplicate.length > 0) {
+        throw new ApiError(
+            "Category already exists.",
+            400
+        );
+    }
+
+    await pool.query(
+        `
+        UPDATE categories
+        SET
+            name = ?
+        WHERE id = ?
+        `,
+        [
+            name,
+            categoryId
+        ]
+    );
+
+    return await getCategoryById(
+        categoryId,
+        userId
+    );
+
+};
