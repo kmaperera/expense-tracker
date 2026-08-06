@@ -6,6 +6,7 @@ import rateLimit from "express-rate-limit";
 import authRoutes from "./routes/auth.routes.js";
 import errorHandler from "./middleware/error.middleware.js";
 import categoryRoutes from "./routes/category.routes.js";
+import transactionRoutes from "./routes/transaction.routes.js";
 
 const app = express();
 
@@ -42,6 +43,9 @@ app.use("/api/auth", authRoutes);
 
 // Category Routes
 app.use("/api/categories", categoryRoutes);
+
+// Transaction Routes
+app.use("/api/transactions", transactionRoutes);
 
 // Error Handler
 app.use(errorHandler);

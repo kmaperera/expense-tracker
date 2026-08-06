@@ -179,7 +179,7 @@ export const updateCategory = async (
 
 };
 
-const findCategoryById = async (categoryId, userId) => {
+export const findCategoryById = async (categoryId, userId) => {
 
     const [rows] = await pool.query(
         `
