@@ -63,9 +63,7 @@ const findTransactionById = async (
         [transactionId, userId]
     );
 
-    return rows.length > 0
-        ? mapTransaction(rows[0])
-        : null;
+    return rows[0] || null;
 
 };
 
@@ -118,18 +116,12 @@ export const createTransaction = async (
         ]
     );
 
-    const [rows] = await pool.query(
-        `
-        ${TRANSACTION_SELECT}
-
-        WHERE
-            t.id = ?
-            AND t.user_id = ?
-        `,
-        [result.insertId, userId]
+    const transaction = await findTransactionById(
+        result.insertId,
+        userId
     );
 
-    return mapTransaction(rows[0]);
+    return mapTransaction(transaction);
 
 };
 
@@ -169,7 +161,7 @@ export const getTransactionById = async (
         );
     }
 
-    return transaction;
+    return mapTransaction(transaction);
 
 };
 
@@ -227,9 +219,44 @@ export const updateTransaction = async (
         ]
     );
 
-    return await findTransactionById(
+    const updatedTransaction = await findTransactionById(
         transactionId,
         userId
     );
 
+    return mapTransaction(updatedTransaction);
+
+};
+
+export const deleteTransaction = async (
+    transactionId,
+    userId
+) => {
+
+    const transaction = await findTransactionById(
+        transactionId,
+        userId
+    );
+
+    if (!transaction) {
+        throw new ApiError(
+            "Transaction not found.",
+            404
+        );
+    }
+
+    await pool.query(
+        `
+        DELETE FROM transactions
+        WHERE
+            id = ?
+            AND user_id = ?
+        `,
+        [
+            transactionId,
+            userId
+        ]
+    );
+
+    return;
 };

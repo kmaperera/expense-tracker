@@ -4,7 +4,8 @@ import {
     addTransaction,
     getAllTransactions,
     getTransaction,
-    editTransaction
+    editTransaction,
+    removeTransaction
     } from "../controllers/transaction.controller.js";
 
 const router = express.Router();
@@ -14,5 +15,6 @@ router.post("/", addTransaction);
 router.get("/", getAllTransactions);
 router.get("/:id", getTransaction);
 router.put("/:id", editTransaction);
+router.delete("/:id", removeTransaction);
 
 export default router;

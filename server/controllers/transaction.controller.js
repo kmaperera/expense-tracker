@@ -9,7 +9,8 @@ import {
     createTransaction,
     getTransactions,
     getTransactionById,
-    updateTransaction
+    updateTransaction,
+    deleteTransaction
 } from "../services/transaction.service.js";
 
 export const addTransaction = asyncHandler(async (req, res) => {
@@ -80,6 +81,26 @@ export const editTransaction = asyncHandler(async (req, res) => {
         res,
         transaction,
         "Transaction updated successfully."
+    );
+
+});
+
+export const removeTransaction = asyncHandler(async (req, res) => {
+
+    validate(
+        transactionIdSchema,
+        req.params
+    );
+
+    await deleteTransaction(
+        req.params.id,
+        req.user.id
+    );
+
+    return ApiResponse.success(
+        res,
+        null,
+        "Transaction deleted successfully."
     );
 
 });
