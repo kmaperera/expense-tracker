@@ -76,3 +76,39 @@ export const createTransaction = async (
 
     return rows[0];
 };
+
+export const getTransactions = async (userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            t.id,
+            t.title,
+            t.amount,
+            t.description,
+            t.transaction_date,
+
+            c.id   AS category_id,
+            c.name AS category_name,
+            c.type AS category_type,
+
+            t.created_at,
+            t.updated_at
+
+        FROM transactions t
+
+        INNER JOIN categories c
+            ON t.category_id = c.id
+
+        WHERE t.user_id = ?
+
+        ORDER BY
+            t.transaction_date DESC,
+            t.created_at DESC
+        `,
+        [userId]
+    );
+
+    return rows;
+
+};
