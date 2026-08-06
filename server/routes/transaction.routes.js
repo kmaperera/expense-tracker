@@ -3,7 +3,8 @@ import { authenticate } from "../middleware/auth.middleware.js";
 import { 
     addTransaction,
     getAllTransactions,
-    getTransaction
+    getTransaction,
+    editTransaction
     } from "../controllers/transaction.controller.js";
 
 const router = express.Router();
@@ -12,5 +13,6 @@ router.use(authenticate);
 router.post("/", addTransaction);
 router.get("/", getAllTransactions);
 router.get("/:id", getTransaction);
+router.put("/:id", editTransaction);
 
 export default router;

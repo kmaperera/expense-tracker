@@ -8,7 +8,8 @@ import {
 import { 
     createTransaction,
     getTransactions,
-    getTransactionById
+    getTransactionById,
+    updateTransaction
 } from "../services/transaction.service.js";
 
 export const addTransaction = asyncHandler(async (req, res) => {
@@ -58,6 +59,27 @@ export const getTransaction = asyncHandler(async (req, res) => {
         res,
         transaction,
         "Transaction retrieved successfully."
+    );
+
+});
+
+export const editTransaction = asyncHandler(async (req, res) => {
+
+    validate(transactionIdSchema, req.params);
+
+    validate(createTransactionSchema, req.body);
+
+    const transaction =
+        await updateTransaction(
+            req.params.id,
+            req.user.id,
+            req.body
+        );
+
+    return ApiResponse.success(
+        res,
+        transaction,
+        "Transaction updated successfully."
     );
 
 });

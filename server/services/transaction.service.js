@@ -47,6 +47,28 @@ const mapTransaction = (row) => {
 
 };
 
+const findTransactionById = async (
+    transactionId,
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        ${TRANSACTION_SELECT}
+
+        WHERE
+            t.id = ?
+            AND t.user_id = ?
+        `,
+        [transactionId, userId]
+    );
+
+    return rows.length > 0
+        ? mapTransaction(rows[0])
+        : null;
+
+};
+
 export const createTransaction = async (
     userId,
     transactionData
@@ -135,24 +157,79 @@ export const getTransactionById = async (
     userId
 ) => {
 
-    const [rows] = await pool.query(
-        `
-        ${TRANSACTION_SELECT}
-
-        WHERE
-            t.id = ?
-            AND t.user_id = ?
-        `,
-        [transactionId, userId]
+    const transaction = await findTransactionById(
+        transactionId,
+        userId
     );
 
-    if (rows.length === 0) {
+    if (!transaction) {
         throw new ApiError(
             "Transaction not found.",
             404
         );
     }
 
-    return mapTransaction(rows[0]);
+    return transaction;
+
+};
+
+export const updateTransaction = async (
+    transactionId,
+    userId,
+    transactionData
+) => {
+
+    const transaction = await findTransactionById(
+        transactionId,
+        userId
+    );
+
+    if (!transaction) {
+        throw new ApiError(
+            "Transaction not found.",
+            404
+        );
+    }
+
+    const category = await findCategoryById(
+        transactionData.category_id,
+        userId
+    );
+
+    if (!category) {
+        throw new ApiError(
+            "Invalid category.",
+            404
+        );
+    }
+
+    await pool.query(
+        `
+        UPDATE transactions
+        SET
+            category_id = ?,
+            title = ?,
+            amount = ?,
+            description = ?,
+            transaction_date = ?
+        WHERE
+            id = ?
+            AND user_id = ?
+        `,
+        [
+            transactionData.category_id,
+            transactionData.title,
+            transactionData.amount,
+            transactionData.description || null,
+            transactionData.transaction_date,
+            transactionId,
+            userId
+        ]
+    );
+
+    return await findTransactionById(
+        transactionId,
+        userId
+    );
 
 };
