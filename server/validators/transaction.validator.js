@@ -28,3 +28,12 @@ export const createTransactionSchema = Joi.object({
         .required()
 
 });
+
+export const transactionIdSchema = Joi.object({
+
+    id: Joi.number()
+        .integer()
+        .positive()
+        .required()
+
+});
