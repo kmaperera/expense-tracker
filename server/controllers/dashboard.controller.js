@@ -3,7 +3,8 @@ import ApiResponse from "../utils/ApiResponse.js";
 
 import { 
     getDashboardSummary,
-    getRecentTransactions
+    getRecentTransactions,
+    getExpenseByCategory
 } from "../services/dashboard.service.js";
 
 export const getSummary = asyncHandler(async (req, res) => {
@@ -27,6 +28,18 @@ export const getRecent = asyncHandler(async (req, res) => {
         res,
         transactions,
         "Recent transactions retrieved successfully."
+    );
+
+});
+
+export const getExpenseCategories = asyncHandler(async (req, res) => {
+
+    const data = await getExpenseByCategory(req.user.id);
+
+    return ApiResponse.success(
+        res,
+        data,
+        "Expense by category retrieved successfully."
     );
 
 });

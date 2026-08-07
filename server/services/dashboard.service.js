@@ -88,7 +88,41 @@ export const getRecentTransactions = async (userId) => {
    Expense by Category
    ========================================================================== */
 
-// We'll implement this in Phase 5.3
+export const getExpenseByCategory = async (userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            c.id AS categoryId,
+            c.name AS categoryName,
+            SUM(t.amount) AS totalAmount
+
+        FROM transactions t
+
+        INNER JOIN categories c
+            ON c.id = t.category_id
+
+        WHERE
+            t.user_id = ?
+            AND c.type = 'Expense'
+
+        GROUP BY
+            c.id,
+            c.name
+
+        ORDER BY
+            totalAmount DESC
+        `,
+        [userId]
+    );
+
+    return rows.map(row => ({
+        categoryId: row.categoryId,
+        categoryName: row.categoryName,
+        totalAmount: Number(row.totalAmount)
+    }));
+
+};
 
 /* ==========================================================================
    Monthly Overview
