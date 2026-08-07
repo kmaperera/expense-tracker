@@ -94,21 +94,29 @@ export const getTransactions = async (
         startDate,
         endDate,
         sortBy = "transactionDate",
-        order = "desc"
+        order = "desc",
+        page = 1,
+        limit = 10
     } = options;
 
+    const currentPage = Number(page);
+    const pageSize = Number(limit);
+    const offset = (currentPage - 1) * pageSize;
+
     const sortFields = {
-
         transactionDate: "t.transaction_date",
-
         amount: "t.amount",
-
         title: "t.title",
-
         createdAt: "t.created_at"
-
     };
 
+    const sortColumn =
+        sortFields[sortBy] ||
+        sortFields.transactionDate;
+
+    // -----------------------------
+    // Base Query
+    // -----------------------------
     let query = `
         ${TRANSACTION_SELECT}
 
@@ -117,6 +125,9 @@ export const getTransactions = async (
 
     const values = [userId];
 
+    // -----------------------------
+    // Search
+    // -----------------------------
     if (search.trim()) {
 
         query += `
@@ -132,6 +143,9 @@ export const getTransactions = async (
 
     }
 
+    // -----------------------------
+    // Filter by Type
+    // -----------------------------
     if (type) {
 
         query += `
@@ -142,6 +156,9 @@ export const getTransactions = async (
 
     }
 
+    // -----------------------------
+    // Filter by Category
+    // -----------------------------
     if (categoryId) {
 
         query += `
@@ -152,6 +169,9 @@ export const getTransactions = async (
 
     }
 
+    // -----------------------------
+    // Filter by Start Date
+    // -----------------------------
     if (startDate) {
 
         query += `
@@ -162,6 +182,9 @@ export const getTransactions = async (
 
     }
 
+    // -----------------------------
+    // Filter by End Date
+    // -----------------------------
     if (endDate) {
 
         query += `
@@ -172,22 +195,71 @@ export const getTransactions = async (
 
     }
 
-    const sortColumn =
-        sortFields[sortBy] ||
-        sortFields.transactionDate;
+    // -----------------------------
+    // Count Query (Before Pagination)
+    // -----------------------------
+    const countQuery = `
+        SELECT COUNT(*) AS total
+        FROM (
+            ${query}
+        ) AS filteredTransactions
+    `;
 
+    const [countRows] = await pool.query(
+        countQuery,
+        values
+    );
+
+    const totalRecords = Number(countRows[0].total);
+
+    // -----------------------------
+    // Sorting + Pagination
+    // -----------------------------
     query += `
         ORDER BY
             ${sortColumn} ${order.toUpperCase()},
             t.created_at DESC
+
+        LIMIT ?
+        OFFSET ?
     `;
 
+    values.push(pageSize, offset);
+
+    // -----------------------------
+    // Execute Query
+    // -----------------------------
     const [rows] = await pool.query(
         query,
         values
     );
 
-    return rows.map(mapTransaction);
+    const totalPages =
+        Math.ceil(totalRecords / pageSize);
+
+    return {
+
+        transactions: rows.map(mapTransaction),
+
+        pagination: {
+
+            currentPage,
+
+            limit: pageSize,
+
+            totalRecords,
+
+            totalPages,
+
+            hasNextPage:
+                currentPage < totalPages,
+
+            hasPreviousPage:
+                currentPage > 1
+
+        }
+
+    };
 
 };
 

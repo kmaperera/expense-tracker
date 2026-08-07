@@ -49,7 +49,9 @@ export const getAllTransactions = asyncHandler(async (req, res) => {
                 startDate: req.query.startDate,
                 endDate: req.query.endDate,
                 sortBy: req.query.sortBy,
-                order: req.query.order
+                order: req.query.order,
+                page: req.query.page,
+                limit: req.query.limit
             }
         );
 

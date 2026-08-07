@@ -66,7 +66,16 @@ export const transactionQuerySchema = Joi.object({
         ),
 
     order: Joi.string()
-        .valid("asc", "desc")
+        .valid("asc", "desc"),
+
+    page: Joi.number()
+        .integer()
+        .min(1),
+
+    limit: Joi.number()
+        .integer()
+        .min(1)
+        .max(100)
 
 }).custom((value, helpers) => {
 
