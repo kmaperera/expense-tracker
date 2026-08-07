@@ -128,4 +128,102 @@ export const getExpenseByCategory = async (userId) => {
    Monthly Overview
    ========================================================================== */
 
-// We'll implement this in Phase 5.4
+export const getMonthlyOverview = async (userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+
+            YEAR(t.transaction_date) AS year,
+            MONTH(t.transaction_date) AS month,
+
+            SUM(
+                CASE
+                    WHEN c.type = 'Income'
+                    THEN t.amount
+                    ELSE 0
+                END
+            ) AS income,
+
+            SUM(
+                CASE
+                    WHEN c.type = 'Expense'
+                    THEN t.amount
+                    ELSE 0
+                END
+            ) AS expense
+
+        FROM transactions t
+
+        INNER JOIN categories c
+            ON c.id = t.category_id
+
+        WHERE
+            t.user_id = ?
+            AND t.transaction_date >= DATE_SUB(CURDATE(), INTERVAL 11 MONTH)
+
+        GROUP BY
+            YEAR(t.transaction_date),
+            MONTH(t.transaction_date)
+
+        ORDER BY
+            YEAR(t.transaction_date),
+            MONTH(t.transaction_date)
+        `,
+        [userId]
+    );
+
+    const monthNames = [
+        "Jan","Feb","Mar","Apr","May","Jun",
+        "Jul","Aug","Sep","Oct","Nov","Dec"
+    ];
+
+    const overview = [];
+
+    const today = new Date();
+
+    for (let i = 11; i >= 0; i--) {
+
+        const date = new Date(
+            today.getFullYear(),
+            today.getMonth() - i,
+            1
+        );
+
+        overview.push({
+            year: date.getFullYear(),
+            month: date.getMonth() + 1,
+            label:
+                `${monthNames[date.getMonth()]} ${date.getFullYear()}`,
+            income: 0,
+            expense: 0
+        });
+
+    }
+
+        rows.forEach(row => {
+
+        const item = overview.find(month =>
+
+            month.year === row.year &&
+            month.month === row.month
+
+        );
+
+        if (item) {
+
+            item.income = Number(row.income || 0);
+
+            item.expense = Number(row.expense || 0);
+
+        }
+
+    });
+
+        return overview.map(item => ({
+        month: item.label,
+        income: item.income,
+        expense: item.expense
+    }));
+
+};
