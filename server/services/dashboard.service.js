@@ -1,9 +1,10 @@
 import pool from "../config/db.js";
+import { mapTransaction } from "../utils/transaction.mapper.js";
 
 /* ==========================================================================
    Dashboard Summary
    ========================================================================== */
-   
+
 export const getDashboardSummary = async (userId) => {
 
     const [rows] = await pool.query(
@@ -61,7 +62,44 @@ export const getDashboardSummary = async (userId) => {
    Recent Transactions
    ========================================================================== */
 
-// We'll implement this in Phase 5.2
+export const getRecentTransactions = async (userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            t.id,
+            t.user_id,
+            t.title,
+            t.amount,
+            t.description,
+            t.transaction_date,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type,
+
+            t.created_at,
+            t.updated_at
+
+        FROM transactions t
+
+        INNER JOIN categories c
+            ON c.id = t.category_id
+
+        WHERE t.user_id = ?
+
+        ORDER BY
+            t.transaction_date DESC,
+            t.created_at DESC
+
+        LIMIT 5
+        `,
+        [userId]
+    );
+
+    return rows.map(mapTransaction);
+
+};
 
 /* ==========================================================================
    Expense by Category
