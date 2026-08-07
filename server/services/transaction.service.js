@@ -128,6 +128,16 @@ export const getTransactions = async (
 
     }
 
+    if (categoryId) {
+
+        query += `
+            AND c.id = ?
+        `;
+
+        values.push(categoryId);
+
+    }
+
     query += `
         ORDER BY
             t.transaction_date DESC,
