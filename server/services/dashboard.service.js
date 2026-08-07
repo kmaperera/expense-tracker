@@ -34,7 +34,37 @@ export const getDashboardSummary = async (userId) => {
                 0
             ) AS totalExpense,
 
-            COUNT(t.id) AS totalTransactions
+            COUNT(*) AS totalTransactions,
+
+            SUM(
+                CASE
+                    WHEN c.type = 'Income'
+                    THEN 1
+                    ELSE 0
+                END
+            ) AS incomeTransactionCount,
+
+            SUM(
+                CASE
+                    WHEN c.type = 'Expense'
+                    THEN 1
+                    ELSE 0
+                END
+            ) AS expenseTransactionCount,
+
+            AVG(
+                CASE
+                    WHEN c.type = 'Income'
+                    THEN t.amount
+                END
+            ) AS averageIncome,
+
+            AVG(
+                CASE
+                    WHEN c.type = 'Expense'
+                    THEN t.amount
+                END
+            ) AS averageExpense
 
         FROM transactions t
 
@@ -49,12 +79,30 @@ export const getDashboardSummary = async (userId) => {
     const summary = rows[0];
 
     return {
+
         totalIncome: Number(summary.totalIncome),
+
         totalExpense: Number(summary.totalExpense),
+
         currentBalance:
             Number(summary.totalIncome) -
             Number(summary.totalExpense),
-        totalTransactions: Number(summary.totalTransactions)
+
+        totalTransactions:
+            Number(summary.totalTransactions),
+
+        incomeTransactionCount:
+            Number(summary.incomeTransactionCount),
+
+        expenseTransactionCount:
+            Number(summary.expenseTransactionCount),
+
+        averageIncome:
+            Number(summary.averageIncome || 0),
+
+        averageExpense:
+            Number(summary.averageExpense || 0)
+
     };
 
 };
