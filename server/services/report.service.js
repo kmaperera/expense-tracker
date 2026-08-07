@@ -1,4 +1,6 @@
 import pool from "../config/db.js";
+import { mapTransaction } from "../utils/transaction.mapper.js";
+import { TRANSACTION_SELECT } from "../constants/transaction.select.js";
 
 export const getMonthlyReportService = async (
     userId,
@@ -48,6 +50,24 @@ export const getMonthlyReportService = async (
 
     const summary = rows[0];
 
+    const [transactionRows] = await pool.query(
+        `
+        ${TRANSACTION_SELECT}
+
+        WHERE t.user_id = ?
+        AND YEAR(t.transaction_date) = ?
+        AND MONTH(t.transaction_date) = ?
+
+        ORDER BY
+            t.transaction_date DESC,
+            t.created_at DESC
+        `,
+        [userId, year, month]
+    );
+
+    const transactions =
+        transactionRows.map(mapTransaction);
+
     return {
 
         period: {
@@ -68,8 +88,11 @@ export const getMonthlyReportService = async (
             transactionCount:
                 Number(summary.transactionCount)
 
-        }
+        },
+
+        transactions
 
     };
 
 };
+
