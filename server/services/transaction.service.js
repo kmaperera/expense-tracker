@@ -138,6 +138,26 @@ export const getTransactions = async (
 
     }
 
+    if (startDate) {
+
+        query += `
+            AND t.transaction_date >= ?
+        `;
+
+        values.push(startDate);
+
+    }
+
+    if (endDate) {
+
+        query += `
+            AND t.transaction_date <= ?
+        `;
+
+        values.push(endDate);
+
+    }
+
     query += `
         ORDER BY
             t.transaction_date DESC,

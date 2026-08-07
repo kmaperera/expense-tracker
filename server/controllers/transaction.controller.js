@@ -39,7 +39,9 @@ export const getAllTransactions = asyncHandler(async (req, res) => {
             {
                 search: req.query.search,
                 type: req.query.type,
-                categoryId: req.query.categoryId
+                categoryId: req.query.categoryId,
+                startDate: req.query.startDate,
+                endDate: req.query.endDate
             }
         );
 
