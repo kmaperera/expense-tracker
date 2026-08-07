@@ -55,7 +55,18 @@ export const transactionQuerySchema = Joi.object({
         .iso(),
 
     endDate: Joi.date()
-        .iso()
+        .iso(),
+
+    sortBy: Joi.string()
+        .valid(
+            "transactionDate",
+            "amount",
+            "title",
+            "createdAt"
+        ),
+
+    order: Joi.string()
+        .valid("asc", "desc")
 
 }).custom((value, helpers) => {
 

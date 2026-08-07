@@ -92,8 +92,22 @@ export const getTransactions = async (
         type,
         categoryId,
         startDate,
-        endDate
+        endDate,
+        sortBy = "transactionDate",
+        order = "desc"
     } = options;
+
+    const sortFields = {
+
+        transactionDate: "t.transaction_date",
+
+        amount: "t.amount",
+
+        title: "t.title",
+
+        createdAt: "t.created_at"
+
+    };
 
     let query = `
         ${TRANSACTION_SELECT}
@@ -158,9 +172,13 @@ export const getTransactions = async (
 
     }
 
+    const sortColumn =
+        sortFields[sortBy] ||
+        sortFields.transactionDate;
+
     query += `
         ORDER BY
-            t.transaction_date DESC,
+            ${sortColumn} ${order.toUpperCase()},
             t.created_at DESC
     `;
 
