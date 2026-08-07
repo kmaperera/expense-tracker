@@ -7,6 +7,7 @@ import authRoutes from "./routes/auth.routes.js";
 import errorHandler from "./middleware/error.middleware.js";
 import categoryRoutes from "./routes/category.routes.js";
 import transactionRoutes from "./routes/transaction.routes.js";
+import dashboardRoutes from "./routes/dashboard.routes.js";
 
 const app = express();
 
@@ -46,6 +47,9 @@ app.use("/api/categories", categoryRoutes);
 
 // Transaction Routes
 app.use("/api/transactions", transactionRoutes);
+
+// Dashboard Routes
+app.use("/api/dashboard", dashboardRoutes);
 
 // Error Handler
 app.use(errorHandler);
