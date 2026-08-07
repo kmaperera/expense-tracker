@@ -1,5 +1,6 @@
 import pool from "../config/db.js";
 import { mapTransaction } from "../utils/transaction.mapper.js";
+import { TRANSACTION_SELECT } from "../constants/transaction.select.js";
 
 /* ==========================================================================
    Dashboard Summary
@@ -66,25 +67,7 @@ export const getRecentTransactions = async (userId) => {
 
     const [rows] = await pool.query(
         `
-        SELECT
-            t.id,
-            t.user_id,
-            t.title,
-            t.amount,
-            t.description,
-            t.transaction_date,
-
-            c.id AS category_id,
-            c.name AS category_name,
-            c.type AS category_type,
-
-            t.created_at,
-            t.updated_at
-
-        FROM transactions t
-
-        INNER JOIN categories c
-            ON c.id = t.category_id
+        ${TRANSACTION_SELECT}
 
         WHERE t.user_id = ?
 
