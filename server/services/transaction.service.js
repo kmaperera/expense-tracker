@@ -1,6 +1,7 @@
 import pool from "../config/db.js";
 import ApiError from "../utils/ApiError.js";
 import { findCategoryById } from "./category.service.js";
+import { mapTransaction } from "../utils/transaction.mapper.js";
 
 const TRANSACTION_SELECT = `
     SELECT
@@ -23,29 +24,6 @@ const TRANSACTION_SELECT = `
     INNER JOIN categories c
         ON c.id = t.category_id
 `;
-
-const mapTransaction = (row) => {
-
-    if (!row) return null;
-
-    return {
-        id: row.id,
-        title: row.title,
-        amount: row.amount,
-        description: row.description,
-        transaction_date: row.transaction_date,
-
-        category: {
-            id: row.category_id,
-            name: row.category_name,
-            type: row.category_type
-        },
-
-        created_at: row.created_at,
-        updated_at: row.updated_at
-    };
-
-};
 
 const findTransactionById = async (
     transactionId,
