@@ -82,22 +82,50 @@ export const createTransaction = async (
 
 };
 
-export const getTransactions = async (userId) => {
+export const getTransactions = async (
+    userId,
+    options = {}
+) => {
 
-    const [rows] = await pool.query(
-        `
+    const {
+        search = ""
+    } = options;
+
+    let query = `
         ${TRANSACTION_SELECT}
 
         WHERE t.user_id = ?
+    `;
 
+    const values = [userId];
+
+    if (search.trim()) {
+
+        query += `
+            AND (
+                t.title LIKE ?
+                OR t.description LIKE ?
+            )
+        `;
+
+        const keyword = `%${search.trim()}%`;
+
+        values.push(keyword, keyword);
+
+    }
+
+    query += `
         ORDER BY
             t.transaction_date DESC,
             t.created_at DESC
-        `,
-        [userId]
+    `;
+
+    const [rows] = await pool.query(
+        query,
+        values
     );
 
-return rows.map(mapTransaction);
+    return rows.map(mapTransaction);
 
 };
 

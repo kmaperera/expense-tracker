@@ -33,7 +33,13 @@ export const addTransaction = asyncHandler(async (req, res) => {
 
 export const getAllTransactions = asyncHandler(async (req, res) => {
 
-    const transactions = await getTransactions(req.user.id);
+    const transactions = 
+        await getTransactions(
+            req.user.id,
+            {
+                search: req.query.search
+            }
+        );
 
     return ApiResponse.success(
         res,
@@ -53,7 +59,7 @@ export const getTransaction = asyncHandler(async (req, res) => {
     const transaction =
         await getTransactionById(
             req.params.id,
-            req.user.id
+            req.user.id,
         );
 
     return ApiResponse.success(
