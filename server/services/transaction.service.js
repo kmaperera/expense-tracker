@@ -88,7 +88,11 @@ export const getTransactions = async (
 ) => {
 
     const {
-        search = ""
+        search = "",
+        type,
+        categoryId,
+        startDate,
+        endDate
     } = options;
 
     let query = `
@@ -111,6 +115,16 @@ export const getTransactions = async (
         const keyword = `%${search.trim()}%`;
 
         values.push(keyword, keyword);
+
+    }
+
+    if (type) {
+
+        query += `
+            AND c.type = ?
+        `;
+
+        values.push(type);
 
     }
 

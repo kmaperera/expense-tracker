@@ -37,7 +37,8 @@ export const getAllTransactions = asyncHandler(async (req, res) => {
         await getTransactions(
             req.user.id,
             {
-                search: req.query.search
+                search: req.query.search,
+                type: req.query.type
             }
         );
 
