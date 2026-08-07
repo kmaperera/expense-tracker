@@ -37,3 +37,42 @@ export const transactionIdSchema = Joi.object({
         .required()
 
 });
+
+export const transactionQuerySchema = Joi.object({
+
+    search: Joi.string()
+        .trim()
+        .allow(""),
+
+    type: Joi.string()
+        .valid("Income", "Expense"),
+
+    categoryId: Joi.number()
+        .integer()
+        .positive(),
+
+    startDate: Joi.date()
+        .iso(),
+
+    endDate: Joi.date()
+        .iso()
+
+}).custom((value, helpers) => {
+
+    if (
+        value.startDate &&
+        value.endDate &&
+        new Date(value.startDate) > new Date(value.endDate)
+    ) {
+        return helpers.error("any.invalid");
+    }
+
+    return value;
+
+}, "Date Range Validation")
+.messages({
+
+    "any.invalid":
+        "startDate cannot be later than endDate."
+
+});

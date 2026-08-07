@@ -3,7 +3,8 @@ import ApiResponse from "../utils/ApiResponse.js";
 import validate from "../utils/validate.js";
 import { 
     createTransactionSchema,
-    transactionIdSchema 
+    transactionIdSchema,
+    transactionQuerySchema
 } from "../validators/transaction.validator.js";
 import { 
     createTransaction,
@@ -32,6 +33,11 @@ export const addTransaction = asyncHandler(async (req, res) => {
 });
 
 export const getAllTransactions = asyncHandler(async (req, res) => {
+
+    validate(
+        transactionQuerySchema,
+        req.query
+    );
 
     const transactions = 
         await getTransactions(
