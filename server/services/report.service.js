@@ -643,6 +643,12 @@ export const exportTransactionsCSVService = async (
     const transactions =
         rows.map(mapTransaction);
 
+    if (transactions.length === 0) {
+
+        return "No transactions found for the selected filters.\n";
+
+    }
+
     const csvFields = [
         "id",
         "title",
@@ -663,7 +669,7 @@ export const exportTransactionsCSVService = async (
             transaction.title,
 
         type:
-            transaction.type,
+            transaction.category?.type || "",
 
         amount:
             transaction.amount,

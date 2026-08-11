@@ -88,14 +88,17 @@ export const exportTransactionsCSV = asyncHandler(async (req, res) => {
             req.query
         );
 
+    const filename =
+        `transactions-${new Date().toISOString().split("T")[0]}.csv`;
+
     res.setHeader(
         "Content-Type",
-        "text/csv"
+        "text/csv; charset=utf-8"
     );
 
     res.setHeader(
         "Content-Disposition",
-        'attachment; filename="transactions.csv"'
+        `attachment; filename="${filename}"`
     );
 
     return res.send(csv);
