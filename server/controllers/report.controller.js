@@ -11,7 +11,8 @@ import {
 import {
     getMonthlyReportService,
     getYearlyReportService,
-    getCustomDateRangeReportService
+    getCustomDateRangeReportService,
+    exportTransactionsCSVService
 } from "../services/report.service.js";
 
 export const getMonthlyReport = asyncHandler(async (req, res) => {
@@ -76,5 +77,27 @@ export const getCustomDateRangeReport = asyncHandler(async (req, res) => {
         report,
         "Custom date range report generated successfully."
     );
+
+});
+
+export const exportTransactionsCSV = asyncHandler(async (req, res) => {
+
+    const csv =
+        await exportTransactionsCSVService(
+            req.user.id,
+            req.query
+        );
+
+    res.setHeader(
+        "Content-Type",
+        "text/csv"
+    );
+
+    res.setHeader(
+        "Content-Disposition",
+        'attachment; filename="transactions.csv"'
+    );
+
+    return res.send(csv);
 
 });

@@ -514,3 +514,12 @@ export const getCustomDateRangeReportService = async (
     };
 
 };
+
+export const exportTransactionsCSVService = async (
+    userId,
+    options = {}
+) => {
+
+    return "";
+
+};
