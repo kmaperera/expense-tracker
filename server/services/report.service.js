@@ -742,6 +742,32 @@ export const exportTransactionsPDFService = async (
             userId,
             options
         );
+    
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    transactions.forEach(transaction => {
+
+        const amount =
+            Number(transaction.amount || 0);
+
+        const type =
+            transaction.category?.type;
+
+        if (type === "Income") {
+
+            totalIncome += amount;
+
+        } else if (type === "Expense") {
+
+            totalExpense += amount;
+
+        }
+
+    });
+
+    const balance =
+        totalIncome - totalExpense;
 
     const doc = new PDFDocument({
         size: "A4",
@@ -797,17 +823,113 @@ export const exportTransactionsPDFService = async (
     }
 
     doc
-        .fontSize(11)
-        .font("Helvetica-Bold")
-        .text(periodText);
+    .fontSize(11)
+    .font("Helvetica-Bold")
+    .text(periodText);
+
+    doc.moveDown(0.5);
+
+    // ─────────────────────────────────────────────
+    // Summary
+    // ─────────────────────────────────────────────
 
     doc
+        .fontSize(13)
+        .font("Helvetica-Bold")
+        .text("Summary");
+
+    doc.moveDown(0.3);
+
+    doc
+        .fontSize(10)
         .font("Helvetica")
         .text(
-            `Total Transactions: ${transactions.length}`
+            `Total Income: Rs. ${totalIncome.toFixed(2)}`
         );
 
+    doc.text(
+        `Total Expense: Rs. ${totalExpense.toFixed(2)}`
+    );
+
+    doc.text(
+        `Balance: Rs. ${balance.toFixed(2)}`
+    );
+
+    doc.text(
+        `Total Transactions: ${transactions.length}`
+    );
+
     doc.moveDown();
+
+    // ─────────────────────────────────────────────
+    // Category Breakdown
+    // ─────────────────────────────────────────────
+
+        const categoryTotals = {};
+
+    transactions.forEach(transaction => {
+
+        const categoryName =
+            transaction.category?.name ||
+            "Uncategorized";
+
+        const amount =
+            Number(transaction.amount || 0);
+
+        const type =
+            transaction.category?.type;
+
+        // Only expenses for category breakdown
+        if (type === "Expense") {
+
+            if (!categoryTotals[categoryName]) {
+
+                categoryTotals[categoryName] = 0;
+
+            }
+
+            categoryTotals[categoryName] += amount;
+
+        }
+
+    });
+
+    const categoryBreakdown =
+    Object.entries(categoryTotals)
+        .sort((a, b) => b[1] - a[1]);
+
+    doc
+        .fontSize(13)
+        .font("Helvetica-Bold")
+        .text("Expense by Category");
+
+    doc.moveDown(0.3);
+
+    if (categoryBreakdown.length === 0) {
+
+        doc
+            .fontSize(10)
+            .font("Helvetica")
+            .text("No expense categories found.");
+
+    } else {
+
+        categoryBreakdown.forEach(
+            ([category, amount]) => {
+
+                doc
+                    .fontSize(10)
+                    .font("Helvetica")
+                    .text(
+                        `${category}: Rs. ${amount.toFixed(2)}`
+                    );
+
+        }
+    );
+
+}
+
+doc.moveDown();
 
     // ─────────────────────────────────────────────
     // Table settings
