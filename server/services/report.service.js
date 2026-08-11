@@ -521,9 +521,39 @@ export const exportTransactionsCSVService = async (
 ) => {
 
     const {
+        search = "",
+        type,
+        categoryId,
         startDate,
-        endDate
+        endDate,
+        sortBy = "transactionDate",
+        order = "desc"
     } = options;
+
+    const sortFields = {
+
+        transactionDate:
+            "t.transaction_date",
+
+        amount:
+            "t.amount",
+
+        title:
+            "t.title",
+
+        createdAt:
+            "t.created_at"
+
+    };
+
+    const sortColumn =
+        sortFields[sortBy] ||
+        sortFields.transactionDate;
+
+    const sortOrder =
+        order.toLowerCase() === "asc"
+            ? "ASC"
+            : "DESC";
 
     let query = `
         ${TRANSACTION_SELECT}
@@ -533,6 +563,49 @@ export const exportTransactionsCSVService = async (
 
     const values = [userId];
 
+    // Search
+    if (search.trim()) {
+
+        query += `
+            AND (
+                t.title LIKE ?
+                OR t.description LIKE ?
+            )
+        `;
+
+        const keyword =
+            `%${search.trim()}%`;
+
+        values.push(
+            keyword,
+            keyword
+        );
+
+    }
+
+    // Type
+    if (type) {
+
+        query += `
+            AND c.type = ?
+        `;
+
+        values.push(type);
+
+    }
+
+    // Category
+    if (categoryId) {
+
+        query += `
+            AND c.id = ?
+        `;
+
+        values.push(categoryId);
+
+    }
+
+    // Start date
     if (startDate) {
 
         query += `
@@ -543,6 +616,7 @@ export const exportTransactionsCSVService = async (
 
     }
 
+    // End date
     if (endDate) {
 
         query += `
@@ -553,9 +627,10 @@ export const exportTransactionsCSVService = async (
 
     }
 
+    // Sorting
     query += `
         ORDER BY
-            t.transaction_date DESC,
+            ${sortColumn} ${sortOrder},
             t.created_at DESC
     `;
 
