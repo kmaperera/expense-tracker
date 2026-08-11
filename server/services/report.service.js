@@ -141,3 +141,17 @@ export const getMonthlyReportService = async (
 
 };
 
+export const getYearlyReportService = async (
+    userId,
+    year
+) => {
+
+    return {
+
+        period: {
+            year
+        }
+
+    };
+
+};
