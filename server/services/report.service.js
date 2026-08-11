@@ -771,7 +771,13 @@ export const exportTransactionsPDFService = async (
 
     const doc = new PDFDocument({
         size: "A4",
-        margin: 40
+        margin: 40,
+        info: {
+            Title: "Transaction Report",
+            Author: "Expense Tracker",
+            Subject: "Transaction Report",
+            Creator: "Expense Tracker API"
+        }
     });
 
     // ─────────────────────────────────────────────
