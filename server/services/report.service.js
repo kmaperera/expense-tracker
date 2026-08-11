@@ -1,6 +1,7 @@
 import pool from "../config/db.js";
 import { mapTransaction } from "../utils/transaction.mapper.js";
 import { TRANSACTION_SELECT } from "../constants/transaction.select.js";
+import { Parser } from "json2csv";
 
 export const getMonthlyReportService = async (
     userId,
@@ -639,6 +640,54 @@ export const exportTransactionsCSVService = async (
         values
     );
 
-    return rows.map(mapTransaction);
+    const transactions =
+        rows.map(mapTransaction);
+
+    const csvFields = [
+        "id",
+        "title",
+        "type",
+        "amount",
+        "description",
+        "categoryName",
+        "transactionDate",
+        "createdAt"
+    ];
+
+    const csvData = transactions.map(transaction => ({
+
+        id:
+            transaction.id,
+
+        title:
+            transaction.title,
+
+        type:
+            transaction.type,
+
+        amount:
+            transaction.amount,
+
+        description:
+            transaction.description,
+
+        categoryName:
+            transaction.category?.name || "",
+
+        transactionDate:
+            transaction.transactionDate,
+
+        createdAt:
+            transaction.createdAt
+
+    }));
+
+    const parser = new Parser({
+        fields: csvFields
+    });
+
+    const csv = parser.parse(csvData);
+
+    return csv;
 
 };
