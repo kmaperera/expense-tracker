@@ -429,6 +429,60 @@ export const getCustomDateRangeReportService = async (
     const transactions =
         transactionRows.map(mapTransaction);
 
+    const [categoryRows] = await pool.query(
+        `
+        SELECT
+
+            c.id AS categoryId,
+
+            c.name AS categoryName,
+
+            c.type,
+
+            SUM(t.amount) AS totalAmount,
+
+            COUNT(*) AS transactionCount
+
+        FROM transactions t
+
+        INNER JOIN categories c
+            ON c.id = t.category_id
+
+        WHERE t.user_id = ?
+            AND t.transaction_date >= ?
+            AND t.transaction_date <= ?
+
+        GROUP BY
+            c.id,
+            c.name,
+            c.type
+
+        ORDER BY
+            totalAmount DESC
+        `,
+        [userId, startDate, endDate]
+    );
+
+    const categoryBreakdown =
+        categoryRows.map(category => ({
+
+            categoryId:
+                category.categoryId,
+
+            categoryName:
+                category.categoryName,
+
+            type:
+                category.type,
+
+            totalAmount:
+                Number(category.totalAmount),
+
+            transactionCount:
+                Number(category.transactionCount)
+
+        }));
+
     return {
 
         period: {
@@ -453,7 +507,9 @@ export const getCustomDateRangeReportService = async (
 
         },
 
-        transactions
+        transactions,
+
+        categoryBreakdown
 
     };
 
