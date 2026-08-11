@@ -82,22 +82,16 @@ export const getCustomDateRangeReport = asyncHandler(async (req, res) => {
 
 export const exportTransactionsCSV = asyncHandler(async (req, res) => {
 
-    const csv =
+    const transactions =
         await exportTransactionsCSVService(
             req.user.id,
             req.query
         );
 
-    res.setHeader(
-        "Content-Type",
-        "text/csv"
+    return ApiResponse.success(
+        res,
+        transactions,
+        "Transactions fetched successfully."
     );
-
-    res.setHeader(
-        "Content-Disposition",
-        'attachment; filename="transactions.csv"'
-    );
-
-    return res.send(csv);
 
 });

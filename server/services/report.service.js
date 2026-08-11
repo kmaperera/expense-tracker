@@ -520,6 +520,50 @@ export const exportTransactionsCSVService = async (
     options = {}
 ) => {
 
-    return "";
+    const {
+        startDate,
+        endDate
+    } = options;
+
+    let query = `
+        ${TRANSACTION_SELECT}
+
+        WHERE t.user_id = ?
+    `;
+
+    const values = [userId];
+
+    if (startDate) {
+
+        query += `
+            AND t.transaction_date >= ?
+        `;
+
+        values.push(startDate);
+
+    }
+
+    if (endDate) {
+
+        query += `
+            AND t.transaction_date <= ?
+        `;
+
+        values.push(endDate);
+
+    }
+
+    query += `
+        ORDER BY
+            t.transaction_date DESC,
+            t.created_at DESC
+    `;
+
+    const [rows] = await pool.query(
+        query,
+        values
+    );
+
+    return rows.map(mapTransaction);
 
 };
