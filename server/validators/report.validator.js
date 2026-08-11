@@ -25,3 +25,32 @@ export const yearlyReportSchema = Joi.object({
         .required()
 
 });
+
+export const customDateRangeReportSchema = Joi.object({
+
+    startDate: Joi.date()
+        .iso()
+        .required(),
+
+    endDate: Joi.date()
+        .iso()
+        .required()
+
+}).custom((value, helpers) => {
+
+    if (new Date(value.startDate) > new Date(value.endDate)) {
+
+        return helpers.error(
+            "dateRange.invalid"
+        );
+
+    }
+
+    return value;
+
+}).messages({
+
+    "dateRange.invalid":
+        "startDate must be before or equal to endDate."
+
+});

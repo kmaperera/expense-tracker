@@ -362,3 +362,20 @@ export const getYearlyReportService = async (
     };
 
 };
+
+export const getCustomDateRangeReportService = async (
+    userId,
+    startDate,
+    endDate
+) => {
+
+    return {
+
+        period: {
+            startDate,
+            endDate
+        }
+
+    };
+
+};

@@ -4,12 +4,14 @@ import validate from "../utils/validate.js";
 
 import { 
     monthlyReportSchema,
-    yearlyReportSchema 
+    yearlyReportSchema,
+    customDateRangeReportSchema 
 } from "../validators/report.validator.js";
 
 import {
     getMonthlyReportService,
-    getYearlyReportService
+    getYearlyReportService,
+    getCustomDateRangeReportService
 } from "../services/report.service.js";
 
 export const getMonthlyReport = asyncHandler(async (req, res) => {
@@ -51,6 +53,28 @@ export const getYearlyReport = asyncHandler(async (req, res) => {
         res,
         report,
         "Yearly report generated successfully."
+    );
+
+});
+
+export const getCustomDateRangeReport = asyncHandler(async (req, res) => {
+
+    validate(
+        customDateRangeReportSchema,
+        req.query
+    );
+
+    const report =
+        await getCustomDateRangeReportService(
+            req.user.id,
+            req.query.startDate,
+            req.query.endDate
+        );
+
+    return ApiResponse.success(
+        res,
+        report,
+        "Custom date range report generated successfully."
     );
 
 });
