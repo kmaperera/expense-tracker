@@ -187,6 +187,98 @@ export const getYearlyReportService = async (
 
     const summary = rows[0];
 
+    const [monthlyRows] = await pool.query(
+        `
+        SELECT
+
+            MONTH(t.transaction_date) AS month,
+
+            COALESCE(
+                SUM(
+                    CASE
+                        WHEN c.type = 'Income'
+                        THEN t.amount
+                        ELSE 0
+                    END
+                ),
+                0
+            ) AS income,
+
+            COALESCE(
+                SUM(
+                    CASE
+                        WHEN c.type = 'Expense'
+                        THEN t.amount
+                        ELSE 0
+                    END
+                ),
+                0
+            ) AS expense
+
+        FROM transactions t
+
+        INNER JOIN categories c
+            ON c.id = t.category_id
+
+        WHERE t.user_id = ?
+            AND YEAR(t.transaction_date) = ?
+
+        GROUP BY MONTH(t.transaction_date)
+
+        ORDER BY MONTH(t.transaction_date)
+        `,
+        [userId, year]
+    );
+
+    const monthNames = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+    ];
+
+    const monthlyBreakdown = [];
+
+    for (let month = 1; month <= 12; month++) {
+
+        const row = monthlyRows.find(
+            item => Number(item.month) === month
+        );
+
+        const income = row
+            ? Number(row.income)
+            : 0;
+
+        const expense = row
+            ? Number(row.expense)
+            : 0;
+
+        monthlyBreakdown.push({
+
+            month,
+
+            monthName:
+                monthNames[month - 1],
+
+            income,
+
+            expense,
+
+            balance:
+                income - expense
+
+        });
+
+    }
+
     return {
 
         period: {
@@ -208,7 +300,9 @@ export const getYearlyReportService = async (
             transactionCount:
                 Number(summary.transactionCount)
 
-        }
+        },
+
+        monthlyBreakdown
 
     };
 
