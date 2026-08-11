@@ -532,6 +532,25 @@ const getTransactionsForExport = async (
         order = "desc"
     } = options;
 
+    if (
+        type &&
+        !["Income", "Expense"].includes(type)
+    ) {
+        throw new Error(
+            "Type must be either Income or Expense."
+        );
+    }
+
+    if (
+        startDate &&
+        endDate &&
+        new Date(startDate) > new Date(endDate)
+    ) {
+        throw new Error(
+            "Start date cannot be later than end date."
+        );
+    }
+
     const sortFields = {
 
         transactionDate:
