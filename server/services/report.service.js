@@ -732,40 +732,314 @@ export const exportTransactionsPDFService = async (
     options = {}
 ) => {
 
+    const {
+        startDate,
+        endDate
+    } = options;
+
     const transactions =
         await getTransactionsForExport(
             userId,
             options
         );
 
-    const doc = new PDFDocument();
+    const doc = new PDFDocument({
+        size: "A4",
+        margin: 40
+    });
 
-    doc.fontSize(20)
-        .text("Transaction Report");
+    // ─────────────────────────────────────────────
+    // Title
+    // ─────────────────────────────────────────────
 
-    doc.moveDown();
+    doc
+        .fontSize(20)
+        .font("Helvetica-Bold")
+        .text("Transaction Report", {
+            align: "center"
+        });
 
-    doc.fontSize(12)
+    doc.moveDown(0.5);
+
+    doc
+        .fontSize(10)
+        .font("Helvetica")
         .text(
-            `Transactions: ${transactions.length}`
+            `Generated: ${new Date().toLocaleDateString()}`,
+            {
+                align: "center"
+            }
         );
 
     doc.moveDown();
 
+    // ─────────────────────────────────────────────
+    // Report period
+    // ─────────────────────────────────────────────
+
+    let periodText = "All Transactions";
+
+    if (startDate && endDate) {
+
+        periodText =
+            `Period: ${startDate} to ${endDate}`;
+
+    } else if (startDate) {
+
+        periodText =
+            `From: ${startDate}`;
+
+    } else if (endDate) {
+
+        periodText =
+            `Up to: ${endDate}`;
+
+    }
+
+    doc
+        .fontSize(11)
+        .font("Helvetica-Bold")
+        .text(periodText);
+
+    doc
+        .font("Helvetica")
+        .text(
+            `Total Transactions: ${transactions.length}`
+        );
+
+    doc.moveDown();
+
+    // ─────────────────────────────────────────────
+    // Table settings
+    // ─────────────────────────────────────────────
+
+    const tableTop = doc.y;
+
+    const columns = {
+
+        date: 40,
+
+        title: 125,
+
+        type: 250,
+
+        amount: 325,
+
+        category: 415
+
+    };
+
+    // ─────────────────────────────────────────────
+    // Table header
+    // ─────────────────────────────────────────────
+
+    doc
+        .font("Helvetica-Bold")
+        .fontSize(9);
+
+    doc.text(
+        "Date",
+        columns.date,
+        tableTop
+    );
+
+    doc.text(
+        "Title",
+        columns.title,
+        tableTop
+    );
+
+    doc.text(
+        "Type",
+        columns.type,
+        tableTop
+    );
+
+    doc.text(
+        "Amount",
+        columns.amount,
+        tableTop
+    );
+
+    doc.text(
+        "Category",
+        columns.category,
+        tableTop
+    );
+
+    doc.moveTo(
+        40,
+        tableTop + 15
+    )
+    .lineTo(
+        555,
+        tableTop + 15
+    )
+    .stroke();
+
+    let currentY =
+        tableTop + 22;
+
+    // ─────────────────────────────────────────────
+    // Transactions
+    // ─────────────────────────────────────────────
+
+    doc
+        .font("Helvetica")
+        .fontSize(8);
+
     transactions.forEach(transaction => {
 
-        doc.fontSize(10)
-            .text(
-                `${transaction.transactionDate} | ` +
-                `${transaction.title} | ` +
-                `${transaction.category?.type || ""} | ` +
-                `Rs. ${transaction.amount} | ` +
-                `${transaction.category?.name || ""}`
+        // Create a new page if necessary
+        if (currentY > 750) {
+
+            doc.addPage();
+
+            currentY = 40;
+
+            // Header on new page
+            doc
+                .font("Helvetica-Bold")
+                .fontSize(9);
+
+            doc.text(
+                "Date",
+                columns.date,
+                currentY
             );
 
-        doc.moveDown(0.5);
+            doc.text(
+                "Title",
+                columns.title,
+                currentY
+            );
+
+            doc.text(
+                "Type",
+                columns.type,
+                currentY
+            );
+
+            doc.text(
+                "Amount",
+                columns.amount,
+                currentY
+            );
+
+            doc.text(
+                "Category",
+                columns.category,
+                currentY
+            );
+
+            doc.moveTo(
+                40,
+                currentY + 15
+            )
+            .lineTo(
+                555,
+                currentY + 15
+            )
+            .stroke();
+
+            currentY += 22;
+
+            doc
+                .font("Helvetica")
+                .fontSize(8);
+
+        }
+
+        const date =
+            transaction.transactionDate
+                ? new Date(
+                    transaction.transactionDate
+                ).toLocaleDateString()
+                : "";
+
+        const title =
+            transaction.title || "";
+
+        const type =
+            transaction.category?.type || "";
+
+        const amount =
+            `Rs. ${Number(
+                transaction.amount || 0
+            ).toFixed(2)}`;
+
+        const category =
+            transaction.category?.name || "";
+
+        doc.text(
+            date,
+            columns.date,
+            currentY,
+            {
+                width: 75
+            }
+        );
+
+        doc.text(
+            title,
+            columns.title,
+            currentY,
+            {
+                width: 115
+            }
+        );
+
+        doc.text(
+            type,
+            columns.type,
+            currentY,
+            {
+                width: 70
+            }
+        );
+
+        doc.text(
+            amount,
+            columns.amount,
+            currentY,
+            {
+                width: 85
+            }
+        );
+
+        doc.text(
+            category,
+            columns.category,
+            currentY,
+            {
+                width: 110
+            }
+        );
+
+        currentY += 18;
 
     });
+
+    // ─────────────────────────────────────────────
+    // No transactions
+    // ─────────────────────────────────────────────
+
+    if (transactions.length === 0) {
+
+        doc
+            .fontSize(10)
+            .font("Helvetica")
+            .text(
+                "No transactions found for the selected filters.",
+                40,
+                currentY + 10
+            );
+
+    }
+
+    // ─────────────────────────────────────────────
+    // Finish PDF
+    // ─────────────────────────────────────────────
 
     doc.end();
 
