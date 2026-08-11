@@ -12,7 +12,8 @@ import {
     getMonthlyReportService,
     getYearlyReportService,
     getCustomDateRangeReportService,
-    exportTransactionsCSVService
+    exportTransactionsCSVService,
+    exportTransactionsPDFService
 } from "../services/report.service.js";
 
 export const getMonthlyReport = asyncHandler(async (req, res) => {
@@ -102,5 +103,30 @@ export const exportTransactionsCSV = asyncHandler(async (req, res) => {
     );
 
     return res.send(csv);
+
+});
+
+export const exportTransactionsPDF = asyncHandler(async (req, res) => {
+
+    const pdf =
+        await exportTransactionsPDFService(
+            req.user.id,
+            req.query
+        );
+
+    const filename =
+        `transactions-${new Date().toISOString().split("T")[0]}.pdf`;
+
+    res.setHeader(
+        "Content-Type",
+        "application/pdf"
+    );
+
+    res.setHeader(
+        "Content-Disposition",
+        `attachment; filename="${filename}"`
+    );
+
+    pdf.pipe(res);
 
 });

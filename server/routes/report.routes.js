@@ -4,7 +4,8 @@ import {
     getMonthlyReport,
     getYearlyReport,
     getCustomDateRangeReport,
-    exportTransactionsCSV
+    exportTransactionsCSV,
+    exportTransactionsPDF
 } from "../controllers/report.controller.js";
 
 const router = express.Router();
@@ -15,5 +16,6 @@ router.get("/monthly", getMonthlyReport);
 router.get("/yearly", getYearlyReport);
 router.get("/custom", getCustomDateRangeReport);
 router.get("/export/csv", exportTransactionsCSV);
+router.get("/export/pdf", exportTransactionsPDF);
 
 export default router;

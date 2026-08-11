@@ -2,6 +2,7 @@ import pool from "../config/db.js";
 import { mapTransaction } from "../utils/transaction.mapper.js";
 import { TRANSACTION_SELECT } from "../constants/transaction.select.js";
 import { Parser } from "json2csv";
+import PDFDocument from "pdfkit";
 
 export const getMonthlyReportService = async (
     userId,
@@ -695,5 +696,26 @@ export const exportTransactionsCSVService = async (
     const csv = parser.parse(csvData);
 
     return csv;
+
+};
+
+export const exportTransactionsPDFService = async (
+    userId,
+    options = {}
+) => {
+
+    const doc = new PDFDocument();
+
+    doc.fontSize(20)
+        .text("Transaction Report");
+
+    doc.moveDown();
+
+    doc.fontSize(12)
+        .text("PDF export is working.");
+
+    doc.end();
+
+    return doc;
 
 };
