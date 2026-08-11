@@ -411,6 +411,24 @@ export const getCustomDateRangeReportService = async (
 
     const summary = rows[0];
 
+    const [transactionRows] = await pool.query(
+        `
+        ${TRANSACTION_SELECT}
+
+        WHERE t.user_id = ?
+            AND t.transaction_date >= ?
+            AND t.transaction_date <= ?
+
+        ORDER BY
+            t.transaction_date DESC,
+            t.created_at DESC
+        `,
+        [userId, startDate, endDate]
+    );
+
+    const transactions =
+        transactionRows.map(mapTransaction);
+
     return {
 
         period: {
@@ -433,7 +451,9 @@ export const getCustomDateRangeReportService = async (
             transactionCount:
                 Number(summary.transactionCount)
 
-        }
+        },
+
+        transactions
 
     };
 
