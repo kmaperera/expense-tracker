@@ -517,7 +517,7 @@ export const getCustomDateRangeReportService = async (
 
 };
 
-export const exportTransactionsCSVService = async (
+const getTransactionsForExport = async (
     userId,
     options = {}
 ) => {
@@ -629,7 +629,6 @@ export const exportTransactionsCSVService = async (
 
     }
 
-    // Sorting
     query += `
         ORDER BY
             ${sortColumn} ${sortOrder},
@@ -641,8 +640,20 @@ export const exportTransactionsCSVService = async (
         values
     );
 
+    return rows.map(mapTransaction);
+
+};
+
+export const exportTransactionsCSVService = async (
+    userId,
+    options = {}
+) => {
+
     const transactions =
-        rows.map(mapTransaction);
+        await getTransactionsForExport(
+            userId,
+            options
+        );
 
     if (transactions.length === 0) {
 
@@ -693,9 +704,7 @@ export const exportTransactionsCSVService = async (
         fields: csvFields
     });
 
-    const csv = parser.parse(csvData);
-
-    return csv;
+    return parser.parse(csvData);
 
 };
 
@@ -703,6 +712,12 @@ export const exportTransactionsPDFService = async (
     userId,
     options = {}
 ) => {
+
+    const transactions =
+        await getTransactionsForExport(
+            userId,
+            options
+        );
 
     const doc = new PDFDocument();
 
@@ -712,7 +727,26 @@ export const exportTransactionsPDFService = async (
     doc.moveDown();
 
     doc.fontSize(12)
-        .text("PDF export is working.");
+        .text(
+            `Transactions: ${transactions.length}`
+        );
+
+    doc.moveDown();
+
+    transactions.forEach(transaction => {
+
+        doc.fontSize(10)
+            .text(
+                `${transaction.transactionDate} | ` +
+                `${transaction.title} | ` +
+                `${transaction.category?.type || ""} | ` +
+                `Rs. ${transaction.amount} | ` +
+                `${transaction.category?.name || ""}`
+            );
+
+        doc.moveDown(0.5);
+
+    });
 
     doc.end();
 
