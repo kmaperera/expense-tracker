@@ -9,6 +9,7 @@ import categoryRoutes from "./routes/category.routes.js";
 import transactionRoutes from "./routes/transaction.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
 import reportRoutes from "./routes/report.routes.js";
+import budgetRoutes from "./routes/budget.routes.js";
 
 const app = express();
 
@@ -54,6 +55,9 @@ app.use("/api/dashboard", dashboardRoutes);
 
 // Report Routes
 app.use("/api/reports", reportRoutes);
+
+// Budget Routes
+app.use("/api/budgets",budgetRoutes);
 
 // Error Handler
 app.use(errorHandler);
