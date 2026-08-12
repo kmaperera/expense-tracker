@@ -1,7 +1,8 @@
 import express from "express";
 
 import {
-    createBudgetController
+    addBudget,
+    getAllBudgets
 } from "../controllers/budget.controller.js";
 
 import {
@@ -12,9 +13,7 @@ const router = express.Router();
 
 router.use(authenticate);
 
-router.post(
-    "/",
-    createBudgetController
-);
+router.post("/", addBudget);
+router.get("/", getAllBudgets);
 
 export default router;

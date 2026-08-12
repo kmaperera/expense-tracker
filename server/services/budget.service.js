@@ -38,7 +38,7 @@ export const createBudget = async (
 
     const category = categories[0];
 
-    // Budget should only be for Expense categories
+    // Budget only allowed for Expense categories
     if (category.type !== "Expense") {
 
         const error = new Error(
@@ -129,6 +129,79 @@ export const createBudget = async (
         ]
     );
 
-    return rows[0];
+    if (rows.length === 0) {
+        return null;
+    }
+
+    const row = rows[0];
+
+    return {
+        id: row.id,
+        amount: Number(row.amount),
+
+        startDate: row.start_date,
+        endDate: row.end_date,
+
+        category: {
+            id: row.category_id,
+            name: row.category_name,
+            type: row.category_type
+        },
+
+        createdAt: row.created_at,
+        updatedAt: row.updated_at
+    };
+
+};
+
+export const getBudgets = async (userId) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            b.id,
+            b.amount,
+            b.start_date,
+            b.end_date,
+            b.created_at,
+            b.updated_at,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type
+
+        FROM budgets b
+
+        INNER JOIN categories c
+            ON c.id = b.category_id
+
+        WHERE b.user_id = ?
+
+        ORDER BY
+            b.start_date DESC,
+            b.created_at DESC
+        `,
+        [userId]
+    );
+
+    return rows.map(row => ({
+        id: row.id,
+
+        amount: Number(row.amount),
+
+        startDate: row.start_date,
+
+        endDate: row.end_date,
+
+        category: {
+            id: row.category_id,
+            name: row.category_name,
+            type: row.category_type
+        },
+
+        createdAt: row.created_at,
+
+        updatedAt: row.updated_at
+    }));
 
 };

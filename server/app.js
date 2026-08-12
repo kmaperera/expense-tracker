@@ -57,7 +57,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/reports", reportRoutes);
 
 // Budget Routes
-app.use("/api/budgets",budgetRoutes);
+app.use("/api/budgets", budgetRoutes);
 
 // Error Handler
 app.use(errorHandler);

@@ -1,51 +1,54 @@
-import { createBudget } from "../services/budget.service.js";
-import { createBudgetSchema } from "../validators/budget.validator.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import ApiResponse from "../utils/ApiResponse.js";
+import validate from "../utils/validate.js";
 
-export const createBudgetController = async (
-    req,
-    res,
-    next
-) => {
+import {
+    createBudgetSchema
+} from "../validators/budget.validator.js";
 
-    try {
+import {
+    createBudget,
+    getBudgets
+} from "../services/budget.service.js";
 
-        const {
-            error,
-            value
-        } = createBudgetSchema.validate(
+
+export const addBudget = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            createBudgetSchema,
             req.body
         );
-
-        if (error) {
-
-            return res.status(400).json({
-                success: false,
-                message: error.details[0].message
-            });
-
-        }
 
         const budget =
             await createBudget(
                 req.user.id,
-                value
+                req.body
             );
 
-        return res.status(201).json({
-
-            success: true,
-
-            message:
-                "Budget created successfully.",
-
-            data: budget
-
-        });
-
-    } catch (error) {
-
-        next(error);
+        return ApiResponse.success(
+            res,
+            budget,
+            "Budget created successfully.",
+            201
+        );
 
     }
+);
 
-};
+export const getAllBudgets = asyncHandler(
+    async (req, res) => {
+
+        const budgets =
+            await getBudgets(
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            budgets,
+            "Budgets retrieved successfully."
+        );
+
+    }
+);
