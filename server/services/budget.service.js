@@ -279,3 +279,186 @@ export const getBudgetById = async (
     };
 
 };
+
+export const updateBudget = async (
+    budgetId,
+    userId,
+    budgetData
+) => {
+
+    const {
+        categoryId,
+        amount,
+        startDate,
+        endDate
+    } = budgetData;
+
+    // Check whether the budget exists
+    const [existingBudget] = await pool.query(
+        `
+        SELECT id
+        FROM budgets
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            budgetId,
+            userId
+        ]
+    );
+
+    if (existingBudget.length === 0) {
+
+        const error = new Error(
+            "Budget not found."
+        );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    // Check category
+    const [categories] = await pool.query(
+        `
+        SELECT
+            id,
+            name,
+            type
+        FROM categories
+        WHERE id = ?
+        `,
+        [categoryId]
+    );
+
+    if (categories.length === 0) {
+
+        const error = new Error(
+            "Category not found."
+        );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    const category = categories[0];
+
+    // Budget only allowed for Expense categories
+    if (category.type !== "Expense") {
+
+        const error = new Error(
+            "Budgets can only be created for expense categories."
+        );
+
+        error.statusCode = 400;
+
+        throw error;
+    }
+
+    // Check overlapping budgets
+    // Exclude the budget being updated
+    const [overlappingBudgets] = await pool.query(
+        `
+        SELECT id
+        FROM budgets
+        WHERE user_id = ?
+        AND category_id = ?
+        AND id != ?
+        AND start_date <= ?
+        AND end_date >= ?
+        `,
+        [
+            userId,
+            categoryId,
+            budgetId,
+            endDate,
+            startDate
+        ]
+    );
+
+    if (overlappingBudgets.length > 0) {
+
+        const error = new Error(
+            "A budget already exists for this category during the selected period."
+        );
+
+        error.statusCode = 409;
+
+        throw error;
+    }
+
+    // Update budget
+    await pool.query(
+        `
+        UPDATE budgets
+        SET
+            category_id = ?,
+            amount = ?,
+            start_date = ?,
+            end_date = ?
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            categoryId,
+            amount,
+            startDate,
+            endDate,
+            budgetId,
+            userId
+        ]
+    );
+
+    // Get updated budget
+    const [rows] = await pool.query(
+        `
+        SELECT
+            b.id,
+            b.amount,
+            b.start_date,
+            b.end_date,
+            b.created_at,
+            b.updated_at,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type
+
+        FROM budgets b
+
+        INNER JOIN categories c
+            ON c.id = b.category_id
+
+        WHERE b.id = ?
+        AND b.user_id = ?
+        `,
+        [
+            budgetId,
+            userId
+        ]
+    );
+
+    const row = rows[0];
+
+    return {
+        id: row.id,
+
+        amount: Number(row.amount),
+
+        startDate: row.start_date,
+
+        endDate: row.end_date,
+
+        category: {
+            id: row.category_id,
+            name: row.category_name,
+            type: row.category_type
+        },
+
+        createdAt: row.created_at,
+
+        updatedAt: row.updated_at
+    };
+
+};

@@ -10,7 +10,8 @@ import {
 import {
     createBudget,
     getBudgets,
-    getBudgetById
+    getBudgetById,
+    updateBudget
 } from "../services/budget.service.js";
 
 
@@ -73,6 +74,35 @@ export const getBudget = asyncHandler(
             res,
             budget,
             "Budget retrieved successfully."
+        );
+
+    }
+);
+
+export const editBudget = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            budgetIdSchema,
+            req.params
+        );
+
+        validate(
+            createBudgetSchema,
+            req.body
+        );
+
+        const budget =
+            await updateBudget(
+                req.params.id,
+                req.user.id,
+                req.body
+            );
+
+        return ApiResponse.success(
+            res,
+            budget,
+            "Budget updated successfully."
         );
 
     }
