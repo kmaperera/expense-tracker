@@ -22,3 +22,12 @@ export const createBudgetSchema = Joi.object({
         .required()
 
 });
+
+export const budgetIdSchema = Joi.object({
+
+    id: Joi.number()
+        .integer()
+        .positive()
+        .required()
+
+});

@@ -3,12 +3,14 @@ import ApiResponse from "../utils/ApiResponse.js";
 import validate from "../utils/validate.js";
 
 import {
-    createBudgetSchema
+    createBudgetSchema,
+    budgetIdSchema
 } from "../validators/budget.validator.js";
 
 import {
     createBudget,
-    getBudgets
+    getBudgets,
+    getBudgetById
 } from "../services/budget.service.js";
 
 
@@ -48,6 +50,29 @@ export const getAllBudgets = asyncHandler(
             res,
             budgets,
             "Budgets retrieved successfully."
+        );
+
+    }
+);
+
+export const getBudget = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            budgetIdSchema,
+            req.params
+        );
+
+        const budget =
+            await getBudgetById(
+                req.params.id,
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            budget,
+            "Budget retrieved successfully."
         );
 
     }

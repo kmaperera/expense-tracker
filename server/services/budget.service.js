@@ -205,3 +205,77 @@ export const getBudgets = async (userId) => {
     }));
 
 };
+
+export const getBudgetById = async (
+    budgetId,
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            b.id,
+            b.amount,
+            b.start_date,
+            b.end_date,
+            b.created_at,
+            b.updated_at,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type
+
+        FROM budgets b
+
+        INNER JOIN categories c
+            ON c.id = b.category_id
+
+        WHERE b.id = ?
+        AND b.user_id = ?
+        `,
+        [
+            budgetId,
+            userId
+        ]
+    );
+
+    if (rows.length === 0) {
+
+        const error = new Error(
+            "Budget not found."
+        );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    const row = rows[0];
+
+    return {
+
+        id: row.id,
+
+        amount: Number(row.amount),
+
+        startDate: row.start_date,
+
+        endDate: row.end_date,
+
+        category: {
+
+            id: row.category_id,
+
+            name: row.category_name,
+
+            type: row.category_type
+
+        },
+
+        createdAt: row.created_at,
+
+        updatedAt: row.updated_at
+
+    };
+
+};
