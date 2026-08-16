@@ -11,7 +11,8 @@ import {
     createBudget,
     getBudgets,
     getBudgetById,
-    updateBudget
+    updateBudget,
+    deleteBudget
 } from "../services/budget.service.js";
 
 
@@ -103,6 +104,28 @@ export const editBudget = asyncHandler(
             res,
             budget,
             "Budget updated successfully."
+        );
+
+    }
+);
+
+export const removeBudget = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            budgetIdSchema,
+            req.params
+        );
+
+        await deleteBudget(
+            req.params.id,
+            req.user.id
+        );
+
+        return ApiResponse.success(
+            res,
+            null,
+            "Budget deleted successfully."
         );
 
     }

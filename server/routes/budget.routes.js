@@ -4,7 +4,8 @@ import {
     addBudget,
     getAllBudgets,
     getBudget,
-    editBudget
+    editBudget,
+    removeBudget
 } from "../controllers/budget.controller.js";
 
 import {
@@ -19,5 +20,6 @@ router.post("/", addBudget);
 router.get("/", getAllBudgets);
 router.get("/:id", getBudget);
 router.put("/:id", editBudget);
+router.delete("/:id", removeBudget);
 
 export default router;

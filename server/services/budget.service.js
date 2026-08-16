@@ -462,3 +462,48 @@ export const updateBudget = async (
     };
 
 };
+
+export const deleteBudget = async (
+    budgetId,
+    userId
+) => {
+
+    // Check whether the budget exists
+    const [existingBudget] = await pool.query(
+        `
+        SELECT id
+        FROM budgets
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            budgetId,
+            userId
+        ]
+    );
+
+    if (existingBudget.length === 0) {
+
+        const error = new Error(
+            "Budget not found."
+        );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    // Delete budget
+    await pool.query(
+        `
+        DELETE FROM budgets
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            budgetId,
+            userId
+        ]
+    );
+
+};
