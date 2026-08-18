@@ -206,6 +206,48 @@ export const getBudgets = async (userId) => {
 
 };
 
+const getBudgetSpending = async (
+    userId,
+    categoryId,
+    startDate,
+    endDate
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            COALESCE(
+                SUM(t.amount),
+                0
+            ) AS spent
+
+        FROM transactions t
+
+        INNER JOIN categories c
+        ON c.id = t.category_id
+
+        WHERE t.user_id = ?
+
+        AND t.category_id = ?
+
+        AND c.type = 'Expense'
+
+        AND t.transaction_date >= ?
+
+        AND t.transaction_date < DATE_ADD(?, INTERVAL 1 DAY)
+        `,
+        [
+            userId,
+            categoryId,
+            startDate,
+            endDate
+        ]
+    );
+
+    return Number(rows[0].spent);
+
+};
+
 export const getBudgetById = async (
     budgetId,
     userId
@@ -252,11 +294,36 @@ export const getBudgetById = async (
 
     const row = rows[0];
 
+    const spent = await getBudgetSpending(
+        userId,
+        row.category_id,
+        row.start_date,
+        row.end_date
+    );
+
+    const budgetAmount = Number(
+        row.amount
+    );
+
+    const remaining = Math.max(
+        budgetAmount - spent,
+        0
+    );
+
+    const percentage =
+        budgetAmount > 0
+            ? Number(
+                (
+                    (spent / budgetAmount) * 100
+                ).toFixed(2)
+            )
+            : 0;
+
     return {
 
         id: row.id,
 
-        amount: Number(row.amount),
+        amount: budgetAmount,
 
         startDate: row.start_date,
 
@@ -269,6 +336,16 @@ export const getBudgetById = async (
             name: row.category_name,
 
             type: row.category_type
+
+        },
+
+        spending: {
+
+            spent,
+
+            remaining,
+
+            percentage
 
         },
 
