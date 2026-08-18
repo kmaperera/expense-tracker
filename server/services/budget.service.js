@@ -732,3 +732,78 @@ export const getBudgetSummary = async (
     };
 
 };
+
+export const getBudgetVsActual = async (
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            b.id AS budget_id,
+            b.amount AS budget_amount,
+            b.start_date,
+            b.end_date,
+
+            c.id AS category_id,
+            c.name AS category_name,
+
+            COALESCE(
+                SUM(t.amount),
+                0
+            ) AS actual_spending
+
+        FROM budgets b
+
+        INNER JOIN categories c
+            ON c.id = b.category_id
+
+        LEFT JOIN transactions t
+            ON t.user_id = b.user_id
+            AND t.category_id = b.category_id
+            AND t.transaction_date >= b.start_date
+            AND t.transaction_date < DATE_ADD(
+                b.end_date,
+                INTERVAL 1 DAY
+            )
+
+        WHERE b.user_id = ?
+
+        AND c.type = 'Expense'
+
+        GROUP BY
+            b.id,
+            b.amount,
+            b.start_date,
+            b.end_date,
+            c.id,
+            c.name
+
+        ORDER BY
+            b.start_date DESC,
+            b.created_at DESC
+        `,
+        [userId]
+    );
+
+    return rows.map(row => ({
+        budgetId: row.budget_id,
+
+        budgetAmount: Number(row.budget_amount),
+
+        startDate: row.start_date,
+
+        endDate: row.end_date,
+
+        category: {
+            id: row.category_id,
+            name: row.category_name
+        },
+
+        actualSpending: Number(row.actual_spending),
+
+        variance:
+            Number(row.budget_amount) -
+            Number(row.actual_spending)
+    }));
+};

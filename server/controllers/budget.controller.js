@@ -13,7 +13,8 @@ import {
     getBudgetById,
     updateBudget,
     deleteBudget,
-    getBudgetSummary
+    getBudgetSummary,
+    getBudgetVsActual
 } from "../services/budget.service.js";
 
 
@@ -144,6 +145,23 @@ export const getSummary = asyncHandler(
             res,
             summary,
             "Budget summary retrieved successfully."
+        );
+
+    }
+);
+
+export const getVsActual = asyncHandler(
+    async (req, res) => {
+
+        const data =
+            await getBudgetVsActual(
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            data,
+            "Budget vs actual spending retrieved successfully."
         );
 
     }
