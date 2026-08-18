@@ -584,3 +584,151 @@ export const deleteBudget = async (
     );
 
 };
+
+export const getBudgetSummary = async (
+    userId
+) => {
+
+    const [budgets] = await pool.query(
+        `
+        SELECT
+            b.id,
+            b.amount,
+            b.start_date,
+            b.end_date,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type
+
+        FROM budgets b
+
+        INNER JOIN categories c
+            ON c.id = b.category_id
+
+        WHERE b.user_id = ?
+
+        ORDER BY
+            b.start_date DESC,
+            b.created_at DESC
+        `,
+        [userId]
+    );
+
+    let totalBudgetAmount = 0;
+    let totalSpent = 0;
+
+    const budgetDetails = [];
+
+    for (const budget of budgets) {
+
+        const budgetAmount =
+            Number(budget.amount);
+
+        const spent =
+            await getBudgetSpending(
+                userId,
+                budget.category_id,
+                budget.start_date,
+                budget.end_date
+            );
+
+        const remaining =
+            Math.max(
+                budgetAmount - spent,
+                0
+            );
+
+        const percentage =
+            budgetAmount > 0
+                ? Number(
+                    (
+                        (spent / budgetAmount) * 100
+                    ).toFixed(2)
+                )
+                : 0;
+
+        let status = "On Track";
+
+        if (percentage >= 100) {
+
+            status = "Exceeded";
+
+        } else if (percentage >= 80) {
+
+            status = "Warning";
+
+        }
+
+        totalBudgetAmount += budgetAmount;
+        totalSpent += spent;
+
+        budgetDetails.push({
+
+            id: budget.id,
+
+            category: {
+
+                id: budget.category_id,
+
+                name: budget.category_name,
+
+                type: budget.category_type
+
+            },
+
+            amount: budgetAmount,
+
+            spent,
+
+            remaining,
+
+            percentage,
+
+            status,
+
+            startDate: budget.start_date,
+
+            endDate: budget.end_date
+
+        });
+
+    }
+
+    const totalRemaining =
+        Math.max(
+            totalBudgetAmount - totalSpent,
+            0
+        );
+
+    const overallPercentage =
+        totalBudgetAmount > 0
+            ? Number(
+                (
+                    (totalSpent / totalBudgetAmount) * 100
+                ).toFixed(2)
+            )
+            : 0;
+
+    return {
+
+        summary: {
+
+            totalBudgets:
+                budgets.length,
+
+            totalBudgetAmount,
+
+            totalSpent,
+
+            totalRemaining,
+
+            overallPercentage
+
+        },
+
+        budgets: budgetDetails
+
+    };
+
+};
