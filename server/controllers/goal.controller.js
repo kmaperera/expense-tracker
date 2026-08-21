@@ -12,7 +12,8 @@ import {
     createGoal,
     getGoals,
     getGoalById,
-    updateGoal
+    updateGoal,
+    deleteGoal
 } from "../services/goal.service.js";
 
 
@@ -104,6 +105,28 @@ export const editGoal = asyncHandler(
             res,
             goal,
             "Financial goal updated successfully."
+        );
+
+    }
+);
+
+export const removeGoal = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            goalIdSchema,
+            req.params
+        );
+
+        await deleteGoal(
+            req.params.id,
+            req.user.id
+        );
+
+        return ApiResponse.success(
+            res,
+            null,
+            "Financial goal deleted successfully."
         );
 
     }

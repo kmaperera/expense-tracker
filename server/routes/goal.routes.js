@@ -8,7 +8,8 @@ import {
     addGoal,
     getAllGoals,
     getGoal,
-    editGoal
+    editGoal,
+    removeGoal
 } from "../controllers/goal.controller.js";
 
 
@@ -20,5 +21,6 @@ router.post("/", addGoal);
 router.get("/", getAllGoals);
 router.get("/:id", getGoal);
 router.put("/:id", editGoal);
+router.delete("/:id", removeGoal);
 
 export default router;

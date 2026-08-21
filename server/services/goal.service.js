@@ -314,3 +314,36 @@ export const updateGoal = async (
     };
 
 };
+
+export const deleteGoal = async (
+    goalId,
+    userId
+) => {
+
+    const [result] = await pool.query(
+        `
+        DELETE FROM financial_goals
+
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            goalId,
+            userId
+        ]
+    );
+
+    if (result.affectedRows === 0) {
+
+        const error =
+            new Error(
+                "Financial goal not found."
+            );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    return true;
+};
