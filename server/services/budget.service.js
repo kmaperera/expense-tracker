@@ -801,6 +801,11 @@ export const getBudgetVsActual = async (
         const actual =
             Number(row.actual_spending);
 
+        const variance =
+            Number(
+                (budgeted - actual).toFixed(2)
+            );
+
         return {
 
             budgetId: row.budget_id,
@@ -814,6 +819,8 @@ export const getBudgetVsActual = async (
             budgeted,
 
             actual,
+
+            variance,
 
             startDate: row.start_date,
 
