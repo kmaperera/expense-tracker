@@ -171,14 +171,14 @@ export const getVsActual = asyncHandler(
 export const getAlerts = asyncHandler(
     async (req, res) => {
 
-        const alerts =
+        const result =
             await getSpendingAlerts(
                 req.user.id
             );
 
         return ApiResponse.success(
             res,
-            alerts,
+            result,
             "Spending alerts retrieved successfully."
         );
 

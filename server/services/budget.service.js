@@ -1006,7 +1006,6 @@ export const getSpendingAlerts = async (
         )
         .map((budget) => {
 
-            // Budget has been exceeded
             if (budget.percentage > 100) {
 
                 const overspent =
@@ -1032,7 +1031,6 @@ export const getSpendingAlerts = async (
 
             }
 
-            // Budget has exactly reached its limit
             if (budget.percentage === 100) {
 
                 return {
@@ -1050,7 +1048,6 @@ export const getSpendingAlerts = async (
 
             }
 
-            // 80% - 99.99%
             return {
 
                 ...budget,
@@ -1066,6 +1063,64 @@ export const getSpendingAlerts = async (
 
         });
 
-    return alerts;
+
+    const warnings =
+        alerts.filter(
+            (alert) =>
+                alert.alertType === "WARNING"
+        ).length;
+
+
+    const limitReached =
+        alerts.filter(
+            (alert) =>
+                alert.alertType === "LIMIT_REACHED"
+        ).length;
+
+
+    const overspent =
+        alerts.filter(
+            (alert) =>
+                alert.alertType === "OVERSPENT"
+        ).length;
+
+
+    return {
+
+        summary: {
+
+            totalAlerts:
+                alerts.length,
+
+            warnings,
+
+            limitReached,
+
+            overspent
+
+        },
+
+        alerts
+
+    };
+
+    return {
+
+        summary: {
+
+            totalAlerts:
+                alerts.length,
+
+            warnings,
+
+            limitReached,
+
+            overspent
+
+        },
+
+        alerts
+
+    };
 
     };
