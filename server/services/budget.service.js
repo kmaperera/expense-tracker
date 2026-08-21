@@ -950,28 +950,55 @@ export const getSpendingAlerts = async (
         [userId]
     );
 
-    return rows.map((row) => ({
+    return rows.map((row) => {
 
-        budgetId: row.budget_id,
+    const budgeted =
+        Number(row.budget_amount);
 
-        category: {
-            id: row.category_id,
-            name: row.category_name,
-            type: row.category_type
-        },
+    const spent =
+        Number(row.actual_spending);
 
-        budgeted:
-            Number(row.budget_amount),
+    const remaining =
+        Math.max(
+            budgeted - spent,
+            0
+        );
 
-        spent:
-            Number(row.actual_spending),
+    const percentage =
+        budgeted > 0
+            ? Number(
+                (
+                    (spent / budgeted) * 100
+                ).toFixed(2)
+            )
+            : 0;
 
-        startDate:
-            row.start_date,
+    return {
 
-        endDate:
-            row.end_date
+            budgetId: row.budget_id,
 
-    }));
+            category: {
+                id: row.category_id,
+                name: row.category_name,
+                type: row.category_type
+            },
+
+            budgeted,
+
+            spent,
+
+            remaining,
+
+            percentage,
+
+            startDate:
+                row.start_date,
+
+            endDate:
+                row.end_date
+
+        };
+
+    });
 
 };
