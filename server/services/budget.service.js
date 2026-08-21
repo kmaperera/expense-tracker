@@ -815,6 +815,18 @@ export const getBudgetVsActual = async (
                 )
                 : 0;
 
+        let status = "Under Budget";
+
+        if (utilization >= 100) {
+
+            status = "Over Budget";
+
+        } else if (utilization >= 80) {
+
+            status = "Near Limit";
+
+        }
+
         return {
 
             budgetId: row.budget_id,
@@ -832,6 +844,8 @@ export const getBudgetVsActual = async (
             variance,
 
             utilization,
+
+            status,
 
             startDate: row.start_date,
 
