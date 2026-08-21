@@ -318,3 +318,117 @@ export const updateGoalProgress = async (
     );
 
 };
+
+export const getGoalsSummary = async (
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            title,
+            target_amount,
+            saved_amount,
+            target_date,
+            description,
+            created_at,
+            updated_at
+
+        FROM financial_goals
+
+        WHERE user_id = ?
+        `,
+        [userId]
+    );
+
+    const goals =
+        rows.map(mapGoal);
+
+    const totalGoals =
+        goals.length;
+
+    const completedGoals =
+        goals.filter(
+            (goal) =>
+                goal.status === "COMPLETED"
+        ).length;
+
+    const inProgressGoals =
+        goals.filter(
+            (goal) =>
+                goal.status === "IN_PROGRESS"
+        ).length;
+
+    const overdueGoals =
+        goals.filter(
+            (goal) =>
+                goal.status === "OVERDUE"
+        ).length;
+
+
+    const totalTargetAmount =
+        goals.reduce(
+            (total, goal) =>
+                total + goal.targetAmount,
+            0
+        );
+
+    const totalSavedAmount =
+        goals.reduce(
+            (total, goal) =>
+                total + goal.savedAmount,
+            0
+        );
+
+    const totalRemainingAmount =
+        goals.reduce(
+            (total, goal) =>
+                total + goal.remainingAmount,
+            0
+        );
+
+
+    const overallProgressPercentage =
+        totalTargetAmount > 0
+            ? Number(
+                (
+                    (
+                        totalSavedAmount /
+                        totalTargetAmount
+                    ) * 100
+                ).toFixed(2)
+            )
+            : 0;
+
+
+    return {
+
+        totalGoals,
+
+        completedGoals,
+
+        inProgressGoals,
+
+        overdueGoals,
+
+        totalTargetAmount:
+            Number(
+                totalTargetAmount.toFixed(2)
+            ),
+
+        totalSavedAmount:
+            Number(
+                totalSavedAmount.toFixed(2)
+            ),
+
+        totalRemainingAmount:
+            Number(
+                totalRemainingAmount.toFixed(2)
+            ),
+
+        overallProgressPercentage
+
+    };
+
+};

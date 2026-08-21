@@ -15,7 +15,8 @@ import {
     getGoalById,
     updateGoal,
     deleteGoal,
-    updateGoalProgress
+    updateGoalProgress,
+    getGoalsSummary
 } from "../services/goal.service.js";
 
 
@@ -158,6 +159,23 @@ export const updateProgress = asyncHandler(
             res,
             goal,
             "Financial goal progress updated successfully."
+        );
+
+    }
+);
+
+export const getGoalSummary = asyncHandler(
+    async (req, res) => {
+
+        const summary =
+            await getGoalsSummary(
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            summary,
+            "Financial goals summary retrieved successfully."
         );
 
     }
