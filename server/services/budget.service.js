@@ -894,3 +894,84 @@ export const getBudgetVsActual = async (
     };
 
 };
+
+export const getSpendingAlerts = async (
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            b.id AS budget_id,
+            b.amount AS budget_amount,
+            b.start_date,
+            b.end_date,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type,
+
+            COALESCE(
+                SUM(t.amount),
+                0
+            ) AS actual_spending
+
+        FROM budgets b
+
+        INNER JOIN categories c
+            ON c.id = b.category_id
+
+        LEFT JOIN transactions t
+            ON t.user_id = b.user_id
+            AND t.category_id = b.category_id
+            AND t.transaction_date >= b.start_date
+            AND t.transaction_date < DATE_ADD(
+                b.end_date,
+                INTERVAL 1 DAY
+            )
+
+        WHERE b.user_id = ?
+        AND c.type = 'Expense'
+
+        GROUP BY
+            b.id,
+            b.amount,
+            b.start_date,
+            b.end_date,
+            c.id,
+            c.name,
+            c.type,
+            b.created_at
+
+        ORDER BY
+            b.start_date DESC,
+            b.created_at DESC
+        `,
+        [userId]
+    );
+
+    return rows.map((row) => ({
+
+        budgetId: row.budget_id,
+
+        category: {
+            id: row.category_id,
+            name: row.category_name,
+            type: row.category_type
+        },
+
+        budgeted:
+            Number(row.budget_amount),
+
+        spent:
+            Number(row.actual_spending),
+
+        startDate:
+            row.start_date,
+
+        endDate:
+            row.end_date
+
+    }));
+
+};
