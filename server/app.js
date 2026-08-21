@@ -11,6 +11,7 @@ import dashboardRoutes from "./routes/dashboard.routes.js";
 import reportRoutes from "./routes/report.routes.js";
 import budgetRoutes from "./routes/budget.routes.js";
 import goalRoutes from "./routes/goal.routes.js";
+import recurringRoutes from "./routes/recurring.routes.js";
 
 const app = express();
 
@@ -62,6 +63,9 @@ app.use("/api/budgets", budgetRoutes);
 
 // Goal Routes
 app.use("/api/goals", goalRoutes);
+
+// Recurring Transaction Routes
+app.use("/api/recurring-transactions", recurringRoutes);
 
 // Error Handler
 app.use(errorHandler);
