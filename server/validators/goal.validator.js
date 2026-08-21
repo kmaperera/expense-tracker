@@ -68,3 +68,12 @@ export const updateGoalSchema = Joi.object({
         .optional()
 
 });
+
+export const updateGoalProgressSchema = Joi.object({
+
+    amount: Joi.number()
+        .positive()
+        .precision(2)
+        .required()
+
+});

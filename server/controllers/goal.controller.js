@@ -5,7 +5,8 @@ import validate from "../utils/validate.js";
 import {
     createGoalSchema,
     goalIdSchema,
-    updateGoalSchema
+    updateGoalSchema,
+    updateGoalProgressSchema
 } from "../validators/goal.validator.js";
 
 import {
@@ -13,7 +14,8 @@ import {
     getGoals,
     getGoalById,
     updateGoal,
-    deleteGoal
+    deleteGoal,
+    updateGoalProgress
 } from "../services/goal.service.js";
 
 
@@ -127,6 +129,35 @@ export const removeGoal = asyncHandler(
             res,
             null,
             "Financial goal deleted successfully."
+        );
+
+    }
+);
+
+export const updateProgress = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            goalIdSchema,
+            req.params
+        );
+
+        validate(
+            updateGoalProgressSchema,
+            req.body
+        );
+
+        const goal =
+            await updateGoalProgress(
+                req.params.id,
+                req.user.id,
+                req.body.amount
+            );
+
+        return ApiResponse.success(
+            res,
+            goal,
+            "Financial goal progress updated successfully."
         );
 
     }

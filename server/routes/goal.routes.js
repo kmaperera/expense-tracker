@@ -9,7 +9,8 @@ import {
     getAllGoals,
     getGoal,
     editGoal,
-    removeGoal
+    removeGoal,
+    updateProgress
 } from "../controllers/goal.controller.js";
 
 
@@ -19,6 +20,7 @@ router.use(authenticate);
 
 router.post("/", addGoal);
 router.get("/", getAllGoals);
+router.patch("/:id/progress", updateProgress);
 router.get("/:id", getGoal);
 router.put("/:id", editGoal);
 router.delete("/:id", removeGoal);
