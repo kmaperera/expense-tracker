@@ -7,7 +7,8 @@ import {
 import {
     addRecurringTransaction,
     getAllRecurringTransactions,
-    getRecurringTransaction
+    getRecurringTransaction,
+    editRecurringTransaction
 } from "../controllers/recurring.controller.js";
 
 
@@ -18,5 +19,6 @@ router.use(authenticate);
 router.post("/", addRecurringTransaction);
 router.get("/", getAllRecurringTransactions);
 router.get("/:id", getRecurringTransaction);
+router.put("/:id", editRecurringTransaction);
 
 export default router;

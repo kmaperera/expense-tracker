@@ -4,13 +4,15 @@ import validate from "../utils/validate.js";
 
 import {
     createRecurringTransactionSchema,
-    recurringTransactionIdSchema
+    recurringTransactionIdSchema,
+    updateRecurringTransactionSchema
 } from "../validators/recurring.validator.js";
 
 import {
     createRecurringTransaction,
     getRecurringTransactions,
-    getRecurringTransactionById
+    getRecurringTransactionById,
+    updateRecurringTransaction
 } from "../services/recurring.service.js";
 
 
@@ -73,6 +75,35 @@ export const getRecurringTransaction = asyncHandler(
             res,
             recurringTransaction,
             "Recurring transaction retrieved successfully."
+        );
+
+    }
+);
+
+export const editRecurringTransaction = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            recurringTransactionIdSchema,
+            req.params
+        );
+
+        validate(
+            updateRecurringTransactionSchema,
+            req.body
+        );
+
+        const recurringTransaction =
+            await updateRecurringTransaction(
+                req.params.id,
+                req.user.id,
+                req.body
+            );
+
+        return ApiResponse.success(
+            res,
+            recurringTransaction,
+            "Recurring transaction updated successfully."
         );
 
     }
