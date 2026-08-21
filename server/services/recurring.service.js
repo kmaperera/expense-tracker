@@ -158,3 +158,84 @@ export const createRecurringTransaction = async (
     };
 
 };
+
+export const getRecurringTransactions = async (
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            rt.id,
+            rt.title,
+            rt.amount,
+            rt.description,
+            rt.frequency,
+            rt.start_date,
+            rt.next_run_date,
+            rt.end_date,
+            rt.is_active,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type,
+
+            rt.created_at,
+            rt.updated_at
+
+        FROM recurring_transactions rt
+
+        INNER JOIN categories c
+            ON c.id = rt.category_id
+
+        WHERE rt.user_id = ?
+
+        ORDER BY
+            rt.next_run_date ASC,
+            rt.created_at DESC
+        `,
+        [userId]
+    );
+
+    return rows.map((recurring) => ({
+
+        id: recurring.id,
+
+        title: recurring.title,
+
+        amount:
+            Number(recurring.amount),
+
+        description:
+            recurring.description,
+
+        frequency:
+            recurring.frequency,
+
+        startDate:
+            recurring.start_date,
+
+        nextRunDate:
+            recurring.next_run_date,
+
+        endDate:
+            recurring.end_date,
+
+        isActive:
+            Boolean(recurring.is_active),
+
+        category: {
+            id: recurring.category_id,
+            name: recurring.category_name,
+            type: recurring.category_type
+        },
+
+        createdAt:
+            recurring.created_at,
+
+        updatedAt:
+            recurring.updated_at
+
+    }));
+
+};

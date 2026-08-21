@@ -7,7 +7,8 @@ import {
 } from "../validators/recurring.validator.js";
 
 import {
-    createRecurringTransaction
+    createRecurringTransaction,
+    getRecurringTransactions
 } from "../services/recurring.service.js";
 
 
@@ -30,6 +31,23 @@ export const addRecurringTransaction = asyncHandler(
             recurringTransaction,
             "Recurring transaction created successfully.",
             201
+        );
+
+    }
+);
+
+export const getAllRecurringTransactions = asyncHandler(
+    async (req, res) => {
+
+        const recurringTransactions =
+            await getRecurringTransactions(
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            recurringTransactions,
+            "Recurring transactions retrieved successfully."
         );
 
     }
