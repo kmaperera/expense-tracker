@@ -793,7 +793,10 @@ export const getBudgetVsActual = async (
         [userId]
     );
 
-    return rows.map((row) => {
+    let totalBudgeted = 0;
+    let totalActual = 0;
+
+    const budgets = rows.map((row) => {
 
         const budgeted =
             Number(row.budget_amount);
@@ -827,6 +830,9 @@ export const getBudgetVsActual = async (
 
         }
 
+        totalBudgeted += budgeted;
+        totalActual += actual;
+
         return {
 
             budgetId: row.budget_id,
@@ -854,5 +860,37 @@ export const getBudgetVsActual = async (
         };
 
     });
+
+    const totalVariance =
+        Number(
+            (totalBudgeted - totalActual).toFixed(2)
+        );
+
+    const overallUtilization =
+        totalBudgeted > 0
+            ? Number(
+                (
+                    (totalActual / totalBudgeted) * 100
+                ).toFixed(2)
+            )
+            : 0;
+
+    return {
+
+        summary: {
+
+            totalBudgeted,
+
+            totalActual,
+
+            totalVariance,
+
+            overallUtilization
+
+        },
+
+        budgets
+
+    };
 
 };
