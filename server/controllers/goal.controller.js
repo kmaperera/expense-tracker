@@ -4,13 +4,15 @@ import validate from "../utils/validate.js";
 
 import {
     createGoalSchema,
-    goalIdSchema
+    goalIdSchema,
+    updateGoalSchema
 } from "../validators/goal.validator.js";
 
 import {
     createGoal,
     getGoals,
-    getGoalById
+    getGoalById,
+    updateGoal
 } from "../services/goal.service.js";
 
 
@@ -73,6 +75,35 @@ export const getGoal = asyncHandler(
             res,
             goal,
             "Financial goal retrieved successfully."
+        );
+
+    }
+);
+
+export const editGoal = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            goalIdSchema,
+            req.params
+        );
+
+        validate(
+            updateGoalSchema,
+            req.body
+        );
+
+        const goal =
+            await updateGoal(
+                req.params.id,
+                req.user.id,
+                req.body
+            );
+
+        return ApiResponse.success(
+            res,
+            goal,
+            "Financial goal updated successfully."
         );
 
     }

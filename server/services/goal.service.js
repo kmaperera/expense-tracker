@@ -210,3 +210,107 @@ export const getGoalById = async (
     };
 
 };
+
+export const updateGoal = async (
+    goalId,
+    userId,
+    goalData
+) => {
+
+    const {
+        title,
+        targetAmount,
+        savedAmount,
+        targetDate,
+        description
+    } = goalData;
+
+    const [result] = await pool.query(
+        `
+        UPDATE financial_goals
+
+        SET
+            title = ?,
+            target_amount = ?,
+            saved_amount = ?,
+            target_date = ?,
+            description = ?
+
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            title,
+            targetAmount,
+            savedAmount,
+            targetDate,
+            description || null,
+            goalId,
+            userId
+        ]
+    );
+
+    if (result.affectedRows === 0) {
+
+        const error =
+            new Error(
+                "Financial goal not found."
+            );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            title,
+            target_amount,
+            saved_amount,
+            target_date,
+            description,
+            created_at,
+            updated_at
+
+        FROM financial_goals
+
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            goalId,
+            userId
+        ]
+    );
+
+    const goal = rows[0];
+
+    return {
+
+        id: goal.id,
+
+        title: goal.title,
+
+        targetAmount:
+            Number(goal.target_amount),
+
+        savedAmount:
+            Number(goal.saved_amount),
+
+        targetDate:
+            goal.target_date,
+
+        description:
+            goal.description,
+
+        createdAt:
+            goal.created_at,
+
+        updatedAt:
+            goal.updated_at
+
+    };
+
+};
