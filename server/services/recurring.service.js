@@ -239,3 +239,99 @@ export const getRecurringTransactions = async (
     }));
 
 };
+
+export const getRecurringTransactionById = async (
+    recurringId,
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            rt.id,
+            rt.title,
+            rt.amount,
+            rt.description,
+            rt.frequency,
+            rt.start_date,
+            rt.next_run_date,
+            rt.end_date,
+            rt.is_active,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type,
+
+            rt.created_at,
+            rt.updated_at
+
+        FROM recurring_transactions rt
+
+        INNER JOIN categories c
+            ON c.id = rt.category_id
+
+        WHERE rt.id = ?
+        AND rt.user_id = ?
+        `,
+        [
+            recurringId,
+            userId
+        ]
+    );
+
+    if (rows.length === 0) {
+
+        const error =
+            new Error(
+                "Recurring transaction not found."
+            );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    const recurring = rows[0];
+
+    return {
+
+        id: recurring.id,
+
+        title: recurring.title,
+
+        amount:
+            Number(recurring.amount),
+
+        description:
+            recurring.description,
+
+        frequency:
+            recurring.frequency,
+
+        startDate:
+            recurring.start_date,
+
+        nextRunDate:
+            recurring.next_run_date,
+
+        endDate:
+            recurring.end_date,
+
+        isActive:
+            Boolean(recurring.is_active),
+
+        category: {
+            id: recurring.category_id,
+            name: recurring.category_name,
+            type: recurring.category_type
+        },
+
+        createdAt:
+            recurring.created_at,
+
+        updatedAt:
+            recurring.updated_at
+
+    };
+
+};

@@ -52,3 +52,12 @@ export const createRecurringTransactionSchema = Joi.object({
         .default(true)
 
 });
+
+export const recurringTransactionIdSchema = Joi.object({
+
+    id: Joi.number()
+        .integer()
+        .positive()
+        .required()
+
+});
