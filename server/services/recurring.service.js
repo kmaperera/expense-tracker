@@ -543,3 +543,189 @@ export const deleteRecurringTransaction = async (
 
     return true;
 };
+
+export const generateDueTransactions = async (
+    userId
+) => {
+
+    const connection =
+        await pool.getConnection();
+
+    try {
+
+        await connection.beginTransaction();
+
+        const generatedTransactions = [];
+
+        let hasDueTransactions = true;
+
+        while (hasDueTransactions) {
+
+            const [dueTransactions] =
+                await connection.query(
+                    `
+                    SELECT
+                        rt.id,
+                        rt.user_id,
+                        rt.category_id,
+                        rt.title,
+                        rt.amount,
+                        rt.description,
+                        rt.frequency,
+                        rt.next_run_date,
+                        rt.end_date
+
+                    FROM recurring_transactions rt
+
+                    WHERE rt.user_id = ?
+                    AND rt.is_active = TRUE
+                    AND rt.next_run_date <= CURDATE()
+                    AND (
+                        rt.end_date IS NULL
+                        OR rt.next_run_date <= rt.end_date
+                    )
+
+                    ORDER BY rt.next_run_date ASC
+
+                    FOR UPDATE
+                    `,
+                    [userId]
+                );
+
+            if (dueTransactions.length === 0) {
+
+                hasDueTransactions = false;
+
+                break;
+            }
+
+            for (const recurring of dueTransactions) {
+
+                const [transactionResult] =
+                    await connection.query(
+                        `
+                        INSERT INTO transactions (
+                            user_id,
+                            category_id,
+                            title,
+                            amount,
+                            description,
+                            transaction_date
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        `,
+                        [
+                            userId,
+                            recurring.category_id,
+                            recurring.title,
+                            recurring.amount,
+                            recurring.description,
+                            recurring.next_run_date
+                        ]
+                    );
+
+                generatedTransactions.push({
+                    transactionId:
+                        transactionResult.insertId,
+
+                    recurringTransactionId:
+                        recurring.id,
+
+                    title:
+                        recurring.title,
+
+                    amount:
+                        Number(recurring.amount),
+
+                    transactionDate:
+                        recurring.next_run_date
+                });
+
+                await connection.query(
+                    `
+                    UPDATE recurring_transactions
+
+                    SET next_run_date =
+                        CASE frequency
+
+                            WHEN 'Daily'
+                            THEN DATE_ADD(
+                                next_run_date,
+                                INTERVAL 1 DAY
+                            )
+
+                            WHEN 'Weekly'
+                            THEN DATE_ADD(
+                                next_run_date,
+                                INTERVAL 1 WEEK
+                            )
+
+                            WHEN 'Monthly'
+                            THEN DATE_ADD(
+                                next_run_date,
+                                INTERVAL 1 MONTH
+                            )
+
+                            WHEN 'Yearly'
+                            THEN DATE_ADD(
+                                next_run_date,
+                                INTERVAL 1 YEAR
+                            )
+
+                        END
+
+                    WHERE id = ?
+                    AND user_id = ?
+                    `,
+                    [
+                        recurring.id,
+                        userId
+                    ]
+                );
+
+                await connection.query(
+                    `
+                    UPDATE recurring_transactions
+
+                    SET is_active = FALSE
+
+                    WHERE id = ?
+                    AND user_id = ?
+                    AND end_date IS NOT NULL
+                    AND next_run_date > end_date
+                    `,
+                    [
+                        recurring.id,
+                        userId
+                    ]
+                );
+
+            }
+
+        }
+
+        await connection.commit();
+
+        return {
+
+            generatedCount:
+                generatedTransactions.length,
+
+            transactions:
+                generatedTransactions
+
+        };
+
+    } catch (error) {
+
+        await connection.rollback();
+
+        throw error;
+
+    } finally {
+
+        connection.release();
+
+    }
+
+};

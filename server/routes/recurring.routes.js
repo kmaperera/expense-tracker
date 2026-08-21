@@ -9,7 +9,8 @@ import {
     getAllRecurringTransactions,
     getRecurringTransaction,
     editRecurringTransaction,
-    removeRecurringTransaction
+    removeRecurringTransaction,
+    generateDue
 } from "../controllers/recurring.controller.js";
 
 
@@ -19,6 +20,7 @@ router.use(authenticate);
 
 router.post("/", addRecurringTransaction);
 router.get("/", getAllRecurringTransactions);
+router.post("/generate-due", generateDue);
 router.get("/:id", getRecurringTransaction);
 router.put("/:id", editRecurringTransaction);
 router.delete("/:id", removeRecurringTransaction);
