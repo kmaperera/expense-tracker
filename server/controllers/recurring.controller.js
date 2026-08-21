@@ -12,7 +12,8 @@ import {
     createRecurringTransaction,
     getRecurringTransactions,
     getRecurringTransactionById,
-    updateRecurringTransaction
+    updateRecurringTransaction,
+    deleteRecurringTransaction
 } from "../services/recurring.service.js";
 
 
@@ -104,6 +105,28 @@ export const editRecurringTransaction = asyncHandler(
             res,
             recurringTransaction,
             "Recurring transaction updated successfully."
+        );
+
+    }
+);
+
+export const removeRecurringTransaction = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            recurringTransactionIdSchema,
+            req.params
+        );
+
+        await deleteRecurringTransaction(
+            req.params.id,
+            req.user.id
+        );
+
+        return ApiResponse.success(
+            res,
+            null,
+            "Recurring transaction deleted successfully."
         );
 
     }

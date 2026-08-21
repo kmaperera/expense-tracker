@@ -510,3 +510,36 @@ export const updateRecurringTransaction = async (
     };
 
 };
+
+export const deleteRecurringTransaction = async (
+    recurringId,
+    userId
+) => {
+
+    const [result] = await pool.query(
+        `
+        DELETE FROM recurring_transactions
+
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            recurringId,
+            userId
+        ]
+    );
+
+    if (result.affectedRows === 0) {
+
+        const error =
+            new Error(
+                "Recurring transaction not found."
+            );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    return true;
+};
