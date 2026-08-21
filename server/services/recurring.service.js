@@ -1,4 +1,5 @@
 import pool from "../config/db.js";
+import { mapRecurringTransaction } from "../utils/recurring.mapper.js";
 
 export const createRecurringTransaction = async (
     userId,
@@ -114,48 +115,9 @@ export const createRecurringTransaction = async (
         ]
     );
 
-    const recurring = rows[0];
-
-    return {
-
-        id: recurring.id,
-
-        title: recurring.title,
-
-        amount:
-            Number(recurring.amount),
-
-        description:
-            recurring.description,
-
-        frequency:
-            recurring.frequency,
-
-        startDate:
-            recurring.start_date,
-
-        nextRunDate:
-            recurring.next_run_date,
-
-        endDate:
-            recurring.end_date,
-
-        isActive:
-            Boolean(recurring.is_active),
-
-        category: {
-            id: recurring.category_id,
-            name: recurring.category_name,
-            type: recurring.category_type
-        },
-
-        createdAt:
-            recurring.created_at,
-
-        updatedAt:
-            recurring.updated_at
-
-    };
+    return mapRecurringTransaction(
+        rows[0]
+    );
 
 };
 
@@ -197,46 +159,9 @@ export const getRecurringTransactions = async (
         [userId]
     );
 
-    return rows.map((recurring) => ({
-
-        id: recurring.id,
-
-        title: recurring.title,
-
-        amount:
-            Number(recurring.amount),
-
-        description:
-            recurring.description,
-
-        frequency:
-            recurring.frequency,
-
-        startDate:
-            recurring.start_date,
-
-        nextRunDate:
-            recurring.next_run_date,
-
-        endDate:
-            recurring.end_date,
-
-        isActive:
-            Boolean(recurring.is_active),
-
-        category: {
-            id: recurring.category_id,
-            name: recurring.category_name,
-            type: recurring.category_type
-        },
-
-        createdAt:
-            recurring.created_at,
-
-        updatedAt:
-            recurring.updated_at
-
-    }));
+    return rows.map(
+        mapRecurringTransaction
+    );
 
 };
 
@@ -291,48 +216,9 @@ export const getRecurringTransactionById = async (
         throw error;
     }
 
-    const recurring = rows[0];
-
-    return {
-
-        id: recurring.id,
-
-        title: recurring.title,
-
-        amount:
-            Number(recurring.amount),
-
-        description:
-            recurring.description,
-
-        frequency:
-            recurring.frequency,
-
-        startDate:
-            recurring.start_date,
-
-        nextRunDate:
-            recurring.next_run_date,
-
-        endDate:
-            recurring.end_date,
-
-        isActive:
-            Boolean(recurring.is_active),
-
-        category: {
-            id: recurring.category_id,
-            name: recurring.category_name,
-            type: recurring.category_type
-        },
-
-        createdAt:
-            recurring.created_at,
-
-        updatedAt:
-            recurring.updated_at
-
-    };
+    return mapRecurringTransaction(
+        rows[0]
+    );
 
 };
 
@@ -466,48 +352,9 @@ export const updateRecurringTransaction = async (
         ]
     );
 
-    const recurring = rows[0];
-
-    return {
-
-        id: recurring.id,
-
-        title: recurring.title,
-
-        amount:
-            Number(recurring.amount),
-
-        description:
-            recurring.description,
-
-        frequency:
-            recurring.frequency,
-
-        startDate:
-            recurring.start_date,
-
-        nextRunDate:
-            recurring.next_run_date,
-
-        endDate:
-            recurring.end_date,
-
-        isActive:
-            Boolean(recurring.is_active),
-
-        category: {
-            id: recurring.category_id,
-            name: recurring.category_name,
-            type: recurring.category_type
-        },
-
-        createdAt:
-            recurring.created_at,
-
-        updatedAt:
-            recurring.updated_at
-
-    };
+    return mapRecurringTransaction(
+        rows[0]
+    );
 
 };
 
