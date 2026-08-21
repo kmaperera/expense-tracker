@@ -1002,20 +1002,38 @@ export const getSpendingAlerts = async (
     const alerts = budgetUsage
         .filter(
             (budget) =>
-                budget.percentage >= 80 &&
-                budget.percentage < 100
+                budget.percentage >= 80
         )
-        .map((budget) => ({
+        .map((budget) => {
 
-            ...budget,
+            if (budget.percentage >= 100) {
 
-            alertType: "WARNING",
+                return {
 
-            message:
-                `You have used ${budget.percentage}% of your ${budget.category.name} budget.`
+                    ...budget,
 
-        }));
+                    alertType: "LIMIT_REACHED",
+
+                    message:
+                        `You have reached or exceeded your ${budget.category.name} budget limit.`
+
+                };
+
+            }
+
+            return {
+
+                ...budget,
+
+                alertType: "WARNING",
+
+                message:
+                    `You have used ${budget.percentage}% of your ${budget.category.name} budget.`
+
+            };
+
+        });
 
     return alerts;
 
-};
+    };
