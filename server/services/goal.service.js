@@ -1,0 +1,87 @@
+import pool from "../config/db.js";
+
+export const createGoal = async (
+    userId,
+    goalData
+) => {
+
+    const {
+        title,
+        targetAmount,
+        savedAmount = 0,
+        targetDate,
+        description
+    } = goalData;
+
+    const [result] = await pool.query(
+        `
+        INSERT INTO financial_goals (
+            user_id,
+            title,
+            target_amount,
+            saved_amount,
+            target_date,
+            description
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+        `,
+        [
+            userId,
+            title,
+            targetAmount,
+            savedAmount,
+            targetDate,
+            description || null
+        ]
+    );
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            title,
+            target_amount,
+            saved_amount,
+            target_date,
+            description,
+            created_at,
+            updated_at
+        FROM financial_goals
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            result.insertId,
+            userId
+        ]
+    );
+
+    const goal = rows[0];
+
+    return {
+
+        id: goal.id,
+
+        title: goal.title,
+
+        targetAmount:
+            Number(goal.target_amount),
+
+        savedAmount:
+            Number(goal.saved_amount),
+
+        targetDate:
+            goal.target_date,
+
+        description:
+            goal.description,
+
+        createdAt:
+            goal.created_at,
+
+        updatedAt:
+            goal.updated_at
+
+    };
+
+};
