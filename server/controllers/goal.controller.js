@@ -3,12 +3,14 @@ import ApiResponse from "../utils/ApiResponse.js";
 import validate from "../utils/validate.js";
 
 import {
-    createGoalSchema
+    createGoalSchema,
+    goalIdSchema
 } from "../validators/goal.validator.js";
 
 import {
     createGoal,
-    getGoals
+    getGoals,
+    getGoalById
 } from "../services/goal.service.js";
 
 
@@ -48,6 +50,29 @@ export const getAllGoals = asyncHandler(
             res,
             goals,
             "Financial goals retrieved successfully."
+        );
+
+    }
+);
+
+export const getGoal = asyncHandler(
+    async (req, res) => {
+
+        validate(
+            goalIdSchema,
+            req.params
+        );
+
+        const goal =
+            await getGoalById(
+                req.params.id,
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            goal,
+            "Financial goal retrieved successfully."
         );
 
     }

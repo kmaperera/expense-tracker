@@ -29,3 +29,12 @@ export const createGoalSchema = Joi.object({
         .optional()
 
 });
+
+export const goalIdSchema = Joi.object({
+
+    id: Joi.number()
+        .integer()
+        .positive()
+        .required()
+
+});

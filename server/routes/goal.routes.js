@@ -6,7 +6,8 @@ import {
 
 import {
     addGoal,
-    getAllGoals
+    getAllGoals,
+    getGoal
 } from "../controllers/goal.controller.js";
 
 
@@ -16,5 +17,6 @@ router.use(authenticate);
 
 router.post("/", addGoal);
 router.get("/", getAllGoals);
+router.get("/:id", getGoal);
 
 export default router;

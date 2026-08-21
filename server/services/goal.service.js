@@ -140,3 +140,73 @@ export const getGoals = async (
     }));
 
 };
+
+export const getGoalById = async (
+    goalId,
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            title,
+            target_amount,
+            saved_amount,
+            target_date,
+            description,
+            created_at,
+            updated_at
+
+        FROM financial_goals
+
+        WHERE id = ?
+        AND user_id = ?
+        `,
+        [
+            goalId,
+            userId
+        ]
+    );
+
+    if (rows.length === 0) {
+
+        const error =
+            new Error(
+                "Financial goal not found."
+            );
+
+        error.statusCode = 404;
+
+        throw error;
+    }
+
+    const goal = rows[0];
+
+    return {
+
+        id: goal.id,
+
+        title: goal.title,
+
+        targetAmount:
+            Number(goal.target_amount),
+
+        savedAmount:
+            Number(goal.saved_amount),
+
+        targetDate:
+            goal.target_date,
+
+        description:
+            goal.description,
+
+        createdAt:
+            goal.created_at,
+
+        updatedAt:
+            goal.updated_at
+
+    };
+
+};
