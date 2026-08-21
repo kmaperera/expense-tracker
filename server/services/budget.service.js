@@ -950,30 +950,30 @@ export const getSpendingAlerts = async (
         [userId]
     );
 
-    return rows.map((row) => {
+    const budgetUsage = rows.map((row) => {
 
-    const budgeted =
-        Number(row.budget_amount);
+        const budgeted =
+            Number(row.budget_amount);
 
-    const spent =
-        Number(row.actual_spending);
+        const spent =
+            Number(row.actual_spending);
 
-    const remaining =
-        Math.max(
-            budgeted - spent,
-            0
-        );
+        const remaining =
+            Math.max(
+                budgeted - spent,
+                0
+            );
 
-    const percentage =
-        budgeted > 0
-            ? Number(
-                (
-                    (spent / budgeted) * 100
-                ).toFixed(2)
-            )
-            : 0;
+        const percentage =
+            budgeted > 0
+                ? Number(
+                    (
+                        (spent / budgeted) * 100
+                    ).toFixed(2)
+                )
+                : 0;
 
-    return {
+        return {
 
             budgetId: row.budget_id,
 
@@ -991,14 +991,31 @@ export const getSpendingAlerts = async (
 
             percentage,
 
-            startDate:
-                row.start_date,
+            startDate: row.start_date,
 
-            endDate:
-                row.end_date
+            endDate: row.end_date
 
         };
 
     });
+
+    const alerts = budgetUsage
+        .filter(
+            (budget) =>
+                budget.percentage >= 80 &&
+                budget.percentage < 100
+        )
+        .map((budget) => ({
+
+            ...budget,
+
+            alertType: "WARNING",
+
+            message:
+                `You have used ${budget.percentage}% of your ${budget.category.name} budget.`
+
+        }));
+
+    return alerts;
 
 };
