@@ -14,7 +14,8 @@ import {
     getRecurringTransactionById,
     updateRecurringTransaction,
     deleteRecurringTransaction,
-    generateDueTransactions
+    generateDueTransactions,
+    getRecurringTransactionsSummary
 } from "../services/recurring.service.js";
 
 
@@ -145,6 +146,23 @@ export const generateDue = asyncHandler(
             res,
             result,
             "Due recurring transactions generated successfully."
+        );
+
+    }
+);
+
+export const getRecurringSummary = asyncHandler(
+    async (req, res) => {
+
+        const summary =
+            await getRecurringTransactionsSummary(
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            summary,
+            "Recurring transactions summary retrieved successfully."
         );
 
     }

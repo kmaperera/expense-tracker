@@ -576,3 +576,136 @@ export const generateDueTransactions = async (
     }
 
 };
+
+export const getRecurringTransactionsSummary = async (
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            rt.id,
+            rt.title,
+            rt.amount,
+            rt.description,
+            rt.frequency,
+            rt.start_date,
+            rt.next_run_date,
+            rt.end_date,
+            rt.is_active,
+
+            c.id AS category_id,
+            c.name AS category_name,
+            c.type AS category_type,
+
+            rt.created_at,
+            rt.updated_at
+
+        FROM recurring_transactions rt
+
+        INNER JOIN categories c
+            ON c.id = rt.category_id
+
+        WHERE rt.user_id = ?
+        `,
+        [userId]
+    );
+
+    const recurringTransactions =
+        rows.map(
+            mapRecurringTransaction
+        );
+
+
+    const totalRecurringTransactions =
+        recurringTransactions.length;
+
+
+    const activeRecurringTransactions =
+        recurringTransactions.filter(
+            (recurring) =>
+                recurring.isActive
+        ).length;
+
+
+    const inactiveRecurringTransactions =
+        recurringTransactions.filter(
+            (recurring) =>
+                recurring.status === "INACTIVE"
+        ).length;
+
+
+    const dueRecurringTransactions =
+        recurringTransactions.filter(
+            (recurring) =>
+                recurring.status === "DUE"
+        ).length;
+
+
+    const upcomingRecurringTransactions =
+        recurringTransactions.filter(
+            (recurring) =>
+                recurring.status === "UPCOMING"
+        ).length;
+
+
+    const endedRecurringTransactions =
+        recurringTransactions.filter(
+            (recurring) =>
+                recurring.status === "ENDED"
+        ).length;
+
+
+    const totalRecurringIncome =
+        recurringTransactions
+            .filter(
+                (recurring) =>
+                    recurring.category.type === "Income"
+            )
+            .reduce(
+                (total, recurring) =>
+                    total + recurring.amount,
+                0
+            );
+
+
+    const totalRecurringExpense =
+        recurringTransactions
+            .filter(
+                (recurring) =>
+                    recurring.category.type === "Expense"
+            )
+            .reduce(
+                (total, recurring) =>
+                    total + recurring.amount,
+                0
+            );
+
+
+    return {
+
+        totalRecurringTransactions,
+
+        activeRecurringTransactions,
+
+        inactiveRecurringTransactions,
+
+        dueRecurringTransactions,
+
+        upcomingRecurringTransactions,
+
+        endedRecurringTransactions,
+
+        totalRecurringIncome:
+            Number(
+                totalRecurringIncome.toFixed(2)
+            ),
+
+        totalRecurringExpense:
+            Number(
+                totalRecurringExpense.toFixed(2)
+            )
+
+    };
+
+};
