@@ -1006,24 +1006,56 @@ export const getSpendingAlerts = async (
         )
         .map((budget) => {
 
-            if (budget.percentage >= 100) {
+            // Budget has been exceeded
+            if (budget.percentage > 100) {
+
+                const overspent =
+                    Number(
+                        (
+                            budget.spent -
+                            budget.budgeted
+                        ).toFixed(2)
+                    );
 
                 return {
 
                     ...budget,
 
-                    alertType: "LIMIT_REACHED",
+                    overspent,
+
+                    alertType: "OVERSPENT",
 
                     message:
-                        `You have reached or exceeded your ${budget.category.name} budget limit.`
+                        `You have exceeded your ${budget.category.name} budget by ${overspent}.`
 
                 };
 
             }
 
+            // Budget has exactly reached its limit
+            if (budget.percentage === 100) {
+
+                return {
+
+                    ...budget,
+
+                    overspent: 0,
+
+                    alertType: "LIMIT_REACHED",
+
+                    message:
+                        `You have reached your ${budget.category.name} budget limit.`
+
+                };
+
+            }
+
+            // 80% - 99.99%
             return {
 
                 ...budget,
+
+                overspent: 0,
 
                 alertType: "WARNING",
 
