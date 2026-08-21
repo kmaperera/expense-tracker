@@ -7,7 +7,8 @@ import {
 } from "../validators/goal.validator.js";
 
 import {
-    createGoal
+    createGoal,
+    getGoals
 } from "../services/goal.service.js";
 
 
@@ -30,6 +31,23 @@ export const addGoal = asyncHandler(
             goal,
             "Financial goal created successfully.",
             201
+        );
+
+    }
+);
+
+export const getAllGoals = asyncHandler(
+    async (req, res) => {
+
+        const goals =
+            await getGoals(
+                req.user.id
+            );
+
+        return ApiResponse.success(
+            res,
+            goals,
+            "Financial goals retrieved successfully."
         );
 
     }

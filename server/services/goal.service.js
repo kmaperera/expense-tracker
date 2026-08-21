@@ -85,3 +85,58 @@ export const createGoal = async (
     };
 
 };
+
+export const getGoals = async (
+    userId
+) => {
+
+    const [rows] = await pool.query(
+        `
+        SELECT
+            id,
+            title,
+            target_amount,
+            saved_amount,
+            target_date,
+            description,
+            created_at,
+            updated_at
+
+        FROM financial_goals
+
+        WHERE user_id = ?
+
+        ORDER BY
+            target_date ASC,
+            created_at DESC
+        `,
+        [userId]
+    );
+
+    return rows.map((goal) => ({
+
+        id: goal.id,
+
+        title: goal.title,
+
+        targetAmount:
+            Number(goal.target_amount),
+
+        savedAmount:
+            Number(goal.saved_amount),
+
+        targetDate:
+            goal.target_date,
+
+        description:
+            goal.description,
+
+        createdAt:
+            goal.created_at,
+
+        updatedAt:
+            goal.updated_at
+
+    }));
+
+};
