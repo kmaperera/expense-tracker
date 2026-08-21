@@ -747,9 +747,16 @@ export const getBudgetVsActual = async (
 
             c.id AS category_id,
             c.name AS category_name,
+            c.type AS category_type,
 
             COALESCE(
-                SUM(t.amount),
+                SUM(
+                    CASE
+                        WHEN c.type = 'Expense'
+                        THEN t.amount
+                        ELSE 0
+                    END
+                ),
                 0
             ) AS actual_spending
 
@@ -769,15 +776,15 @@ export const getBudgetVsActual = async (
 
         WHERE b.user_id = ?
 
-        AND c.type = 'Expense'
-
         GROUP BY
             b.id,
             b.amount,
             b.start_date,
             b.end_date,
             c.id,
-            c.name
+            c.name,
+            c.type,
+            b.created_at
 
         ORDER BY
             b.start_date DESC,
@@ -786,24 +793,34 @@ export const getBudgetVsActual = async (
         [userId]
     );
 
-    return rows.map(row => ({
-        budgetId: row.budget_id,
+    return rows.map((row) => {
 
-        budgetAmount: Number(row.budget_amount),
+        const budgeted =
+            Number(row.budget_amount);
 
-        startDate: row.start_date,
+        const actual =
+            Number(row.actual_spending);
 
-        endDate: row.end_date,
+        return {
 
-        category: {
-            id: row.category_id,
-            name: row.category_name
-        },
+            budgetId: row.budget_id,
 
-        actualSpending: Number(row.actual_spending),
+            category: {
+                id: row.category_id,
+                name: row.category_name,
+                type: row.category_type
+            },
 
-        variance:
-            Number(row.budget_amount) -
-            Number(row.actual_spending)
-    }));
+            budgeted,
+
+            actual,
+
+            startDate: row.start_date,
+
+            endDate: row.end_date
+
+        };
+
+    });
+
 };
