@@ -1,4 +1,5 @@
 import pool from "../config/db.js";
+import { mapGoal } from "../utils/goal.mapper.js";
 
 export const createGoal = async (
     userId,
@@ -56,33 +57,9 @@ export const createGoal = async (
         ]
     );
 
-    const goal = rows[0];
-
-    return {
-
-        id: goal.id,
-
-        title: goal.title,
-
-        targetAmount:
-            Number(goal.target_amount),
-
-        savedAmount:
-            Number(goal.saved_amount),
-
-        targetDate:
-            goal.target_date,
-
-        description:
-            goal.description,
-
-        createdAt:
-            goal.created_at,
-
-        updatedAt:
-            goal.updated_at
-
-    };
+    return mapGoal(
+        rows[0]
+    );
 
 };
 
@@ -113,31 +90,9 @@ export const getGoals = async (
         [userId]
     );
 
-    return rows.map((goal) => ({
-
-        id: goal.id,
-
-        title: goal.title,
-
-        targetAmount:
-            Number(goal.target_amount),
-
-        savedAmount:
-            Number(goal.saved_amount),
-
-        targetDate:
-            goal.target_date,
-
-        description:
-            goal.description,
-
-        createdAt:
-            goal.created_at,
-
-        updatedAt:
-            goal.updated_at
-
-    }));
+    return rows.map(
+        mapGoal
+    );
 
 };
 
@@ -181,33 +136,9 @@ export const getGoalById = async (
         throw error;
     }
 
-    const goal = rows[0];
-
-    return {
-
-        id: goal.id,
-
-        title: goal.title,
-
-        targetAmount:
-            Number(goal.target_amount),
-
-        savedAmount:
-            Number(goal.saved_amount),
-
-        targetDate:
-            goal.target_date,
-
-        description:
-            goal.description,
-
-        createdAt:
-            goal.created_at,
-
-        updatedAt:
-            goal.updated_at
-
-    };
+    return mapGoal(
+        rows[0]
+    );
 
 };
 
@@ -285,33 +216,9 @@ export const updateGoal = async (
         ]
     );
 
-    const goal = rows[0];
-
-    return {
-
-        id: goal.id,
-
-        title: goal.title,
-
-        targetAmount:
-            Number(goal.target_amount),
-
-        savedAmount:
-            Number(goal.saved_amount),
-
-        targetDate:
-            goal.target_date,
-
-        description:
-            goal.description,
-
-        createdAt:
-            goal.created_at,
-
-        updatedAt:
-            goal.updated_at
-
-    };
+    return mapGoal(
+        rows[0]
+    );
 
 };
 
@@ -406,32 +313,8 @@ export const updateGoalProgress = async (
         ]
     );
 
-    const goal = rows[0];
-
-    return {
-
-        id: goal.id,
-
-        title: goal.title,
-
-        targetAmount:
-            Number(goal.target_amount),
-
-        savedAmount:
-            Number(goal.saved_amount),
-
-        targetDate:
-            goal.target_date,
-
-        description:
-            goal.description,
-
-        createdAt:
-            goal.created_at,
-
-        updatedAt:
-            goal.updated_at
-
-    };
+    return mapGoal(
+        rows[0]
+    );
 
 };
