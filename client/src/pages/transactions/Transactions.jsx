@@ -17,6 +17,8 @@ import {
 import TransactionTable
     from "../../components/transactions/TransactionTable";
 
+import AddTransactionModal
+    from "../../components/transactions/AddTransactionModal";
 
 function Transactions() {
 
@@ -40,87 +42,93 @@ function Transactions() {
         setError
     ] = useState("");
 
-
-    useEffect(() => {
-
-        const loadTransactions =
-            async () => {
-
-                try {
-
-                    setLoading(true);
-
-                    setError("");
+    const [
+        showAddModal,
+        setShowAddModal
+    ] = useState(false);
 
 
-                    const data =
-                        await getTransactions();
+    const loadTransactions =
+        async () => {
+
+            try {
+
+                setLoading(true);
+
+                setError("");
 
 
-                    if (
-                        Array.isArray(
-                            data?.transactions
-                        )
-                    ) {
-
-                        setTransactions(
-                            data.transactions
-                        );
-
-                        setPagination(
-                            data.pagination || null
-                        );
-
-                    } else if (
-                        Array.isArray(data)
-                    ) {
-
-                        setTransactions(
-                            data
-                        );
-
-                        setPagination(
-                            null
-                        );
-
-                    } else {
-
-                        setTransactions(
-                            []
-                        );
-
-                        setPagination(
-                            null
-                        );
-
-                    }
+                const data =
+                    await getTransactions();
 
 
-                } catch (error) {
+                if (
+                    Array.isArray(
+                        data?.transactions
+                    )
+                ) {
 
-                    console.error(
-                        "Transactions error:",
-                        error
+                    setTransactions(
+                        data.transactions
                     );
 
-                    setError(
-                        error.response?.data?.message ||
-                        "Failed to load transactions."
+                    setPagination(
+                        data.pagination || null
                     );
 
-                } finally {
+                } else if (
+                    Array.isArray(data)
+                ) {
 
-                    setLoading(false);
+                    setTransactions(
+                        data
+                    );
+
+                    setPagination(
+                        null
+                    );
+
+                } else {
+
+                    setTransactions([]);
+
+                    setPagination(null);
 
                 }
 
-            };
 
+            } catch (error) {
+
+                console.error(
+                    "Transactions error:",
+                    error
+                );
+
+                setError(
+                    error.response?.data?.message ||
+                    "Failed to load transactions."
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+    useEffect(() => {
 
         loadTransactions();
 
     }, []);
 
+    const handleTransactionCreated =
+        async () => {
+
+            await loadTransactions();
+
+        };
 
     const handleEdit = (
         transaction
@@ -171,7 +179,12 @@ function Transactions() {
                 </div>
 
 
-                <Button variant="primary">
+                <Button
+                    variant="primary"
+                    onClick={() =>
+                        setShowAddModal(true)
+                    }
+                >
                     Add Transaction
                 </Button>
 
@@ -264,6 +277,18 @@ function Transactions() {
                 </div>
 
             )}
+
+            <AddTransactionModal
+                show={
+                    showAddModal
+                }
+                onHide={() =>
+                    setShowAddModal(false)
+                }
+                onCreated={
+                    handleTransactionCreated
+                }
+            />
 
         </div>
     );
