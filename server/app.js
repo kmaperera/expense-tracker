@@ -18,22 +18,36 @@ const app = express();
 // Security Headers
 app.use(helmet());
 
-// Rate Limiter
-const limiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100,
+// General API Rate Limiter
+const apiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 1000,
+    standardHeaders: true,
+    legacyHeaders: false,
     message: {
         success: false,
         message: "Too many requests. Please try again later."
     }
 });
 
-app.use(limiter);
+// Authentication Rate Limiter
+
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 50,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many authentication attempts. Please try again later."
+    }
+});
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
+app.use("/api", apiLimiter);
 
 // Health Check
 app.get("/", (req, res) => {
@@ -44,7 +58,11 @@ app.get("/", (req, res) => {
 });
 
 // Auth Routes
-app.use("/api/auth", authRoutes);
+app.use(
+    "/api/auth",
+    authLimiter,
+    authRoutes
+);
 
 // Category Routes
 app.use("/api/categories", categoryRoutes);
