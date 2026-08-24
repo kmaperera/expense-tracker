@@ -7,6 +7,7 @@ import {
     Alert,
     Button,
     Card,
+    Form,
     Spinner
 } from "react-bootstrap";
 
@@ -67,8 +68,16 @@ function Transactions() {
                 setError("");
 
 
+                const params = {};
+
+                if (appliedSearch) {
+                    params.search = appliedSearch;
+                }
+
                 const data =
-                    await getTransactions();
+                    await getTransactions(
+                        params
+                    );
 
 
                 if (
@@ -156,11 +165,23 @@ function Transactions() {
         setShowDetailsModal
     ] = useState(false);
 
+    const [
+        search,
+        setSearch
+    ] = useState("");
+
+    const [
+        appliedSearch,
+        setAppliedSearch
+    ] = useState("");
+
     useEffect(() => {
 
         loadTransactions();
 
-    }, []);
+    }, [
+        appliedSearch
+    ]);
 
     const handleTransactionCreated =
         async () => {
@@ -225,6 +246,26 @@ function Transactions() {
 
         };
 
+    const handleSearchSubmit = (
+        event
+    ) => {
+
+        event.preventDefault();
+
+        setAppliedSearch(
+            search.trim()
+        );
+
+    };
+
+    const handleClearSearch = () => {
+
+        setSearch("");
+
+        setAppliedSearch("");
+
+    };
+
     return (
         <div>
 
@@ -269,6 +310,85 @@ function Transactions() {
                 </Alert>
 
             )}
+
+
+            <Card className="border-0 shadow-sm mb-3">
+
+                <Card.Body>
+
+                    <Form
+                        onSubmit={
+                            handleSearchSubmit
+                        }
+                    >
+
+                        <div
+                            className="
+                                d-flex
+                                gap-2
+                            "
+                        >
+
+                            <Form.Control
+                                type="text"
+                                placeholder="Search transactions..."
+                                value={
+                                    search
+                                }
+                                onChange={
+                                    (event) =>
+                                        setSearch(
+                                            event.target.value
+                                        )
+                                }
+                            />
+
+
+                            <Button
+                                type="submit"
+                                variant="primary"
+                            >
+                                Search
+                            </Button>
+
+
+                            {appliedSearch && (
+
+                                <Button
+                                    type="button"
+                                    variant="outline-secondary"
+                                    onClick={
+                                        handleClearSearch
+                                    }
+                                >
+                                    Clear
+                                </Button>
+
+                            )}
+
+                        </div>
+
+
+                        {appliedSearch && (
+
+                            <div className="mt-3">
+
+                                <small className="text-muted">
+                                    Showing results for:{" "}
+                                    <strong>
+                                        {appliedSearch}
+                                    </strong>
+                                </small>
+
+                            </div>
+
+                        )}
+
+                    </Form>
+
+                </Card.Body>
+
+            </Card>
 
 
             <Card className="border-0 shadow-sm">
