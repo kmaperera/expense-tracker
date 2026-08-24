@@ -4,9 +4,10 @@ import {
 } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
+import AuthLayout from "../layouts/AuthLayout";
 
-import Login from "../pages/Login";
-import Register from "../pages/Register";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
 import Dashboard from "../pages/Dashboard";
 import NotFound from "../pages/NotFound";
 
@@ -16,15 +17,20 @@ function AppRoutes() {
     return (
         <Routes>
 
-            <Route
-                path="/login"
-                element={<Login />}
-            />
+            <Route element={<AuthLayout />}>
 
-            <Route
-                path="/register"
-                element={<Register />}
-            />
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
+
+            </Route>
+
 
             <Route element={<MainLayout />}>
 
@@ -39,6 +45,7 @@ function AppRoutes() {
                 />
 
             </Route>
+
 
             <Route
                 path="*"
