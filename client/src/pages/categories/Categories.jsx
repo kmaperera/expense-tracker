@@ -1,0 +1,204 @@
+import {
+    useEffect,
+    useState
+} from "react";
+
+import {
+    Alert,
+    Button,
+    Card,
+    Spinner
+} from "react-bootstrap";
+
+import {
+    getCategories
+} from "../../services/category.service";
+
+import CategoryTable
+    from "../../components/categories/CategoryTable";
+
+
+function Categories() {
+
+    const [
+        categories,
+        setCategories
+    ] = useState([]);
+
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
+
+    const [
+        error,
+        setError
+    ] = useState("");
+
+
+    const loadCategories =
+        async () => {
+
+            try {
+
+                setLoading(true);
+
+                setError("");
+
+
+                const data =
+                    await getCategories();
+
+
+                if (Array.isArray(data)) {
+
+                    setCategories(data);
+
+                } else if (
+                    Array.isArray(
+                        data?.categories
+                    )
+                ) {
+
+                    setCategories(
+                        data.categories
+                    );
+
+                } else {
+
+                    setCategories([]);
+
+                }
+
+
+            } catch (error) {
+
+                console.error(
+                    "Categories error:",
+                    error
+                );
+
+                setError(
+                    error.response?.data?.message ||
+                    "Failed to load categories."
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+
+    useEffect(() => {
+
+        loadCategories();
+
+    }, []);
+
+
+    const handleEdit = (
+        category
+    ) => {
+
+        console.log(
+            "Edit category:",
+            category
+        );
+
+    };
+
+
+    const handleDelete = (
+        category
+    ) => {
+
+        console.log(
+            "Delete category:",
+            category
+        );
+
+    };
+
+
+    return (
+        <div>
+
+            <div
+                className="
+                    d-flex
+                    justify-content-between
+                    align-items-center
+                    mb-4
+                "
+            >
+
+                <div>
+
+                    <h2 className="fw-bold mb-1">
+                        Categories
+                    </h2>
+
+                    <p className="text-muted mb-0">
+                        Manage your income and expense categories.
+                    </p>
+
+                </div>
+
+
+                <Button variant="primary">
+                    Add Category
+                </Button>
+
+            </div>
+
+
+            {error && (
+
+                <Alert variant="danger">
+                    {error}
+                </Alert>
+
+            )}
+
+
+            <Card className="border-0 shadow-sm">
+
+                <Card.Body className="p-0">
+
+                    {loading ? (
+
+                        <div className="text-center py-5">
+
+                            <Spinner animation="border" />
+
+                        </div>
+
+                    ) : (
+
+                        <CategoryTable
+                            categories={
+                                categories
+                            }
+                            onEdit={
+                                handleEdit
+                            }
+                            onDelete={
+                                handleDelete
+                            }
+                        />
+
+                    )}
+
+                </Card.Body>
+
+            </Card>
+
+        </div>
+    );
+
+}
+
+export default Categories;
