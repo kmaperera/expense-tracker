@@ -14,20 +14,31 @@ import {
     getTransactions
 } from "../../services/transaction.service";
 
+import TransactionTable
+    from "../../components/transactions/TransactionTable";
+
 
 function Transactions() {
 
-    const [transactions, setTransactions] =
-        useState([]);
+    const [
+        transactions,
+        setTransactions
+    ] = useState([]);
 
-    const [pagination, setPagination] =
-        useState(null);
+    const [
+        pagination,
+        setPagination
+    ] = useState(null);
 
-    const [loading, setLoading] =
-        useState(true);
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
 
-    const [error, setError] =
-        useState("");
+    const [
+        error,
+        setError
+    ] = useState("");
 
 
     useEffect(() => {
@@ -38,30 +49,52 @@ function Transactions() {
                 try {
 
                     setLoading(true);
+
                     setError("");
+
 
                     const data =
                         await getTransactions();
 
-                    /*
-                        Adjust only if your
-                        backend response uses
-                        different property names.
-                    */
 
-                    setTransactions(
+                    if (
                         Array.isArray(
                             data?.transactions
                         )
-                            ? data.transactions
-                            : Array.isArray(data)
-                                ? data
-                                : []
-                    );
+                    ) {
 
-                    setPagination(
-                        data?.pagination || null
-                    );
+                        setTransactions(
+                            data.transactions
+                        );
+
+                        setPagination(
+                            data.pagination || null
+                        );
+
+                    } else if (
+                        Array.isArray(data)
+                    ) {
+
+                        setTransactions(
+                            data
+                        );
+
+                        setPagination(
+                            null
+                        );
+
+                    } else {
+
+                        setTransactions(
+                            []
+                        );
+
+                        setPagination(
+                            null
+                        );
+
+                    }
+
 
                 } catch (error) {
 
@@ -87,6 +120,30 @@ function Transactions() {
         loadTransactions();
 
     }, []);
+
+
+    const handleEdit = (
+        transaction
+    ) => {
+
+        console.log(
+            "Edit transaction:",
+            transaction
+        );
+
+    };
+
+
+    const handleDelete = (
+        transaction
+    ) => {
+
+        console.log(
+            "Delete transaction:",
+            transaction
+        );
+
+    };
 
 
     return (
@@ -122,15 +179,17 @@ function Transactions() {
 
 
             {error && (
+
                 <Alert variant="danger">
                     {error}
                 </Alert>
+
             )}
 
 
             <Card className="border-0 shadow-sm">
 
-                <Card.Body>
+                <Card.Body className="p-0">
 
                     {loading ? (
 
@@ -140,35 +199,71 @@ function Transactions() {
 
                         </div>
 
-                    ) : transactions.length === 0 ? (
-
-                        <div className="text-center py-5">
-
-                            <h5>
-                                No transactions found
-                            </h5>
-
-                            <p className="text-muted mb-0">
-                                Add your first transaction to get started.
-                            </p>
-
-                        </div>
-
                     ) : (
 
-                        <p className="mb-0">
-
-                            {transactions.length}
-                            {" "}
-                            transactions loaded.
-
-                        </p>
+                        <TransactionTable
+                            transactions={
+                                transactions
+                            }
+                            onEdit={
+                                handleEdit
+                            }
+                            onDelete={
+                                handleDelete
+                            }
+                        />
 
                     )}
 
                 </Card.Body>
 
             </Card>
+
+
+            {pagination && (
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-between
+                        align-items-center
+                        mt-3
+                    "
+                >
+
+                    <small className="text-muted">
+
+                        Total Transactions:{" "}
+
+                        {
+                            pagination.totalRecords ??
+                            transactions.length
+                        }
+
+                    </small>
+
+
+                    <small className="text-muted">
+
+                        Page{" "}
+
+                        {
+                            pagination.currentPage ??
+                            1
+                        }
+
+                        {" "}of{" "}
+
+                        {
+                            pagination.totalPages ??
+                            1
+                        }
+
+                    </small>
+
+                </div>
+
+            )}
 
         </div>
     );
