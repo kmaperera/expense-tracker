@@ -20,6 +20,9 @@ import TransactionTable
 import AddTransactionModal
     from "../../components/transactions/AddTransactionModal";
 
+import EditTransactionModal
+    from "../../components/transactions/EditTransactionModal";
+
 function Transactions() {
 
     const [
@@ -117,6 +120,16 @@ function Transactions() {
 
         };
 
+    const [
+        selectedTransaction,
+        setSelectedTransaction
+    ] = useState(null);
+
+    const [
+        showEditModal,
+        setShowEditModal
+    ] = useState(false);
+
     useEffect(() => {
 
         loadTransactions();
@@ -134,13 +147,22 @@ function Transactions() {
         transaction
     ) => {
 
-        console.log(
-            "Edit transaction:",
+        setSelectedTransaction(
             transaction
+        );
+
+        setShowEditModal(
+            true
         );
 
     };
 
+    const handleTransactionUpdated =
+    async () => {
+
+        await loadTransactions();
+
+    };
 
     const handleDelete = (
         transaction
@@ -287,6 +309,25 @@ function Transactions() {
                 }
                 onCreated={
                     handleTransactionCreated
+                }
+            />
+
+            <EditTransactionModal
+                show={
+                    showEditModal
+                }
+                onHide={() => {
+
+                    setShowEditModal(false);
+
+                    setSelectedTransaction(null);
+
+                }}
+                transaction={
+                    selectedTransaction
+                }
+                onUpdated={
+                    handleTransactionUpdated
                 }
             />
 

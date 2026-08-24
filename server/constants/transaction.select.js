@@ -5,7 +5,10 @@ export const TRANSACTION_SELECT = `
         t.title,
         t.amount,
         t.description,
-        t.transaction_date,
+        DATE_FORMAT(
+            t.transaction_date,
+            '%Y-%m-%d'
+        ) AS transaction_date,
 
         c.id AS category_id,
         c.name AS category_name,
