@@ -35,3 +35,15 @@ export const updateCategory = async (
 
     return response.data.data;
 };
+
+export const deleteCategory = async (
+    categoryId
+) => {
+
+    const response =
+        await api.delete(
+            `/categories/${categoryId}`
+        );
+
+    return response.data;
+};

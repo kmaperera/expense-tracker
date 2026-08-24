@@ -23,6 +23,9 @@ import AddCategoryModal
 import EditCategoryModal
     from "../../components/categories/EditCategoryModal";
 
+import DeleteCategoryModal
+    from "../../components/categories/DeleteCategoryModal";
+
 function Categories() {
 
     const [
@@ -53,6 +56,16 @@ function Categories() {
     const [
         showEditModal,
         setShowEditModal
+    ] = useState(false);
+
+    const [
+        categoryToDelete,
+        setCategoryToDelete
+    ] = useState(null);
+
+    const [
+        showDeleteModal,
+        setShowDeleteModal
     ] = useState(false);
 
 
@@ -152,12 +165,22 @@ function Categories() {
         category
     ) => {
 
-        console.log(
-            "Delete category:",
+        setCategoryToDelete(
             category
         );
 
+        setShowDeleteModal(
+            true
+        );
+
     };
+
+    const handleCategoryDeleted =
+        async () => {
+
+            await loadCategories();
+
+        };
 
 
     return (
@@ -266,6 +289,25 @@ function Categories() {
                 }
                 onUpdated={
                     handleCategoryUpdated
+                }
+            />
+
+            <DeleteCategoryModal
+                show={
+                    showDeleteModal
+                }
+                onHide={() => {
+
+                    setShowDeleteModal(false);
+
+                    setCategoryToDelete(null);
+
+                }}
+                category={
+                    categoryToDelete
+                }
+                onDeleted={
+                    handleCategoryDeleted
                 }
             />
 
