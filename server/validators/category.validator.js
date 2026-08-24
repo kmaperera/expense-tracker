@@ -27,6 +27,10 @@ export const updateCategorySchema = Joi.object({
         .trim()
         .min(2)
         .max(100)
+        .required(),
+
+    type: Joi.string()
+        .valid(...Object.values(CATEGORY_TYPES))
         .required()
 
 });

@@ -21,3 +21,17 @@ export const createCategory = async (categoryData) => {
 
     return response.data.data;
 };
+
+export const updateCategory = async (
+    categoryId,
+    categoryData
+) => {
+
+    const response =
+        await api.put(
+            `/categories/${categoryId}`,
+            categoryData
+        );
+
+    return response.data.data;
+};

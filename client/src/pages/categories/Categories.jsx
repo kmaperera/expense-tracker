@@ -20,6 +20,9 @@ import CategoryTable
 import AddCategoryModal
     from "../../components/categories/AddCategoryModal";
 
+import EditCategoryModal
+    from "../../components/categories/EditCategoryModal";
+
 function Categories() {
 
     const [
@@ -40,6 +43,16 @@ function Categories() {
     const [
         showAddModal,
         setShowAddModal
+    ] = useState(false);
+
+    const [
+        selectedCategory,
+        setSelectedCategory
+    ] = useState(null);
+
+    const [
+        showEditModal,
+        setShowEditModal
     ] = useState(false);
 
 
@@ -107,22 +120,32 @@ function Categories() {
 
 
     const handleCategoryCreated =
-    async () => {
+        async () => {
 
-        await loadCategories();
+            await loadCategories();
 
-    };
+        };
 
     const handleEdit = (
         category
     ) => {
 
-        console.log(
-            "Edit category:",
+        setSelectedCategory(
             category
         );
 
+        setShowEditModal(
+            true
+        );
+
     };
+
+    const handleCategoryUpdated =
+        async () => {
+
+            await loadCategories();
+
+        };
 
 
     const handleDelete = (
@@ -224,6 +247,25 @@ function Categories() {
                 }
                 onCreated={
                     handleCategoryCreated
+                }
+            />
+
+            <EditCategoryModal
+                show={
+                    showEditModal
+                }
+                onHide={() => {
+
+                    setShowEditModal(false);
+
+                    setSelectedCategory(null);
+
+                }}
+                category={
+                    selectedCategory
+                }
+                onUpdated={
+                    handleCategoryUpdated
                 }
             />
 
