@@ -74,6 +74,10 @@ function Transactions() {
                     params.search = appliedSearch;
                 }
 
+                if (typeFilter) {
+                    params.type = typeFilter;
+                }
+
                 const data =
                     await getTransactions(
                         params
@@ -175,12 +179,19 @@ function Transactions() {
         setAppliedSearch
     ] = useState("");
 
+    const [
+        typeFilter,
+        setTypeFilter
+    ] = useState("");
+
+
     useEffect(() => {
 
         loadTransactions();
 
     }, [
-        appliedSearch
+        appliedSearch,
+        typeFilter
     ]);
 
     const handleTransactionCreated =
@@ -342,6 +353,35 @@ function Transactions() {
                                         )
                                 }
                             />
+
+                            <Form.Select
+                                value={
+                                    typeFilter
+                                }
+                                onChange={
+                                    (event) =>
+                                        setTypeFilter(
+                                            event.target.value
+                                        )
+                                }
+                                style={{
+                                    maxWidth: "180px"
+                                }}
+                            >
+
+                                <option value="">
+                                    All Types
+                                </option>
+
+                                <option value="Income">
+                                    Income
+                                </option>
+
+                                <option value="Expense">
+                                    Expense
+                                </option>
+
+                            </Form.Select>
 
 
                             <Button
