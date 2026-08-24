@@ -17,6 +17,8 @@ import {
 import CategoryTable
     from "../../components/categories/CategoryTable";
 
+import AddCategoryModal
+    from "../../components/categories/AddCategoryModal";
 
 function Categories() {
 
@@ -34,6 +36,11 @@ function Categories() {
         error,
         setError
     ] = useState("");
+
+    const [
+        showAddModal,
+        setShowAddModal
+    ] = useState(false);
 
 
     const loadCategories =
@@ -99,6 +106,13 @@ function Categories() {
     }, []);
 
 
+    const handleCategoryCreated =
+    async () => {
+
+        await loadCategories();
+
+    };
+
     const handleEdit = (
         category
     ) => {
@@ -148,7 +162,12 @@ function Categories() {
                 </div>
 
 
-                <Button variant="primary">
+                <Button
+                    variant="primary"
+                    onClick={() =>
+                        setShowAddModal(true)
+                    }
+                >
                     Add Category
                 </Button>
 
@@ -195,6 +214,18 @@ function Categories() {
                 </Card.Body>
 
             </Card>
+
+            <AddCategoryModal
+                show={
+                    showAddModal
+                }
+                onHide={() =>
+                    setShowAddModal(false)
+                }
+                onCreated={
+                    handleCategoryCreated
+                }
+            />
 
         </div>
     );
