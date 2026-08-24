@@ -30,6 +30,10 @@ import DeleteTransactionModal
 import TransactionDetailsModal
     from "../../components/transactions/TransactionDetailsModal";
 
+import {
+    getCategories
+} from "../../services/category.service";
+
 function Transactions() {
 
     const [
@@ -57,6 +61,16 @@ function Transactions() {
         setShowAddModal
     ] = useState(false);
 
+    const [
+        categories,
+        setCategories
+    ] = useState([]);
+
+    const [
+        categoryFilter,
+        setCategoryFilter
+    ] = useState("");
+
 
     const loadTransactions =
         async () => {
@@ -76,6 +90,11 @@ function Transactions() {
 
                 if (typeFilter) {
                     params.type = typeFilter;
+                }
+
+                if (categoryFilter) {
+                    params.categoryId =
+                        categoryFilter;
                 }
 
                 const data =
@@ -139,6 +158,45 @@ function Transactions() {
 
         };
 
+    const loadCategories = async () => {
+
+        try {
+
+            const data =
+                await getCategories();
+
+
+            if (Array.isArray(data)) {
+
+                setCategories(data);
+
+            } else if (
+                Array.isArray(
+                    data?.categories
+                )
+            ) {
+
+                setCategories(
+                    data.categories
+                );
+
+            } else {
+
+                setCategories([]);
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load categories:",
+                error
+            );
+
+        }
+
+    };
+
     const [
         selectedTransaction,
         setSelectedTransaction
@@ -187,11 +245,18 @@ function Transactions() {
 
     useEffect(() => {
 
+        loadCategories();
+
+    }, []);
+
+    useEffect(() => {
+
         loadTransactions();
 
     }, [
         appliedSearch,
-        typeFilter
+        typeFilter,
+        categoryFilter
     ]);
 
     const handleTransactionCreated =
@@ -380,6 +445,49 @@ function Transactions() {
                                 <option value="Expense">
                                     Expense
                                 </option>
+
+                            </Form.Select>
+
+                            <Form.Select
+                                value={
+                                    categoryFilter
+                                }
+                                onChange={
+                                    (event) =>
+                                        setCategoryFilter(
+                                            event.target.value
+                                        )
+                                }
+                                style={{
+                                    maxWidth: "220px"
+                                }}
+                            >
+
+                                <option value="">
+                                    All Categories
+                                </option>
+
+
+                                {categories
+                                    .filter(
+                                        (category) =>
+                                            !typeFilter ||
+                                            category.type === typeFilter
+                                    )
+                                    .map(
+                                        (category) => (
+
+                                            <option
+                                                key={category.id}
+                                                value={category.id}
+                                            >
+                                                {category.name}
+                                                {" - "}
+                                                {category.type}
+                                            </option>
+
+                                        )
+                                    )}
 
                             </Form.Select>
 
