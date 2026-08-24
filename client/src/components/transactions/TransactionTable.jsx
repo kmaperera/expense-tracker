@@ -11,6 +11,7 @@ import {
 
 function TransactionTable({
     transactions = [],
+    onView,
     onEdit,
     onDelete
 }) {
@@ -20,12 +21,22 @@ function TransactionTable({
         return (
             <div className="text-center py-5">
 
+                <div
+                    className="
+                        fs-1
+                        mb-3
+                    "
+                >
+                    💳
+                </div>
+
                 <h5 className="mb-2">
-                    No transactions found
+                    No transactions yet
                 </h5>
 
                 <p className="text-muted mb-0">
-                    Add your first transaction to get started.
+                    Your income and expenses will appear here
+                    once you add your first transaction.
                 </p>
 
             </div>
@@ -161,6 +172,19 @@ function TransactionTable({
 
 
                                 <td className="text-end">
+
+                                    <Button
+                                        variant="outline-secondary"
+                                        size="sm"
+                                        className="me-2"
+                                        onClick={() =>
+                                            onView?.(
+                                                transaction
+                                            )
+                                        }
+                                    >
+                                        View
+                                    </Button>
 
                                     <Button
                                         variant="outline-primary"

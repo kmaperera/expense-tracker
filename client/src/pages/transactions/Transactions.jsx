@@ -26,6 +26,9 @@ import EditTransactionModal
 import DeleteTransactionModal
     from "../../components/transactions/DeleteTransactionModal";
 
+import TransactionDetailsModal
+    from "../../components/transactions/TransactionDetailsModal";
+
 function Transactions() {
 
     const [
@@ -143,6 +146,16 @@ function Transactions() {
         setShowDeleteModal
     ] = useState(false);
 
+    const [
+        transactionToView,
+        setTransactionToView
+    ] = useState(null);
+
+    const [
+        showDetailsModal,
+        setShowDetailsModal
+    ] = useState(false);
+
     useEffect(() => {
 
         loadTransactions();
@@ -155,6 +168,20 @@ function Transactions() {
             await loadTransactions();
 
         };
+
+    const handleView = (
+        transaction
+    ) => {
+
+        setTransactionToView(
+            transaction
+        );
+
+        setShowDetailsModal(
+            true
+        );
+
+    };
 
     const handleEdit = (
         transaction
@@ -261,6 +288,9 @@ function Transactions() {
                         <TransactionTable
                             transactions={
                                 transactions
+                            }
+                            onView={
+                                handleView
                             }
                             onEdit={
                                 handleEdit
@@ -369,6 +399,22 @@ function Transactions() {
                 }
                 onDeleted={
                     handleTransactionDeleted
+                }
+            />
+
+            <TransactionDetailsModal
+                show={
+                    showDetailsModal
+                }
+                onHide={() => {
+
+                    setShowDetailsModal(false);
+
+                    setTransactionToView(null);
+
+                }}
+                transaction={
+                    transactionToView
                 }
             />
 
