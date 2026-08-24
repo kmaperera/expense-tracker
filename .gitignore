@@ -4,6 +4,7 @@ server/node_modules
 
 # Environment variables
 server/.env
+client/.env
 
 # Logs
 *.log
