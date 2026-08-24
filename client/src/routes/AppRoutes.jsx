@@ -5,17 +5,21 @@ import {
 
 import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
+import ProtectedRoute from "./ProtectedRoute";
 
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import Dashboard from "../pages/Dashboard";
 import NotFound from "../pages/NotFound";
+import Transactions from "../pages/transactions/Transactions";
 
 
 function AppRoutes() {
 
     return (
         <Routes>
+
+            {/* Public Routes */}
 
             <Route element={<AuthLayout />}>
 
@@ -32,20 +36,33 @@ function AppRoutes() {
             </Route>
 
 
-            <Route element={<MainLayout />}>
+            {/* Protected Routes */}
 
-                <Route
-                    path="/"
-                    element={<Dashboard />}
-                />
+            <Route element={<ProtectedRoute />}>
 
-                <Route
-                    path="/dashboard"
-                    element={<Dashboard />}
-                />
+                <Route element={<MainLayout />}>
+
+                    <Route
+                        path="/"
+                        element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/dashboard"
+                        element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/transactions"
+                        element={<Transactions />}
+                    />
+
+                </Route>
 
             </Route>
 
+
+            {/* 404 */}
 
             <Route
                 path="*"
