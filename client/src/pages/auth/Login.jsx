@@ -1,15 +1,132 @@
-import { Link } from "react-router-dom";
+import {
+    useState
+} from "react";
 
 import {
+    Link,
+    useNavigate
+} from "react-router-dom";
+
+import {
+    Alert,
     Button,
     Card,
     Col,
     Form,
-    Row
+    Row,
+    Spinner
 } from "react-bootstrap";
+
+import {
+    loginUser
+} from "../../services/auth.service";
+
+import {
+    useAuth
+} from "../../context/AuthContext";
 
 
 function Login() {
+
+    const navigate =
+        useNavigate();
+
+    const {
+        login
+    } = useAuth();
+
+
+    const [formData, setFormData] =
+        useState({
+            email: "",
+            password: ""
+        });
+
+
+    const [loading, setLoading] =
+        useState(false);
+
+    const [error, setError] =
+        useState("");
+
+
+    const handleChange = (event) => {
+
+        const {
+            name,
+            value
+        } = event.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value
+        }));
+
+    };
+
+
+    const handleSubmit = async (
+        event
+    ) => {
+
+        event.preventDefault();
+
+        setError("");
+        setLoading(true);
+
+        try {
+
+            const response =
+                await loginUser(
+                    formData
+                );
+
+            /*
+                Adjust these two lines only
+                if your backend response
+                uses different property names.
+            */
+
+            const user =
+                response.data?.user;
+
+            const token =
+                response.data?.token;
+
+
+            if (!token) {
+                throw new Error(
+                    "Authentication token was not returned."
+                );
+            }
+
+
+            login(
+                user,
+                token
+            );
+
+            navigate(
+                "/dashboard"
+            );
+
+        } catch (error) {
+
+            const message =
+                error.response?.data?.message ||
+                error.message ||
+                "Login failed.";
+
+            setError(message);
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
 
     return (
         <Row className="justify-content-center">
@@ -39,7 +156,18 @@ function Login() {
                         </div>
 
 
-                        <Form>
+                        {error && (
+                            <Alert variant="danger">
+                                {error}
+                            </Alert>
+                        )}
+
+
+                        <Form
+                            onSubmit={
+                                handleSubmit
+                            }
+                        >
 
                             <Form.Group
                                 className="mb-3"
@@ -52,14 +180,22 @@ function Login() {
 
                                 <Form.Control
                                     type="email"
+                                    name="email"
+                                    value={
+                                        formData.email
+                                    }
+                                    onChange={
+                                        handleChange
+                                    }
                                     placeholder="Enter your email"
+                                    required
                                 />
 
                             </Form.Group>
 
 
                             <Form.Group
-                                className="mb-3"
+                                className="mb-4"
                                 controlId="loginPassword"
                             >
 
@@ -69,30 +205,40 @@ function Login() {
 
                                 <Form.Control
                                     type="password"
+                                    name="password"
+                                    value={
+                                        formData.password
+                                    }
+                                    onChange={
+                                        handleChange
+                                    }
                                     placeholder="Enter your password"
+                                    required
                                 />
 
                             </Form.Group>
-
-
-                            <div className="d-flex justify-content-end mb-4">
-
-                                <Link
-                                    to="#"
-                                    className="text-decoration-none small"
-                                >
-                                    Forgot password?
-                                </Link>
-
-                            </div>
 
 
                             <Button
                                 type="submit"
                                 variant="primary"
                                 className="w-100 py-2"
+                                disabled={loading}
                             >
-                                Sign In
+
+                                {loading ? (
+                                    <>
+                                        <Spinner
+                                            size="sm"
+                                            className="me-2"
+                                        />
+
+                                        Signing In...
+                                    </>
+                                ) : (
+                                    "Sign In"
+                                )}
+
                             </Button>
 
                         </Form>

@@ -1,15 +1,144 @@
-import { Link } from "react-router-dom";
+import {
+    useState
+} from "react";
 
 import {
+    Link,
+    useNavigate
+} from "react-router-dom";
+
+import {
+    Alert,
     Button,
     Card,
     Col,
     Form,
-    Row
+    Row,
+    Spinner
 } from "react-bootstrap";
+
+import {
+    registerUser
+} from "../../services/auth.service";
 
 
 function Register() {
+
+    const navigate =
+        useNavigate();
+
+
+    const [formData, setFormData] =
+        useState({
+            name: "",
+            email: "",
+            password: "",
+            confirmPassword: ""
+        });
+
+
+    const [loading, setLoading] =
+        useState(false);
+
+    const [error, setError] =
+        useState("");
+
+    const [success, setSuccess] =
+        useState("");
+
+
+    const handleChange = (event) => {
+
+        const {
+            name,
+            value
+        } = event.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value
+        }));
+
+    };
+
+
+    const handleSubmit = async (
+        event
+    ) => {
+
+        event.preventDefault();
+
+        setError("");
+        setSuccess("");
+
+
+        if (
+            formData.password !==
+            formData.confirmPassword
+        ) {
+
+            setError(
+                "Passwords do not match."
+            );
+
+            return;
+        }
+
+
+        setLoading(true);
+
+        try {
+
+            const registrationData = {
+
+                name:
+                    formData.name,
+
+                email:
+                    formData.email,
+
+                password:
+                    formData.password
+
+            };
+
+
+            await registerUser(
+                registrationData
+            );
+
+
+            setSuccess(
+                "Account created successfully. You can now sign in."
+            );
+
+
+            setTimeout(() => {
+
+                navigate(
+                    "/login"
+                );
+
+            }, 1000);
+
+
+        } catch (error) {
+
+            const message =
+                error.response?.data?.message ||
+                error.message ||
+                "Registration failed.";
+
+            setError(message);
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
 
     return (
         <Row className="justify-content-center">
@@ -39,11 +168,28 @@ function Register() {
                         </div>
 
 
-                        <Form>
+                        {error && (
+                            <Alert variant="danger">
+                                {error}
+                            </Alert>
+                        )}
+
+
+                        {success && (
+                            <Alert variant="success">
+                                {success}
+                            </Alert>
+                        )}
+
+
+                        <Form
+                            onSubmit={
+                                handleSubmit
+                            }
+                        >
 
                             <Form.Group
                                 className="mb-3"
-                                controlId="registerName"
                             >
 
                                 <Form.Label>
@@ -52,7 +198,15 @@ function Register() {
 
                                 <Form.Control
                                     type="text"
+                                    name="name"
+                                    value={
+                                        formData.name
+                                    }
+                                    onChange={
+                                        handleChange
+                                    }
                                     placeholder="Enter your full name"
+                                    required
                                 />
 
                             </Form.Group>
@@ -60,7 +214,6 @@ function Register() {
 
                             <Form.Group
                                 className="mb-3"
-                                controlId="registerEmail"
                             >
 
                                 <Form.Label>
@@ -69,7 +222,15 @@ function Register() {
 
                                 <Form.Control
                                     type="email"
+                                    name="email"
+                                    value={
+                                        formData.email
+                                    }
+                                    onChange={
+                                        handleChange
+                                    }
                                     placeholder="Enter your email"
+                                    required
                                 />
 
                             </Form.Group>
@@ -77,7 +238,6 @@ function Register() {
 
                             <Form.Group
                                 className="mb-3"
-                                controlId="registerPassword"
                             >
 
                                 <Form.Label>
@@ -86,7 +246,15 @@ function Register() {
 
                                 <Form.Control
                                     type="password"
+                                    name="password"
+                                    value={
+                                        formData.password
+                                    }
+                                    onChange={
+                                        handleChange
+                                    }
                                     placeholder="Enter your password"
+                                    required
                                 />
 
                             </Form.Group>
@@ -94,7 +262,6 @@ function Register() {
 
                             <Form.Group
                                 className="mb-4"
-                                controlId="registerConfirmPassword"
                             >
 
                                 <Form.Label>
@@ -103,7 +270,15 @@ function Register() {
 
                                 <Form.Control
                                     type="password"
+                                    name="confirmPassword"
+                                    value={
+                                        formData.confirmPassword
+                                    }
+                                    onChange={
+                                        handleChange
+                                    }
                                     placeholder="Confirm your password"
+                                    required
                                 />
 
                             </Form.Group>
@@ -113,8 +288,22 @@ function Register() {
                                 type="submit"
                                 variant="primary"
                                 className="w-100 py-2"
+                                disabled={loading}
                             >
-                                Create Account
+
+                                {loading ? (
+                                    <>
+                                        <Spinner
+                                            size="sm"
+                                            className="me-2"
+                                        />
+
+                                        Creating Account...
+                                    </>
+                                ) : (
+                                    "Create Account"
+                                )}
+
                             </Button>
 
                         </Form>
