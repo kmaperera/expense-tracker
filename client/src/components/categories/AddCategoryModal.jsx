@@ -91,6 +91,55 @@ function AddCategoryModal({
 
         event.preventDefault();
 
+        setError("");
+
+
+        const categoryName =
+            formData.name.trim();
+
+
+        if (!categoryName) {
+
+            setError(
+                "Category name is required."
+            );
+
+            return;
+        }
+
+
+        if (categoryName.length < 2) {
+
+            setError(
+                "Category name must contain at least 2 characters."
+            );
+
+            return;
+        }
+
+
+        if (categoryName.length > 50) {
+
+            setError(
+                "Category name must not exceed 50 characters."
+            );
+
+            return;
+        }
+
+
+        if (
+            formData.type !== "Income" &&
+            formData.type !== "Expense"
+        ) {
+
+            setError(
+                "Please select a valid category type."
+            );
+
+            return;
+        }
+
         try {
 
             setLoading(true);
@@ -101,7 +150,7 @@ function AddCategoryModal({
             const categoryData = {
 
                 name:
-                    formData.name.trim(),
+                    categoryName,
 
                 type:
                     formData.type
@@ -202,8 +251,13 @@ function AddCategoryModal({
                                 handleChange
                             }
                             placeholder="Enter category name"
+                            maxLength={50}
                             required
                         />
+
+                        <Form.Text className="text-muted">
+                            {formData.name.length}/50 characters
+                        </Form.Text>
 
                     </Form.Group>
 

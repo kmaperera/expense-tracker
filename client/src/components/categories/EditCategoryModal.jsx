@@ -107,22 +107,50 @@ function EditCategoryModal({
             return;
         }
 
+        setError("");
+
+        const categoryName =
+            formData.name.trim();
+
+
+        if (!categoryName) {
+
+            setError(
+                "Category name is required."
+            );
+
+            return;
+        }
+
+
+        if (categoryName.length < 2) {
+
+            setError(
+                "Category name must contain at least 2 characters."
+            );
+
+            return;
+        }
+
+
+        if (categoryName.length > 50) {
+
+            setError(
+                "Category name must not exceed 50 characters."
+            );
+
+            return;
+        }
+
 
         try {
 
             setLoading(true);
 
-            setError("");
-
-
             const categoryData = {
 
                 name:
-                    formData.name.trim(),
-
-                type:
-                    formData.type
-
+                    categoryName
             };
 
 
@@ -156,7 +184,7 @@ function EditCategoryModal({
                 error.response?.data?.message ||
                 error.response?.data?.error ||
                 error.response?.data?.details ||
-                "Category type cannot be changed.";
+                "Failed to update category.";
 
             setError(errorMessage);
 

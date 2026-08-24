@@ -21,12 +21,12 @@ function CategoryTable({
                 </div>
 
                 <h5 className="mb-2">
-                    No categories found
+                    No categories yet
                 </h5>
 
                 <p className="text-muted mb-0">
-                    Create a category to organize
-                    your transactions.
+                    Create your first income or expense
+                    category to get started.
                 </p>
 
             </div>
