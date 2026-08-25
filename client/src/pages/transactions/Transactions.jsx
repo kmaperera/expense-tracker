@@ -61,6 +61,51 @@ function Transactions() {
         setShowAddModal
     ] = useState(false);
 
+        const [
+        selectedTransaction,
+        setSelectedTransaction
+    ] = useState(null);
+
+    const [
+        showEditModal,
+        setShowEditModal
+    ] = useState(false);
+
+    const [
+        transactionToDelete,
+        setTransactionToDelete
+    ] = useState(null);
+
+    const [
+        showDeleteModal,
+        setShowDeleteModal
+    ] = useState(false);
+
+    const [
+        transactionToView,
+        setTransactionToView
+    ] = useState(null);
+
+    const [
+        showDetailsModal,
+        setShowDetailsModal
+    ] = useState(false);
+
+    const [
+        search,
+        setSearch
+    ] = useState("");
+
+    const [
+        appliedSearch,
+        setAppliedSearch
+    ] = useState("");
+
+    const [
+        typeFilter,
+        setTypeFilter
+    ] = useState("");
+
     const [
         categories,
         setCategories
@@ -70,6 +115,21 @@ function Transactions() {
         categoryFilter,
         setCategoryFilter
     ] = useState("");
+
+    const [
+        fromDate,
+        setFromDate
+    ] = useState("");
+
+    const [
+        toDate,
+        setToDate
+    ] = useState("");
+
+    const [
+        filterError,
+        setFilterError
+    ] = useState("");    
 
 
     const loadTransactions =
@@ -93,8 +153,15 @@ function Transactions() {
                 }
 
                 if (categoryFilter) {
-                    params.categoryId =
-                        categoryFilter;
+                    params.categoryId = categoryFilter;
+                }
+
+                if (fromDate) {
+                    params.startDate = fromDate;
+                }
+
+                if (toDate) {
+                    params.endDate = toDate;
                 }
 
                 const data =
@@ -197,51 +264,27 @@ function Transactions() {
 
     };
 
-    const [
-        selectedTransaction,
-        setSelectedTransaction
-    ] = useState(null);
+    useEffect(() => {
 
-    const [
-        showEditModal,
-        setShowEditModal
-    ] = useState(false);
+        if (
+            fromDate &&
+            toDate &&
+            fromDate > toDate
+        ) {
 
-    const [
-        transactionToDelete,
-        setTransactionToDelete
-    ] = useState(null);
+            setFilterError(
+                "From date cannot be later than To date."
+            );
 
-    const [
-        showDeleteModal,
-        setShowDeleteModal
-    ] = useState(false);
+            return;
+        }
 
-    const [
-        transactionToView,
-        setTransactionToView
-    ] = useState(null);
+        setFilterError("");
 
-    const [
-        showDetailsModal,
-        setShowDetailsModal
-    ] = useState(false);
-
-    const [
-        search,
-        setSearch
-    ] = useState("");
-
-    const [
-        appliedSearch,
-        setAppliedSearch
-    ] = useState("");
-
-    const [
-        typeFilter,
-        setTypeFilter
-    ] = useState("");
-
+    }, [
+        fromDate,
+        toDate
+    ]);
 
     useEffect(() => {
 
@@ -251,12 +294,22 @@ function Transactions() {
 
     useEffect(() => {
 
+        if (
+            fromDate &&
+            toDate &&
+            fromDate > toDate
+        ) {
+            return;
+        }
+
         loadTransactions();
 
     }, [
         appliedSearch,
         typeFilter,
-        categoryFilter
+        categoryFilter,
+        fromDate,
+        toDate
     ]);
 
     const handleTransactionCreated =
@@ -490,6 +543,48 @@ function Transactions() {
                                     )}
 
                             </Form.Select>
+
+                            <Form.Group>
+
+                                <Form.Label className="small text-muted mb-1">
+                                    From Date
+                                </Form.Label>
+
+                                <Form.Control
+                                    type="date"
+                                    value={
+                                        fromDate
+                                    }
+                                    onChange={
+                                        (event) =>
+                                            setFromDate(
+                                                event.target.value
+                                            )
+                                    }
+                                />
+
+                            </Form.Group>
+
+                            <Form.Group>
+
+                                <Form.Label className="small text-muted mb-1">
+                                    To Date
+                                </Form.Label>
+
+                                <Form.Control
+                                    type="date"
+                                    value={
+                                        toDate
+                                    }
+                                    onChange={
+                                        (event) =>
+                                            setToDate(
+                                                event.target.value
+                                            )
+                                    }
+                                />
+
+                            </Form.Group>
 
 
                             <Button
