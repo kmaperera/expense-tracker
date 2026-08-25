@@ -8,6 +8,7 @@ import {
     Button,
     Card,
     Form,
+    Pagination,
     Spinner
 } from "react-bootstrap";
 
@@ -141,6 +142,11 @@ function Transactions() {
         setSortOrder
     ] = useState("desc");
 
+    const [
+        currentPage,
+        setCurrentPage
+    ] = useState(1);
+
 
     const loadTransactions =
         async () => {
@@ -181,6 +187,9 @@ function Transactions() {
                 if (sortOrder) {
                     params.order = sortOrder;
                 }
+
+                params.page = currentPage;
+                params.limit = 10;
 
                 const data =
                     await getTransactions(
@@ -329,7 +338,8 @@ function Transactions() {
         fromDate,
         toDate,
         sortBy,
-        sortOrder
+        sortOrder,
+        currentPage
     ]);
 
     const handleTransactionCreated =
@@ -401,6 +411,8 @@ function Transactions() {
 
         event.preventDefault();
 
+        setCurrentPage(1);
+
         setAppliedSearch(
             search.trim()
         );
@@ -413,6 +425,45 @@ function Transactions() {
 
         setAppliedSearch("");
 
+    };
+
+    const getPageNumbers = () => {
+
+        if (!pagination) {
+            return [];
+        }
+
+        const totalPages =
+            pagination.totalPages;
+
+        const page =
+            pagination.currentPage;
+
+        const start =
+            Math.max(
+                1,
+                page - 2
+            );
+
+        const end =
+            Math.min(
+                totalPages,
+                page + 2
+            );
+
+        const pages = [];
+
+        for (
+            let i = start;
+            i <= end;
+            i++
+        ) {
+
+            pages.push(i);
+
+        }
+
+        return pages;
     };
 
     return (
@@ -496,12 +547,13 @@ function Transactions() {
                                 value={
                                     typeFilter
                                 }
-                                onChange={
-                                    (event) =>
-                                        setTypeFilter(
-                                            event.target.value
-                                        )
-                                }
+                                onChange={(event) => {
+                                    setCurrentPage(1);
+                                    setTypeFilter(
+                                        event.target.value
+                                    );
+                                    setCategoryFilter("");
+                                }}
                                 style={{
                                     maxWidth: "180px"
                                 }}
@@ -525,12 +577,12 @@ function Transactions() {
                                 value={
                                     categoryFilter
                                 }
-                                onChange={
-                                    (event) =>
-                                        setCategoryFilter(
-                                            event.target.value
-                                        )
-                                }
+                                onChange={(event) => {
+                                    setCurrentPage(1);
+                                    setCategoryFilter(
+                                        event.target.value
+                                    );
+                                }}
                                 style={{
                                     maxWidth: "220px"
                                 }}
@@ -575,12 +627,12 @@ function Transactions() {
                                     value={
                                         fromDate
                                     }
-                                    onChange={
-                                        (event) =>
-                                            setFromDate(
-                                                event.target.value
-                                            )
-                                    }
+                                    onChange={(event) => {
+                                        setCurrentPage(1);
+                                        setFromDate(
+                                            event.target.value
+                                        );
+                                    }}
                                 />
 
                             </Form.Group>
@@ -596,12 +648,12 @@ function Transactions() {
                                     value={
                                         toDate
                                     }
-                                    onChange={
-                                        (event) =>
-                                            setToDate(
-                                                event.target.value
-                                            )
-                                    }
+                                    onChange={(event) => {
+                                        setCurrentPage(1);
+                                        setToDate(
+                                            event.target.value
+                                        );
+                                    }}
                                 />
 
                             </Form.Group>
@@ -619,12 +671,12 @@ function Transactions() {
                                     value={
                                         sortBy
                                     }
-                                    onChange={
-                                        (event) =>
-                                            setSortBy(
-                                                event.target.value
-                                            )
-                                    }
+                                    onChange={(event) => {
+                                        setCurrentPage(1);
+                                        setSortBy(
+                                            event.target.value
+                                        );
+                                    }}
                                 >
 
                                     <option value="transactionDate">
@@ -656,12 +708,12 @@ function Transactions() {
                                     value={
                                         sortOrder
                                     }
-                                    onChange={
-                                        (event) =>
-                                            setSortOrder(
-                                                event.target.value
-                                            )
-                                    }
+                                    onChange={(event) => {
+                                        setCurrentPage(1);
+                                        setSortOrder(
+                                            event.target.value
+                                        );
+                                    }}
                                 >
 
                                     <option value="desc">
@@ -771,46 +823,86 @@ function Transactions() {
             </Card>
 
 
-            {pagination && (
+            {pagination &&
+                pagination.totalPages > 1 && (
 
                 <div
                     className="
                         d-flex
                         justify-content-between
                         align-items-center
+                        flex-wrap
+                        gap-3
                         mt-3
                     "
                 >
 
-                    <small className="text-muted">
-
-                        Total Transactions:{" "}
-
-                        {
-                            pagination.totalRecords ??
-                            transactions.length
-                        }
-
-                    </small>
-
-
-                    <small className="text-muted">
+                    <div className="text-muted small">
 
                         Page{" "}
+                        {pagination.currentPage}
+                        {" of "}
+                        {pagination.totalPages}
 
-                        {
-                            pagination.currentPage ??
-                            1
-                        }
+                        {" • "}
 
-                        {" "}of{" "}
+                        {pagination.totalRecords}
+                        {" transactions"}
 
-                        {
-                            pagination.totalPages ??
-                            1
-                        }
+                    </div>
 
-                    </small>
+
+                    <Pagination className="mb-0">
+
+                        <Pagination.Prev
+                            disabled={
+                                pagination.currentPage <= 1
+                            }
+                            onClick={() =>
+                                setCurrentPage(
+                                    pagination.currentPage - 1
+                                )
+                            }
+                        />
+
+
+                        {getPageNumbers().map(
+                            (pageNumber) => (
+
+                                <Pagination.Item
+                                    key={
+                                        pageNumber
+                                    }
+                                    active={
+                                        pageNumber ===
+                                        pagination.currentPage
+                                    }
+                                    onClick={() =>
+                                        setCurrentPage(
+                                            pageNumber
+                                        )
+                                    }
+                                >
+                                    {pageNumber}
+                                </Pagination.Item>
+
+                            )
+                        )}
+
+
+                        <Pagination.Next
+                            disabled={
+                                pagination.currentPage >=
+                                pagination.totalPages
+                            }
+                            onClick={() =>
+                                setCurrentPage(
+                                    pagination.currentPage + 1
+                                )
+                            }
+                        />
+
+                    </Pagination>
 
                 </div>
 
