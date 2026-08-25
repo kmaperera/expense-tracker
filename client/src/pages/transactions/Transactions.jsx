@@ -419,14 +419,6 @@ function Transactions() {
 
     };
 
-    const handleClearSearch = () => {
-
-        setSearch("");
-
-        setAppliedSearch("");
-
-    };
-
     const getPageNumbers = () => {
 
         if (!pagination) {
@@ -465,6 +457,40 @@ function Transactions() {
 
         return pages;
     };
+
+    const handleResetFilters = () => {
+
+        setSearch("");
+        setAppliedSearch("");
+
+        setTypeFilter("");
+        setCategoryFilter("");
+
+        setFromDate("");
+        setToDate("");
+
+        setSortBy(
+            "transactionDate"
+        );
+
+        setSortOrder(
+            "desc"
+        );
+
+        setCurrentPage(1);
+
+        setFilterError("");
+    };
+
+    const hasActiveFilters =
+        search ||
+        appliedSearch ||
+        typeFilter ||
+        categoryFilter ||
+        fromDate ||
+        toDate ||
+        sortBy !== "transactionDate" ||
+        sortOrder !== "desc";
 
     return (
         <div>
@@ -736,20 +762,18 @@ function Transactions() {
                                 Search
                             </Button>
 
-
-                            {appliedSearch && (
-
+                            {hasActiveFilters && (
                                 <Button
                                     type="button"
                                     variant="outline-secondary"
                                     onClick={
-                                        handleClearSearch
+                                        handleResetFilters
                                     }
                                 >
-                                    Clear
+                                    Reset
                                 </Button>
-
                             )}
+
 
                         </div>
 
