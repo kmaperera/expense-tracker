@@ -129,7 +129,17 @@ function Transactions() {
     const [
         filterError,
         setFilterError
-    ] = useState("");    
+    ] = useState("");
+    
+    const [
+        sortBy,
+        setSortBy
+    ] = useState("transactionDate");
+
+    const [
+        sortOrder,
+        setSortOrder
+    ] = useState("desc");
 
 
     const loadTransactions =
@@ -162,6 +172,14 @@ function Transactions() {
 
                 if (toDate) {
                     params.endDate = toDate;
+                }
+
+                if (sortBy) {
+                    params.sortBy = sortBy;
+                }
+
+                if (sortOrder) {
+                    params.order = sortOrder;
                 }
 
                 const data =
@@ -309,7 +327,9 @@ function Transactions() {
         typeFilter,
         categoryFilter,
         fromDate,
-        toDate
+        toDate,
+        sortBy,
+        sortOrder
     ]);
 
     const handleTransactionCreated =
@@ -587,6 +607,76 @@ function Transactions() {
                             </Form.Group>
 
 
+                            <Form.Group>
+
+                                <Form.Label
+                                    className="small text-muted mb-1"
+                                >
+                                    Sort By
+                                </Form.Label>
+
+                                <Form.Select
+                                    value={
+                                        sortBy
+                                    }
+                                    onChange={
+                                        (event) =>
+                                            setSortBy(
+                                                event.target.value
+                                            )
+                                    }
+                                >
+
+                                    <option value="transactionDate">
+                                        Date
+                                    </option>
+
+                                    <option value="amount">
+                                        Amount
+                                    </option>
+
+                                    <option value="title">
+                                        Title
+                                    </option>
+
+                                </Form.Select>
+
+                            </Form.Group>
+
+
+                            <Form.Group>
+
+                                <Form.Label
+                                    className="small text-muted mb-1"
+                                >
+                                    Order
+                                </Form.Label>
+
+                                <Form.Select
+                                    value={
+                                        sortOrder
+                                    }
+                                    onChange={
+                                        (event) =>
+                                            setSortOrder(
+                                                event.target.value
+                                            )
+                                    }
+                                >
+
+                                    <option value="desc">
+                                        Descending
+                                    </option>
+
+                                    <option value="asc">
+                                        Ascending
+                                    </option>
+
+                                </Form.Select>
+
+                            </Form.Group>
+
+
                             <Button
                                 type="submit"
                                 variant="primary"
@@ -610,6 +700,17 @@ function Transactions() {
                             )}
 
                         </div>
+
+                        {filterError && (
+
+                            <Alert
+                                variant="warning"
+                                className="mt-3 mb-0"
+                            >
+                                {filterError}
+                            </Alert>
+
+                        )}
 
 
                         {appliedSearch && (
