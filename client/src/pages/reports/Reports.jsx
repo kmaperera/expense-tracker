@@ -19,6 +19,9 @@ import CustomReportForm
 import ReportSummaryCards
     from "../../components/reports/ReportSummaryCards";
 
+import CategoryBreakdown
+    from "../../components/reports/CategoryBreakdown";
+
 
 function Reports() {
 
@@ -160,13 +163,30 @@ function Reports() {
 
                             {report && (
 
-                                <div className="mt-4">
-                                    <ReportSummaryCards
-                                        summary={
-                                            report.summary
-                                        }
-                                    />
-                                </div>
+                                <>
+
+                                    <div className="mt-4">
+
+                                        <ReportSummaryCards
+                                            summary={
+                                                report.summary
+                                            }
+                                        />
+
+                                    </div>
+
+
+                                    <div className="mt-4">
+
+                                        <CategoryBreakdown
+                                            categories={
+                                                report.categoryBreakdown || []
+                                            }
+                                        />
+
+                                    </div>
+
+                                </>
 
                             )}
 
@@ -202,13 +222,30 @@ function Reports() {
 
                             {report && (
 
-                                <div className="mt-4">
-                                    <ReportSummaryCards
-                                        summary={
-                                            report.summary
-                                        }
-                                    />
-                                </div>
+                                <>
+
+                                    <div className="mt-4">
+
+                                        <ReportSummaryCards
+                                            summary={
+                                                report.summary
+                                            }
+                                        />
+
+                                    </div>
+
+
+                                    <div className="mt-4">
+
+                                        <CategoryBreakdown
+                                            categories={
+                                                report.categoryBreakdown || []
+                                            }
+                                        />
+
+                                    </div>
+
+                                </>
 
                             )}
 
@@ -244,13 +281,30 @@ function Reports() {
 
                             {report && (
 
-                                <div className="mt-4">
-                                    <ReportSummaryCards
-                                        summary={
-                                            report.summary
-                                        }
-                                    />
-                                </div>
+                                <>
+
+                                    <div className="mt-4">
+
+                                        <ReportSummaryCards
+                                            summary={
+                                                report.summary
+                                            }
+                                        />
+
+                                    </div>
+
+
+                                    <div className="mt-4">
+
+                                        <CategoryBreakdown
+                                            categories={
+                                                report.categoryBreakdown || []
+                                            }
+                                        />
+
+                                    </div>
+
+                                </>
 
                             )}
 
