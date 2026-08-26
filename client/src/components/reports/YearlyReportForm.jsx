@@ -78,15 +78,22 @@ function YearlyReportForm({
 
         } catch (error) {
 
+            console.error(
+                "Yearly report error:",
+                error
+            );
+
+
             const errorMessage =
                 error.response?.data?.message ||
                 error.response?.data?.error ||
-                "Failed to generate yearly report.";
+                "Failed to generate yearly report. Please try again.";
 
 
             setError(
                 errorMessage
             );
+
 
             onReportGenerated(
                 null

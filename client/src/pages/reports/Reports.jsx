@@ -25,6 +25,9 @@ import ExportCSVButton
 import ExportPDFButton
     from "../../components/reports/ExportPDFButton";
 
+import ReportPlaceholder
+    from "../../components/reports/ReportPlaceholder";
+
 
 function Reports() {
 
@@ -329,6 +332,10 @@ function Reports() {
                                 }
                             />
 
+                            {!report && (
+                                <ReportPlaceholder />
+                            )}
+
                             <ReportResults
                                 report={
                                     report
@@ -364,6 +371,9 @@ function Reports() {
                                 }
                             />
 
+                            {!report && (
+                                <ReportPlaceholder />
+                            )}
 
                             <ReportResults
                                 report={
@@ -400,6 +410,9 @@ function Reports() {
                                 }
                             />
 
+                            {!report && (
+                                <ReportPlaceholder />
+                            )}
 
                             <ReportResults
                                 report={

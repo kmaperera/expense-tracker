@@ -77,15 +77,22 @@ function MonthlyReportForm({
 
         } catch (error) {
 
+            console.error(
+                "Monthly report error:",
+                error
+            );
+
+
             const errorMessage =
                 error.response?.data?.message ||
                 error.response?.data?.error ||
-                "Failed to generate monthly report.";
+                "Failed to generate monthly report. Please try again.";
 
 
             setError(
                 errorMessage
             );
+
 
             onReportGenerated(
                 null

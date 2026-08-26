@@ -96,15 +96,22 @@ function CustomReportForm({
 
         } catch (error) {
 
+            console.error(
+                "Custom report error:",
+                error
+            );
+
+
             const errorMessage =
                 error.response?.data?.message ||
                 error.response?.data?.error ||
-                "Failed to generate custom date range report.";
+                "Failed to generate custom date range report. Please try again.";
 
 
             setError(
                 errorMessage
             );
+
 
             onReportGenerated(
                 null

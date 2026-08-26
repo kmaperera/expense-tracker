@@ -95,7 +95,8 @@ function ExportCSVButton({
 
 
             setError(
-                "Failed to export transactions as CSV."
+                error.response?.data?.message ||
+                "Failed to export CSV. Please try again."
             );
 
         } finally {

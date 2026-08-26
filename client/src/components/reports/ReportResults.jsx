@@ -1,3 +1,7 @@
+import {
+    Alert
+} from "react-bootstrap";
+
 import ReportSummaryCards
     from "./ReportSummaryCards";
 
@@ -17,6 +21,16 @@ function ReportResults({
     }
 
 
+    const transactionCount =
+        Number(
+            report.summary?.transactionCount || 0
+        );
+
+
+    const hasTransactions =
+        transactionCount > 0;
+
+
     return (
         <div className="mt-4">
 
@@ -27,28 +41,49 @@ function ReportResults({
             />
 
 
-            <div className="mt-4">
+            {!hasTransactions && (
 
-                <CategoryBreakdown
-                    categories={
-                        report.categoryBreakdown ||
-                        []
-                    }
-                />
+                <Alert
+                    variant="info"
+                    className="mt-4 mb-0"
+                >
+                    No transactions were found
+                    for the selected report period.
+                </Alert>
 
-            </div>
+            )}
 
 
-            <div className="mt-4">
+            {hasTransactions && (
 
-                <ReportTransactions
-                    transactions={
-                        report.transactions ||
-                        []
-                    }
-                />
+                <>
 
-            </div>
+                    <div className="mt-4">
+
+                        <CategoryBreakdown
+                            categories={
+                                report.categoryBreakdown ||
+                                []
+                            }
+                        />
+
+                    </div>
+
+
+                    <div className="mt-4">
+
+                        <ReportTransactions
+                            transactions={
+                                report.transactions ||
+                                []
+                            }
+                        />
+
+                    </div>
+
+                </>
+
+            )}
 
         </div>
     );

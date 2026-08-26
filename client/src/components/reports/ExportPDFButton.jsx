@@ -104,7 +104,8 @@ function ExportPDFButton({
 
 
             setError(
-                "Failed to export transactions as PDF."
+                error.response?.data?.message ||
+                "Failed to export PDF. Please try again."
             );
 
         } finally {
