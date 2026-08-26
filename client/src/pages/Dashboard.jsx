@@ -22,12 +22,16 @@ import ExpenseBreakdown
 import {
     getDashboardSummary,
     getRecentTransactions,
-    getExpenseByCategory
+    getExpenseByCategory,
+    getMonthlyOverview
 } from "../services/dashboard.service";
 
 import {
     formatCurrency
 } from "../utils/formatCurrency";
+
+import IncomeExpenseChart
+    from "../components/charts/IncomeExpenseChart";
 
 
 function Dashboard() {
@@ -51,6 +55,11 @@ function Dashboard() {
     const [error, setError] =
         useState("");
 
+    const [
+        monthlyOverview,
+        setMonthlyOverview
+    ] = useState([]);
+
 
     useEffect(() => {
 
@@ -66,7 +75,8 @@ function Dashboard() {
 
                         getDashboardSummary(),
                         getRecentTransactions(),
-                        getExpenseByCategory()
+                        getExpenseByCategory(),
+                        getMonthlyOverview()
 
                     ]);
 
@@ -74,7 +84,8 @@ function Dashboard() {
                 const [
                     summaryResult,
                     recentResult,
-                    expenseResult
+                    expenseResult,
+                    monthlyResult
                 ] = results;
 
 
@@ -138,6 +149,28 @@ function Dashboard() {
                     console.error(
                         "Expense category API failed:",
                         expenseResult.reason
+                    );
+
+                }
+
+                if (
+                    monthlyResult.status ===
+                    "fulfilled"
+                ) {
+
+                    setMonthlyOverview(
+                        Array.isArray(
+                            monthlyResult.value
+                        )
+                            ? monthlyResult.value
+                            : []
+                    );
+
+                } else {
+
+                    console.error(
+                        "Monthly overview API failed:",
+                        monthlyResult.reason
                     );
 
                 }
@@ -314,6 +347,20 @@ function Dashboard() {
                             summary
                                 ?.totalTransactions ||
                             0
+                        }
+                    />
+
+                </Col>
+
+            </Row>
+
+            <Row className="g-4 mb-4">
+
+                <Col xs={12}>
+
+                    <IncomeExpenseChart
+                        data={
+                            monthlyOverview
                         }
                     />
 
