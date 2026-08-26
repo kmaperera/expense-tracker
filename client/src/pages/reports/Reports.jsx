@@ -22,6 +22,9 @@ import ReportResults
 import ExportCSVButton
     from "../../components/reports/ExportCSVButton";
 
+import ExportPDFButton
+    from "../../components/reports/ExportPDFButton";
+
 
 function Reports() {
 
@@ -180,14 +183,34 @@ function Reports() {
                 </div>
 
 
-                <ExportCSVButton
-                    params={
-                        exportParams
-                    }
-                    disabled={
-                        !report
-                    }
-                />
+                <div
+                    className="
+                        d-flex
+                        gap-2
+                        flex-wrap
+                    "
+                >
+
+                    <ExportCSVButton
+                        params={
+                            exportParams
+                        }
+                        disabled={
+                            !report
+                        }
+                    />
+
+
+                    <ExportPDFButton
+                        params={
+                            exportParams
+                        }
+                        disabled={
+                            !report
+                        }
+                    />
+
+                </div>
 
             </div>
 

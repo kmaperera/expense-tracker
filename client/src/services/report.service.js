@@ -73,3 +73,19 @@ export const exportTransactionsCSV = async (
 
     return response.data;
 };
+
+export const exportTransactionsPDF = async (
+    params = {}
+) => {
+
+    const response =
+        await api.get(
+            "/reports/export/pdf",
+            {
+                params,
+                responseType: "blob"
+            }
+        );
+
+    return response.data;
+};
