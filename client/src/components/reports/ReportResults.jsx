@@ -11,9 +11,13 @@ import CategoryBreakdown
 import ReportTransactions
     from "./ReportTransactions";
 
+import YearlyTrendChart
+    from "../charts/YearlyTrendChart";
+
 
 function ReportResults({
-    report
+    report,
+    showYearlyTrend = false
 }) {
 
     if (!report) {
@@ -39,6 +43,23 @@ function ReportResults({
                     report.summary
                 }
             />
+
+            {showYearlyTrend &&
+                Array.isArray(
+                    report.monthlyBreakdown
+                ) && (
+
+                    <div className="mt-4">
+
+                        <YearlyTrendChart
+                            data={
+                                report.monthlyBreakdown
+                            }
+                        />
+
+                    </div>
+
+            )}
 
 
             {!hasTransactions && (

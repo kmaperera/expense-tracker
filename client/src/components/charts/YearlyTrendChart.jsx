@@ -1,0 +1,191 @@
+import {
+    CartesianGrid,
+    Legend,
+    Line,
+    LineChart,
+    ResponsiveContainer,
+    Tooltip,
+    XAxis,
+    YAxis
+} from "recharts";
+
+import {
+    Card
+} from "react-bootstrap";
+
+import {
+    formatCurrency
+} from "../../utils/formatCurrency";
+
+
+function YearlyTrendChart({
+    data = []
+}) {
+
+    const formatAxisValue = (
+        value
+    ) => {
+
+        if (Math.abs(value) >= 1000000) {
+
+            return `${(
+                value / 1000000
+            ).toFixed(1)}M`;
+
+        }
+
+        if (Math.abs(value) >= 1000) {
+
+            return `${(
+                value / 1000
+            ).toFixed(0)}K`;
+
+        }
+
+        return value;
+
+    };
+
+
+    return (
+        <Card
+            className="
+                border-0
+                shadow-sm
+            "
+        >
+
+            <Card.Body>
+
+                <div className="mb-3">
+
+                    <h5 className="fw-semibold mb-1">
+                        Monthly Financial Trend
+                    </h5>
+
+                    <p className="text-muted small mb-0">
+                        Income, expense, and balance
+                        trends throughout the selected year.
+                    </p>
+
+                </div>
+
+
+                <div
+                    style={{
+                        width: "100%",
+                        height: 380
+                    }}
+                >
+
+                    <ResponsiveContainer
+                        width="100%"
+                        height="100%"
+                    >
+
+                        <LineChart
+                            data={
+                                data
+                            }
+                            margin={{
+                                top: 10,
+                                right: 20,
+                                left: 10,
+                                bottom: 10
+                            }}
+                        >
+
+                            <CartesianGrid
+                                strokeDasharray="3 3"
+                            />
+
+
+                            <XAxis
+                                dataKey="monthName"
+                                tick={{
+                                    fontSize: 12
+                                }}
+                            />
+
+
+                            <YAxis
+                                tick={{
+                                    fontSize: 12
+                                }}
+                                tickFormatter={
+                                    formatAxisValue
+                                }
+                            />
+
+
+                            <Tooltip
+                                formatter={
+                                    (value) =>
+                                        formatCurrency(
+                                            value
+                                        )
+                                }
+                            />
+
+
+                            <Legend />
+
+
+                            <Line
+                                type="monotone"
+                                dataKey="income"
+                                name="Income"
+                                stroke="#198754"
+                                strokeWidth={2}
+                                dot={{
+                                    r: 3
+                                }}
+                                activeDot={{
+                                    r: 5
+                                }}
+                            />
+
+
+                            <Line
+                                type="monotone"
+                                dataKey="expense"
+                                name="Expense"
+                                stroke="#dc3545"
+                                strokeWidth={2}
+                                dot={{
+                                    r: 3
+                                }}
+                                activeDot={{
+                                    r: 5
+                                }}
+                            />
+
+
+                            <Line
+                                type="monotone"
+                                dataKey="balance"
+                                name="Balance"
+                                stroke="#0d6efd"
+                                strokeWidth={2}
+                                dot={{
+                                    r: 3
+                                }}
+                                activeDot={{
+                                    r: 5
+                                }}
+                            />
+
+                        </LineChart>
+
+                    </ResponsiveContainer>
+
+                </div>
+
+            </Card.Body>
+
+        </Card>
+    );
+
+}
+
+export default YearlyTrendChart;

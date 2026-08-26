@@ -379,6 +379,7 @@ function Reports() {
                                 report={
                                     report
                                 }
+                                showYearlyTrend
                             />
 
                         </div>
