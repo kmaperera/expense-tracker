@@ -13,6 +13,9 @@ import MonthlyReportForm
 import YearlyReportForm
     from "../../components/reports/YearlyReportForm";
 
+import CustomReportForm
+    from "../../components/reports/CustomReportForm";
+
 
 function Reports() {
 
@@ -231,14 +234,46 @@ function Reports() {
 
                         <div>
 
-                            <h5 className="fw-semibold">
-                                Custom Date Range
-                            </h5>
+                            <div className="mb-4">
 
-                            <p className="text-muted mb-0">
-                                Select a start date and
-                                end date to generate a report.
-                            </p>
+                                <h5 className="fw-semibold mb-1">
+                                    Custom Date Range Report
+                                </h5>
+
+                                <p className="text-muted mb-0">
+                                    Select a start date and end date
+                                    to analyze your financial activity.
+                                </p>
+
+                            </div>
+
+
+                            <CustomReportForm
+                                onReportGenerated={
+                                    setReport
+                                }
+                            />
+
+
+                            {report && (
+
+                                <pre
+                                    className="
+                                        bg-light
+                                        border
+                                        rounded
+                                        p-3
+                                        mt-4
+                                    "
+                                >
+                                    {JSON.stringify(
+                                        report,
+                                        null,
+                                        2
+                                    )}
+                                </pre>
+
+                            )}
 
                         </div>
 
