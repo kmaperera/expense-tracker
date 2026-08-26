@@ -1,0 +1,151 @@
+import {
+    Cell,
+    Legend,
+    Pie,
+    PieChart,
+    ResponsiveContainer,
+    Tooltip
+} from "recharts";
+
+import {
+    Card
+} from "react-bootstrap";
+
+import {
+    formatCurrency
+} from "../../utils/formatCurrency";
+
+
+function ExpenseCategoryChart({
+    data = []
+}) {
+
+    const chartData =
+        data.map(
+            (item) => ({
+                name:
+                    item.categoryName,
+                value:
+                    Number(
+                        item.totalAmount || 0
+                    )
+            })
+        );
+
+
+    const colors = [
+        "#0d6efd",
+        "#6f42c1",
+        "#d63384",
+        "#dc3545",
+        "#fd7e14",
+        "#ffc107",
+        "#198754",
+        "#20c997",
+        "#0dcaf0",
+        "#6c757d"
+    ];
+
+
+    return (
+        <Card
+            className="
+                border-0
+                shadow-sm
+                h-100
+            "
+        >
+
+            <Card.Body>
+
+                <div className="mb-3">
+
+                    <h5 className="fw-semibold mb-1">
+                        Expense by Category
+                    </h5>
+
+                    <p className="text-muted small mb-0">
+                        Distribution of your expenses
+                        across categories.
+                    </p>
+
+                </div>
+
+
+                <div
+                    style={{
+                        width: "100%",
+                        height: 350
+                    }}
+                >
+
+                    <ResponsiveContainer
+                        width="100%"
+                        height="100%"
+                    >
+
+                        <PieChart>
+
+                            <Pie
+                                data={
+                                    chartData
+                                }
+                                dataKey="value"
+                                nameKey="name"
+                                cx="50%"
+                                cy="50%"
+                                outerRadius={110}
+                                innerRadius={55}
+                                paddingAngle={2}
+                            >
+
+                                {chartData.map(
+                                    (
+                                        entry,
+                                        index
+                                    ) => (
+
+                                        <Cell
+                                            key={
+                                                `${entry.name}-${index}`
+                                            }
+                                            fill={
+                                                colors[
+                                                    index %
+                                                    colors.length
+                                                ]
+                                            }
+                                        />
+
+                                    )
+                                )}
+
+                            </Pie>
+
+
+                            <Tooltip
+                                formatter={
+                                    (value) =>
+                                        formatCurrency(
+                                            value
+                                        )
+                                }
+                            />
+
+
+                            <Legend />
+
+                        </PieChart>
+
+                    </ResponsiveContainer>
+
+                </div>
+
+            </Card.Body>
+
+        </Card>
+    );
+
+}
+
+export default ExpenseCategoryChart;

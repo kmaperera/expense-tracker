@@ -33,6 +33,9 @@ import {
 import IncomeExpenseChart
     from "../components/charts/IncomeExpenseChart";
 
+import ExpenseCategoryChart
+    from "../components/charts/ExpenseCategoryChart";
+
 
 function Dashboard() {
 
@@ -369,16 +372,16 @@ function Dashboard() {
             </Row>
 
 
-            <Row className="g-4">
+            <Row className="g-4 mb-4">
 
                 <Col
                     xs={12}
-                    xl={8}
+                    xl={7}
                 >
 
-                    <RecentTransactions
-                        transactions={
-                            recentTransactions
+                    <ExpenseCategoryChart
+                        data={
+                            expenseByCategory
                         }
                     />
 
@@ -387,12 +390,27 @@ function Dashboard() {
 
                 <Col
                     xs={12}
-                    xl={4}
+                    xl={5}
                 >
 
                     <ExpenseBreakdown
                         expenses={
                             expenseByCategory
+                        }
+                    />
+
+                </Col>
+
+            </Row>
+
+
+            <Row className="g-4">
+
+                <Col xs={12}>
+
+                    <RecentTransactions
+                        transactions={
+                            recentTransactions
                         }
                     />
 
