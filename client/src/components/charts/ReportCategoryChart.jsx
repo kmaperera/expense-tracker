@@ -87,6 +87,9 @@ function ReportCategoryChart({
                 border-0
                 shadow-sm
             "
+            style={{
+                minWidth: 0
+            }}
         >
 
             <Card.Body>
@@ -134,7 +137,11 @@ function ReportCategoryChart({
                     <div
                         style={{
                             width: "100%",
-                            height: 380
+                            height:
+                                Math.max(
+                                    320,
+                                    chartData.length * 55
+                                )
                         }}
                     >
 
@@ -144,14 +151,13 @@ function ReportCategoryChart({
                     >
 
                         <BarChart
-                            data={
-                                chartData
-                            }
+                            data={chartData}
+                            layout="vertical"
                             margin={{
                                 top: 10,
                                 right: 20,
-                                left: 10,
-                                bottom: 35
+                                left: 20,
+                                bottom: 10
                             }}
                         >
 
@@ -161,23 +167,23 @@ function ReportCategoryChart({
 
 
                             <XAxis
-                                dataKey="categoryName"
+                                type="number"
                                 tick={{
                                     fontSize: 11
-                                }}
-                                angle={-25}
-                                textAnchor="end"
-                                interval={0}
-                            />
-
-
-                            <YAxis
-                                tick={{
-                                    fontSize: 12
                                 }}
                                 tickFormatter={
                                     formatAxisValue
                                 }
+                            />
+
+
+                            <YAxis
+                                type="category"
+                                dataKey="categoryName"
+                                width={120}
+                                tick={{
+                                    fontSize: 11
+                                }}
                             />
 
 
@@ -204,9 +210,9 @@ function ReportCategoryChart({
                                 dataKey="amount"
                                 name="Amount"
                                 radius={[
-                                    4,
-                                    4,
                                     0,
+                                    4,
+                                    4,
                                     0
                                 ]}
                             >

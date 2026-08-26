@@ -36,6 +36,9 @@ function IncomeExpenseChart({
                 shadow-sm
                 h-100
             "
+            style={{
+                minWidth: 0
+            }}
         >
 
             <Card.Body>
@@ -82,7 +85,8 @@ function IncomeExpenseChart({
                     <div
                         style={{
                             width: "100%",
-                            height: 350
+                            minHeight: 300,
+                            height: "clamp(300px, 42vw, 380px)"
                         }}
                     >
 
@@ -111,8 +115,9 @@ function IncomeExpenseChart({
                             <XAxis
                                 dataKey="month"
                                 tick={{
-                                    fontSize: 12
+                                    fontSize: 11
                                 }}
+                                minTickGap={12}
                             />
 
 

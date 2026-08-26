@@ -61,6 +61,9 @@ function ExpenseCategoryChart({
                 shadow-sm
                 h-100
             "
+            style={{
+                minWidth: 0
+            }}
         >
 
             <Card.Body>
@@ -107,7 +110,8 @@ function ExpenseCategoryChart({
                         <div
                             style={{
                                 width: "100%",
-                                height: 350
+                                minHeight: 320,
+                                height: "clamp(320px, 45vw, 400px)"
                             }}
                         >
 
@@ -126,8 +130,8 @@ function ExpenseCategoryChart({
                                 nameKey="name"
                                 cx="50%"
                                 cy="50%"
-                                outerRadius={110}
-                                innerRadius={55}
+                                outerRadius="72%"
+                                innerRadius="42%"
                                 paddingAngle={2}
                             >
 
@@ -165,7 +169,11 @@ function ExpenseCategoryChart({
                             />
 
 
-                            <Legend />
+                            <Legend 
+                                wrapperStyle={{
+                                    fontSize: "12px"
+                                }}
+                            />
 
                         </PieChart>
 

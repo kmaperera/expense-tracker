@@ -54,6 +54,16 @@ function YearlyTrendChart({
 
     };
 
+    const chartData =
+        data.map(
+            (item) => ({
+                ...item,
+                monthLabel:
+                    item.monthName
+                        ?.slice(0, 3)
+            })
+        );
+
 
     return (
         <Card
@@ -61,6 +71,9 @@ function YearlyTrendChart({
                 border-0
                 shadow-sm
             "
+            style={{
+                minWidth: 0
+            }}
         >
 
             <Card.Body>
@@ -108,7 +121,8 @@ function YearlyTrendChart({
                     <div
                         style={{
                             width: "100%",
-                            height: 380
+                            minHeight: 320,
+                            height: "clamp(320px, 45vw, 400px)"
                         }}
                     >
 
@@ -119,7 +133,7 @@ function YearlyTrendChart({
 
                         <LineChart
                             data={
-                                data
+                                chartData
                             }
                             margin={{
                                 top: 10,
@@ -135,10 +149,11 @@ function YearlyTrendChart({
 
 
                             <XAxis
-                                dataKey="monthName"
+                                dataKey="monthLabel"
                                 tick={{
-                                    fontSize: 12
+                                    fontSize: 11
                                 }}
+                                minTickGap={8}
                             />
 
 
@@ -153,11 +168,14 @@ function YearlyTrendChart({
 
 
                             <Tooltip
+                                labelFormatter={
+                                    (label, payload) =>
+                                        payload?.[0]?.payload?.monthName ||
+                                        label
+                                }
                                 formatter={
                                     (value) =>
-                                        formatCurrency(
-                                            value
-                                        )
+                                        formatCurrency(value)
                                 }
                             />
 
