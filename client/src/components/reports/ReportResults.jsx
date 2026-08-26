@@ -14,6 +14,9 @@ import ReportTransactions
 import YearlyTrendChart
     from "../charts/YearlyTrendChart";
 
+import ReportCategoryChart
+    from "../charts/ReportCategoryChart";
+
 
 function ReportResults({
     report,
@@ -44,23 +47,6 @@ function ReportResults({
                 }
             />
 
-            {showYearlyTrend &&
-                Array.isArray(
-                    report.monthlyBreakdown
-                ) && (
-
-                    <div className="mt-4">
-
-                        <YearlyTrendChart
-                            data={
-                                report.monthlyBreakdown
-                            }
-                        />
-
-                    </div>
-
-            )}
-
 
             {!hasTransactions && (
 
@@ -79,6 +65,34 @@ function ReportResults({
 
                 <>
 
+                    {showYearlyTrend &&
+                        Array.isArray(
+                            report.monthlyBreakdown
+                        ) && (
+
+                            <div className="mt-4">
+
+                                <YearlyTrendChart
+                                    data={
+                                        report.monthlyBreakdown
+                                    }
+                                />
+
+                            </div>
+
+                    )}
+
+                    <div className="mt-4">
+
+                        <ReportCategoryChart
+                            data={
+                                report.categoryBreakdown ||
+                                []
+                            }
+                        />
+
+                    </div>
+
                     <div className="mt-4">
 
                         <CategoryBreakdown
@@ -91,16 +105,21 @@ function ReportResults({
                     </div>
 
 
-                    <div className="mt-4">
+                    {Array.isArray(
+                        report.transactions
+                    ) && (
 
-                        <ReportTransactions
-                            transactions={
-                                report.transactions ||
-                                []
-                            }
-                        />
+                        <div className="mt-4">
 
-                    </div>
+                            <ReportTransactions
+                                transactions={
+                                    report.transactions
+                                }
+                            />
+
+                        </div>
+
+                    )}
 
                 </>
 
