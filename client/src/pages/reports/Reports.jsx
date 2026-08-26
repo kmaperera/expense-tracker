@@ -5,8 +5,10 @@ import {
 import {
     Button,
     Card,
-    Form
 } from "react-bootstrap";
+
+import MonthlyReportForm
+    from "../../components/reports/MonthlyReportForm";
 
 
 function Reports() {
@@ -15,6 +17,11 @@ function Reports() {
         reportType,
         setReportType
     ] = useState("monthly");
+
+    const [
+        report,
+        setReport
+    ] = useState(null);
 
 
     return (
@@ -58,11 +65,12 @@ function Reports() {
                                     ? "primary"
                                     : "outline-primary"
                             }
-                            onClick={() =>
+                            onClick={() => {
                                 setReportType(
                                     "monthly"
-                                )
-                            }
+                                );
+                                setReport(null);
+                            }}
                         >
                             Monthly
                         </Button>
@@ -74,11 +82,12 @@ function Reports() {
                                     ? "primary"
                                     : "outline-primary"
                             }
-                            onClick={() =>
+                            onClick={() => {
                                 setReportType(
                                     "yearly"
-                                )
-                            }
+                                );
+                                setReport(null);
+                            }}
                         >
                             Yearly
                         </Button>
@@ -90,11 +99,12 @@ function Reports() {
                                     ? "primary"
                                     : "outline-primary"
                             }
-                            onClick={() =>
+                            onClick={() => {
                                 setReportType(
                                     "custom"
-                                )
-                            }
+                                );
+                                setReport(null);
+                            }}
                         >
                             Custom Range
                         </Button>
@@ -119,14 +129,45 @@ function Reports() {
 
                         <div>
 
-                            <h5 className="fw-semibold">
-                                Monthly Report
-                            </h5>
+                            <div className="mb-4">
 
-                            <p className="text-muted mb-0">
-                                Select a month and year
-                                to generate your monthly report.
-                            </p>
+                                <h5 className="fw-semibold mb-1">
+                                    Monthly Report
+                                </h5>
+
+                                <p className="text-muted mb-0">
+                                    Select a month and year
+                                    to analyze your financial activity.
+                                </p>
+
+                            </div>
+
+
+                            <MonthlyReportForm
+                                onReportGenerated={
+                                    setReport
+                                }
+                            />
+
+                            {report && (
+
+                                <pre
+                                    className="
+                                        bg-light
+                                        border
+                                        rounded
+                                        p-3
+                                        mt-4
+                                    "
+                                >
+                                    {JSON.stringify(
+                                        report,
+                                        null,
+                                        2
+                                    )}
+                                </pre>
+
+                            )}
 
                         </div>
 
