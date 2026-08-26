@@ -16,6 +16,9 @@ import YearlyReportForm
 import CustomReportForm
     from "../../components/reports/CustomReportForm";
 
+import ReportSummaryCards
+    from "../../components/reports/ReportSummaryCards";
+
 
 function Reports() {
 
@@ -157,21 +160,13 @@ function Reports() {
 
                             {report && (
 
-                                <pre
-                                    className="
-                                        bg-light
-                                        border
-                                        rounded
-                                        p-3
-                                        mt-4
-                                    "
-                                >
-                                    {JSON.stringify(
-                                        report,
-                                        null,
-                                        2
-                                    )}
-                                </pre>
+                                <div className="mt-4">
+                                    <ReportSummaryCards
+                                        summary={
+                                            report.summary
+                                        }
+                                    />
+                                </div>
 
                             )}
 
@@ -207,21 +202,13 @@ function Reports() {
 
                             {report && (
 
-                                <pre
-                                    className="
-                                        bg-light
-                                        border
-                                        rounded
-                                        p-3
-                                        mt-4
-                                    "
-                                >
-                                    {JSON.stringify(
-                                        report,
-                                        null,
-                                        2
-                                    )}
-                                </pre>
+                                <div className="mt-4">
+                                    <ReportSummaryCards
+                                        summary={
+                                            report.summary
+                                        }
+                                    />
+                                </div>
 
                             )}
 
@@ -257,21 +244,13 @@ function Reports() {
 
                             {report && (
 
-                                <pre
-                                    className="
-                                        bg-light
-                                        border
-                                        rounded
-                                        p-3
-                                        mt-4
-                                    "
-                                >
-                                    {JSON.stringify(
-                                        report,
-                                        null,
-                                        2
-                                    )}
-                                </pre>
+                                <div className="mt-4">
+                                    <ReportSummaryCards
+                                        summary={
+                                            report.summary
+                                        }
+                                    />
+                                </div>
 
                             )}
 
