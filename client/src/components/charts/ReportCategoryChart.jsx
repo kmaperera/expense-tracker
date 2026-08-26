@@ -23,23 +23,30 @@ function ReportCategoryChart({
 }) {
 
     const chartData =
-        data.map(
-            (category) => ({
+        data
+            .map(
+                (category) => ({
 
-                categoryName:
-                    category.categoryName,
+                    categoryName:
+                        category.categoryName,
 
-                type:
-                    category.type,
+                    type:
+                        category.type,
 
-                amount:
-                    Number(
-                        category.totalAmount || 0
-                    )
+                    amount:
+                        Number(
+                            category.totalAmount || 0
+                        )
 
-            })
-        );
+                })
+            )
+            .filter(
+                (category) =>
+                    category.amount > 0
+            );
 
+    const hasData =
+        chartData.length > 0;
 
     const formatAxisValue = (
         value
@@ -98,12 +105,38 @@ function ReportCategoryChart({
                 </div>
 
 
-                <div
-                    style={{
-                        width: "100%",
-                        height: 380
-                    }}
-                >
+                {!hasData ? (
+
+                    <div
+                        className="
+                            text-center
+                            py-5
+                        "
+                    >
+
+                        <div className="fs-2 mb-2">
+                            📊
+                        </div>
+
+                        <h6 className="mb-1">
+                            No category data
+                        </h6>
+
+                        <p className="text-muted small mb-0">
+                            No category activity
+                            is available for this report period.
+                        </p>
+
+                    </div>
+
+                ) : (
+
+                    <div
+                        style={{
+                            width: "100%",
+                            height: 380
+                        }}
+                    >
 
                     <ResponsiveContainer
                         width="100%"
@@ -206,6 +239,8 @@ function ReportCategoryChart({
                     </ResponsiveContainer>
 
                 </div>
+
+            )}
 
             </Card.Body>
 

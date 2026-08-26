@@ -22,6 +22,13 @@ function IncomeExpenseChart({
     data = []
 }) {
 
+    const hasData =
+        data.some(
+            (item) =>
+                Number(item.income || 0) > 0 ||
+                Number(item.expense || 0) > 0
+        );
+
     return (
         <Card
             className="
@@ -46,13 +53,38 @@ function IncomeExpenseChart({
 
                 </div>
 
+                {!hasData ? (
 
-                <div
-                    style={{
-                        width: "100%",
-                        height: 350
-                    }}
-                >
+                    <div
+                        className="
+                            text-center
+                            py-5
+                        "
+                    >
+
+                        <div className="fs-2 mb-2">
+                            📊
+                        </div>
+
+                        <h6 className="mb-1">
+                            No financial activity
+                        </h6>
+
+                        <p className="text-muted small mb-0">
+                            No income or expense data
+                            is available for the last 12 months.
+                        </p>
+
+                    </div>
+
+                ) : (
+
+                    <div
+                        style={{
+                            width: "100%",
+                            height: 350
+                        }}
+                    >
 
                     <ResponsiveContainer
                         width="100%"
@@ -134,6 +166,8 @@ function IncomeExpenseChart({
                     </ResponsiveContainer>
 
                 </div>
+
+                )}
 
             </Card.Body>
 

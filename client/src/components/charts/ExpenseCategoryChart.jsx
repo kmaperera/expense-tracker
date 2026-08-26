@@ -21,17 +21,24 @@ function ExpenseCategoryChart({
 }) {
 
     const chartData =
-        data.map(
-            (item) => ({
-                name:
-                    item.categoryName,
-                value:
-                    Number(
-                        item.totalAmount || 0
-                    )
-            })
-        );
+        data
+            .map(
+                (item) => ({
+                    name:
+                        item.categoryName,
+                    value:
+                        Number(
+                            item.totalAmount || 0
+                        )
+                })
+            )
+            .filter(
+                (item) =>
+                    item.value > 0
+            );
 
+    const hasData =
+        chartData.length > 0;
 
     const colors = [
         "#0d6efd",
@@ -71,18 +78,43 @@ function ExpenseCategoryChart({
 
                 </div>
 
+                    {!hasData ? (
 
-                <div
-                    style={{
-                        width: "100%",
-                        height: 350
-                    }}
-                >
+                        <div
+                            className="
+                                text-center
+                                py-5
+                            "
+                        >
 
-                    <ResponsiveContainer
-                        width="100%"
-                        height="100%"
-                    >
+                            <div className="fs-2 mb-2">
+                                🥧
+                            </div>
+
+                            <h6 className="mb-1">
+                                No expense data
+                            </h6>
+
+                            <p className="text-muted small mb-0">
+                                No category expense data
+                                is available yet.
+                            </p>
+
+                        </div>
+
+                    ) : (
+
+                        <div
+                            style={{
+                                width: "100%",
+                                height: 350
+                            }}
+                        >
+
+                            <ResponsiveContainer
+                                width="100%"
+                                height="100%"
+                            >
 
                         <PieChart>
 
@@ -140,6 +172,8 @@ function ExpenseCategoryChart({
                     </ResponsiveContainer>
 
                 </div>
+
+                )}
 
             </Card.Body>
 

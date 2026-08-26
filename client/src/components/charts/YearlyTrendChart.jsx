@@ -22,6 +22,14 @@ function YearlyTrendChart({
     data = []
 }) {
 
+    const hasData =
+        data.some(
+            (item) =>
+                Number(item.income || 0) !== 0 ||
+                Number(item.expense || 0) !== 0 ||
+                Number(item.balance || 0) !== 0
+        );
+
     const formatAxisValue = (
         value
     ) => {
@@ -71,12 +79,38 @@ function YearlyTrendChart({
                 </div>
 
 
-                <div
-                    style={{
-                        width: "100%",
-                        height: 380
-                    }}
-                >
+                {!hasData ? (
+
+                    <div
+                        className="
+                            text-center
+                            py-5
+                        "
+                    >
+
+                        <div className="fs-2 mb-2">
+                            📈
+                        </div>
+
+                        <h6 className="mb-1">
+                            No yearly trend data
+                        </h6>
+
+                        <p className="text-muted small mb-0">
+                            No financial activity
+                            was recorded for this year.
+                        </p>
+
+                    </div>
+
+                ) : (
+
+                    <div
+                        style={{
+                            width: "100%",
+                            height: 380
+                        }}
+                    >
 
                     <ResponsiveContainer
                         width="100%"
@@ -180,6 +214,8 @@ function YearlyTrendChart({
                     </ResponsiveContainer>
 
                 </div>
+
+            )}
 
             </Card.Body>
 
