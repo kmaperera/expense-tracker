@@ -57,3 +57,19 @@ export const getCustomDateRangeReport = async (
 
     return response.data.data;
 };
+
+export const exportTransactionsCSV = async (
+    params = {}
+) => {
+
+    const response =
+        await api.get(
+            "/reports/export/csv",
+            {
+                params,
+                responseType: "blob"
+            }
+        );
+
+    return response.data;
+};

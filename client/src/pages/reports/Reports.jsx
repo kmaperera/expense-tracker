@@ -19,6 +19,9 @@ import CustomReportForm
 import ReportResults
     from "../../components/reports/ReportResults";
 
+import ExportCSVButton
+    from "../../components/reports/ExportCSVButton";
+
 
 function Reports() {
 
@@ -32,20 +35,159 @@ function Reports() {
         setReport
     ] = useState(null);
 
+    const [
+        exportParams,
+        setExportParams
+    ] = useState({});
+
+    const handleMonthlyReportGenerated = (
+        generatedReport
+    ) => {
+
+        setReport(
+            generatedReport
+        );
+
+        if (!generatedReport) {
+
+            setExportParams({});
+            return;
+
+        }
+
+        const {
+            year,
+            month
+        } = generatedReport.period;
+
+
+        const startDate =
+            `${year}-${String(
+                month
+            ).padStart(2, "0")}-01`;
+
+
+        const lastDay =
+            new Date(
+                year,
+                month,
+                0
+            ).getDate();
+
+
+        const endDate =
+            `${year}-${String(
+                month
+            ).padStart(2, "0")}-${String(
+                lastDay
+            ).padStart(2, "0")}`;
+
+
+        setExportParams({
+            startDate,
+            endDate
+        });
+
+    };
+
+    const handleYearlyReportGenerated = (
+        generatedReport
+    ) => {
+
+        setReport(
+            generatedReport
+        );
+
+        if (!generatedReport) {
+
+            setExportParams({});
+            return;
+
+        }
+
+
+        const {
+            year
+        } = generatedReport.period;
+
+
+        setExportParams({
+
+            startDate:
+                `${year}-01-01`,
+
+            endDate:
+                `${year}-12-31`
+
+        });
+
+    };
+
+    const handleCustomReportGenerated = (
+        generatedReport
+    ) => {
+
+        setReport(
+            generatedReport
+        );
+
+        if (!generatedReport) {
+
+            setExportParams({});
+            return;
+
+        }
+
+
+        setExportParams({
+
+            startDate:
+                generatedReport.period.startDate,
+
+            endDate:
+                generatedReport.period.endDate
+
+        });
+
+    };
+
 
     return (
         <div>
 
-            <div className="mb-4">
+            <div
+                className="
+                    d-flex
+                    justify-content-between
+                    align-items-center
+                    flex-wrap
+                    gap-3
+                    mb-4
+                "
+            >
 
-                <h2 className="fw-bold mb-1">
-                    Reports & Analytics
-                </h2>
+                <div>
 
-                <p className="text-muted mb-0">
-                    Analyze your income, expenses,
-                    and financial activity.
-                </p>
+                    <h2 className="fw-bold mb-1">
+                        Reports & Analytics
+                    </h2>
+
+                    <p className="text-muted mb-0">
+                        Analyze your income, expenses,
+                        and financial activity.
+                    </p>
+
+                </div>
+
+
+                <ExportCSVButton
+                    params={
+                        exportParams
+                    }
+                    disabled={
+                        !report
+                    }
+                />
 
             </div>
 
@@ -79,6 +221,8 @@ function Reports() {
                                     "monthly"
                                 );
                                 setReport(null);
+
+                                setExportParams({});
                             }}
                         >
                             Monthly
@@ -96,6 +240,8 @@ function Reports() {
                                     "yearly"
                                 );
                                 setReport(null);
+
+                                setExportParams({});
                             }}
                         >
                             Yearly
@@ -113,6 +259,8 @@ function Reports() {
                                     "custom"
                                 );
                                 setReport(null);
+
+                                setExportParams({});
                             }}
                         >
                             Custom Range
@@ -154,7 +302,7 @@ function Reports() {
 
                             <MonthlyReportForm
                                 onReportGenerated={
-                                    setReport
+                                    handleMonthlyReportGenerated
                                 }
                             />
 
@@ -189,7 +337,7 @@ function Reports() {
 
                             <YearlyReportForm
                                 onReportGenerated={
-                                    setReport
+                                    handleYearlyReportGenerated
                                 }
                             />
 
@@ -225,7 +373,7 @@ function Reports() {
 
                             <CustomReportForm
                                 onReportGenerated={
-                                    setReport
+                                    handleCustomReportGenerated
                                 }
                             />
 
