@@ -1,0 +1,226 @@
+import {
+    Badge,
+    Card
+} from "react-bootstrap";
+
+import {
+    formatCurrency
+} from "../../utils/formatCurrency";
+
+
+function GoalCard({
+    goal
+}) {
+
+    const formatDate = (
+        date
+    ) => {
+
+        if (!date) {
+            return "-";
+        }
+
+
+        const dateOnly =
+            String(date)
+                .split("T")[0];
+
+
+        const [
+            year,
+            month,
+            day
+        ] = dateOnly.split("-");
+
+
+        if (
+            !year ||
+            !month ||
+            !day
+        ) {
+            return dateOnly;
+        }
+
+
+        return `${day}/${month}/${year}`;
+
+    };
+
+
+    const getStatusVariant = (
+        status
+    ) => {
+
+        if (
+            status ===
+            "COMPLETED"
+        ) {
+            return "success";
+        }
+
+
+        if (
+            status ===
+            "OVERDUE"
+        ) {
+            return "danger";
+        }
+
+
+        return "primary";
+
+    };
+
+
+    const getStatusLabel = (
+        status
+    ) => {
+
+        if (
+            status ===
+            "COMPLETED"
+        ) {
+            return "Completed";
+        }
+
+
+        if (
+            status ===
+            "OVERDUE"
+        ) {
+            return "Overdue";
+        }
+
+
+        return "In Progress";
+
+    };
+
+
+    return (
+        <Card
+            className="
+                h-100
+                border-0
+                shadow-sm
+            "
+        >
+
+            <Card.Body>
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-between
+                        align-items-start
+                        gap-2
+                        mb-3
+                    "
+                >
+
+                    <div>
+
+                        <h5
+                            className="
+                                fw-semibold
+                                mb-1
+                            "
+                        >
+                            {goal.title}
+                        </h5>
+
+
+                        <small className="text-muted">
+                            Target Date:{" "}
+                            {formatDate(
+                                goal.targetDate
+                            )}
+                        </small>
+
+                    </div>
+
+
+                    <Badge
+                        bg={
+                            getStatusVariant(
+                                goal.status
+                            )
+                        }
+                    >
+                        {
+                            getStatusLabel(
+                                goal.status
+                            )
+                        }
+                    </Badge>
+
+                </div>
+
+
+                {goal.description && (
+
+                    <p
+                        className="
+                            text-muted
+                            small
+                            mb-3
+                        "
+                    >
+                        {goal.description}
+                    </p>
+
+                )}
+
+
+                <div className="mb-2">
+
+                    <small className="text-muted">
+                        Target Amount
+                    </small>
+
+                    <div className="fw-semibold">
+                        {formatCurrency(
+                            goal.targetAmount
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div className="mb-2">
+
+                    <small className="text-muted">
+                        Saved Amount
+                    </small>
+
+                    <div className="fw-semibold">
+                        {formatCurrency(
+                            goal.savedAmount
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <small className="text-muted">
+                        Remaining Amount
+                    </small>
+
+                    <div className="fw-semibold">
+                        {formatCurrency(
+                            goal.remainingAmount
+                        )}
+                    </div>
+
+                </div>
+
+            </Card.Body>
+
+        </Card>
+    );
+
+}
+
+export default GoalCard;

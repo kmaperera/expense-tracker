@@ -1,4 +1,87 @@
+import {
+    useEffect,
+    useState
+} from "react";
+
+import {
+    Alert,
+    Button,
+    Spinner
+} from "react-bootstrap";
+
+import {
+    getGoals
+} from "../../services/goal.service";
+
+import GoalList
+    from "../../components/goals/GoalList";
+
 function Goals() {
+
+    const [
+        goals,
+        setGoals
+    ] = useState([]);
+
+
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
+
+
+    const [
+        error,
+        setError
+    ] = useState("");
+
+
+    const loadGoals = async () => {
+
+        setLoading(true);
+        setError("");
+
+
+        try {
+
+            const data =
+                await getGoals();
+
+
+            setGoals(
+                Array.isArray(data)
+                    ? data
+                    : []
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load financial goals:",
+                error
+            );
+
+
+            setError(
+                error.response?.data?.message ||
+                "Failed to load financial goals."
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
+
+    useEffect(() => {
+
+        loadGoals();
+
+    }, []);
+
 
     return (
         <div>
@@ -20,6 +103,7 @@ function Goals() {
                         Financial Goals
                     </h2>
 
+
                     <p className="text-muted mb-0">
                         Create and track your savings goals.
                     </p>
@@ -27,35 +111,46 @@ function Goals() {
                 </div>
 
 
-                <button
-                    className="btn btn-primary"
-                    type="button"
-                    disabled
-                >
+                <Button disabled>
                     Add Goal
-                </button>
+                </Button>
 
             </div>
 
 
-            <div
-                className="
-                    bg-white
-                    rounded
-                    shadow-sm
-                    p-4
-                "
-            >
+            {error && (
 
-                <h5 className="mb-2">
-                    Financial Goals
-                </h5>
+                <Alert variant="danger">
+                    {error}
+                </Alert>
 
-                <p className="text-muted mb-0">
-                    Your financial goals will appear here.
-                </p>
+            )}
 
-            </div>
+
+            {loading ? (
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-center
+                        align-items-center
+                        py-5
+                    "
+                >
+
+                    <Spinner animation="border" />
+
+                </div>
+
+            ) : (
+
+                <GoalList
+                    goals={
+                        goals
+                    }
+                />
+
+            )}
 
         </div>
     );
