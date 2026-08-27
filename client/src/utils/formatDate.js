@@ -12,5 +12,21 @@ export const formatDate = (
         day
     ] = date.split("-");
 
-    return `${day}/${month}/${year}`;
+    return rows.map(row => ({
+        id: row.id,
+
+        amount: Number(row.amount),
+
+        startDate: row.start_date,
+        endDate: row.end_date,
+
+        category: {
+            id: row.category_id,
+            name: row.category_name,
+            type: row.category_type
+        },
+
+        createdAt: row.created_at,
+        updatedAt: row.updated_at
+    }));
 };

@@ -16,6 +16,12 @@ import {
 import BudgetTable
     from "../../components/budgets/BudgetTable";
 
+import AddBudgetModal
+    from "../../components/budgets/AddBudgetModal";
+
+import EditBudgetModal
+    from "../../components/budgets/EditBudgetModal";
+
 
 function Budgets() {
 
@@ -36,17 +42,40 @@ function Budgets() {
         setError
     ] = useState("");
 
+    const [
+        showAddModal,
+        setShowAddModal
+    ] = useState(false);
+
+    const [
+        selectedBudget,
+        setSelectedBudget
+    ] = useState(null);
+
+    const [
+        showEditModal,
+        setShowEditModal
+    ] = useState(false);
+
     const handleEdit = (
         budget
     ) => {
 
-        console.log(
-            "Edit budget:",
+        setSelectedBudget(
             budget
+        );
+
+        setShowEditModal(
+            true
         );
 
     };
 
+    const handleBudgetUpdated = async () => {
+
+        await loadBudgets();
+
+    };
 
     const handleDelete = (
         budget
@@ -59,10 +88,13 @@ function Budgets() {
 
     };
 
+    const handleBudgetCreated = async () => {
 
-    useEffect(() => {
+        await loadBudgets();
 
-        const loadBudgets = async () => {
+    };
+
+    const loadBudgets = async () => {
 
             setLoading(true);
             setError("");
@@ -101,6 +133,8 @@ function Budgets() {
 
         };
 
+
+    useEffect(() => {
 
         loadBudgets();
 
@@ -155,7 +189,11 @@ function Budgets() {
                 </div>
 
 
-                <Button>
+                <Button
+                    onClick={() =>
+                        setShowAddModal(true)
+                    }
+                >
                     Add Budget
                 </Button>
 
@@ -180,6 +218,37 @@ function Budgets() {
                 }
                 onDelete={
                     handleDelete
+                }
+            />
+
+            <AddBudgetModal
+                show={
+                    showAddModal
+                }
+                onHide={() =>
+                    setShowAddModal(false)
+                }
+                onCreated={
+                    handleBudgetCreated
+                }
+            />
+
+            <EditBudgetModal
+                show={
+                    showEditModal
+                }
+                budget={
+                    selectedBudget
+                }
+                onHide={() => {
+
+                    setShowEditModal(false);
+
+                    setSelectedBudget(null);
+
+                }}
+                onUpdated={
+                    handleBudgetUpdated
                 }
             />
 
