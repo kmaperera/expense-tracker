@@ -22,6 +22,9 @@ import AddBudgetModal
 import EditBudgetModal
     from "../../components/budgets/EditBudgetModal";
 
+import DeleteBudgetModal
+    from "../../components/budgets/DeleteBudgetModal";
+
 
 function Budgets() {
 
@@ -57,6 +60,11 @@ function Budgets() {
         setShowEditModal
     ] = useState(false);
 
+    const [
+        showDeleteModal,
+        setShowDeleteModal
+    ] = useState(false);
+
     const handleEdit = (
         budget
     ) => {
@@ -81,10 +89,19 @@ function Budgets() {
         budget
     ) => {
 
-        console.log(
-            "Delete budget:",
+        setSelectedBudget(
             budget
         );
+
+        setShowDeleteModal(
+            true
+        );
+
+    };
+
+    const handleBudgetDeleted = async () => {
+
+        await loadBudgets();
 
     };
 
@@ -249,6 +266,25 @@ function Budgets() {
                 }}
                 onUpdated={
                     handleBudgetUpdated
+                }
+            />
+
+            <DeleteBudgetModal
+                show={
+                    showDeleteModal
+                }
+                budget={
+                    selectedBudget
+                }
+                onHide={() => {
+
+                    setShowDeleteModal(false);
+
+                    setSelectedBudget(null);
+
+                }}
+                onDeleted={
+                    handleBudgetDeleted
                 }
             />
 
