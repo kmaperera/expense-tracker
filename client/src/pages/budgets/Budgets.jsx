@@ -12,7 +12,8 @@ import {
 import {
     getBudgets,
     getBudgetById,
-    getBudgetVsActual
+    getBudgetVsActual,
+    getSpendingAlerts
 } from "../../services/budget.service";
 
 import BudgetTable
@@ -29,6 +30,9 @@ import DeleteBudgetModal
 
 import BudgetVsActualTable
     from "../../components/budgets/BudgetVsActualTable";
+
+import SpendingAlerts
+    from "../../components/budgets/SpendingAlerts";
 
 
 function Budgets() {
@@ -79,6 +83,19 @@ function Budgets() {
     ] = useState({
         summary: null,
         budgets: []
+    });
+
+    const [
+        spendingAlerts,
+        setSpendingAlerts
+    ] = useState({
+        summary: {
+            totalAlerts: 0,
+            warnings: 0,
+            limitReached: 0,
+            overspent: 0
+        },
+        alerts: []
     });
 
     const handleEdit = (
@@ -155,6 +172,8 @@ function Budgets() {
                 );
 
                 await loadBudgetVsActual();
+
+                await loadSpendingAlerts();
 
             } catch (error) {
 
@@ -297,6 +316,55 @@ function Budgets() {
 
     };
 
+    const loadSpendingAlerts = async () => {
+
+        try {
+
+            const data =
+                await getSpendingAlerts();
+
+
+            setSpendingAlerts({
+
+                summary:
+                    data?.summary || {
+                        totalAlerts: 0,
+                        warnings: 0,
+                        limitReached: 0,
+                        overspent: 0
+                    },
+
+                alerts:
+                    Array.isArray(
+                        data?.alerts
+                    )
+                        ? data.alerts
+                        : []
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load spending alerts:",
+                error
+            );
+
+
+            setSpendingAlerts({
+                summary: {
+                    totalAlerts: 0,
+                    warnings: 0,
+                    limitReached: 0,
+                    overspent: 0
+                },
+                alerts: []
+            });
+
+        }
+
+};
+
 
     useEffect(() => {
 
@@ -372,6 +440,15 @@ function Budgets() {
 
             )}
 
+            <div className="mb-4">
+
+                <SpendingAlerts
+                    data={
+                        spendingAlerts
+                    }
+                />
+
+            </div>
 
             <BudgetTable
                 budgets={

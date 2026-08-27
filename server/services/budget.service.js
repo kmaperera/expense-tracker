@@ -920,8 +920,14 @@ export const getSpendingAlerts = async (
         SELECT
             b.id AS budget_id,
             b.amount AS budget_amount,
-            b.start_date,
-            b.end_date,
+            DATE_FORMAT(
+                b.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+            DATE_FORMAT(
+                b.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
 
             c.id AS category_id,
             c.name AS category_name,
