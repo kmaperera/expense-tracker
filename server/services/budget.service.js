@@ -161,8 +161,15 @@ export const getBudgets = async (userId) => {
         SELECT
             b.id,
             b.amount,
-            b.start_date,
-            b.end_date,
+            DATE_FORMAT(
+                b.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+
+            DATE_FORMAT(
+                b.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
             b.created_at,
             b.updated_at,
 
@@ -213,38 +220,41 @@ const getBudgetSpending = async (
     endDate
 ) => {
 
-    const [rows] = await pool.query(
-        `
-        SELECT
-            COALESCE(
-                SUM(t.amount),
-                0
-            ) AS spent
+    const [rows] =
+        await pool.query(
+            `
+            SELECT
+                COALESCE(
+                    SUM(t.amount),
+                    0
+                ) AS spent
 
-        FROM transactions t
+            FROM transactions t
 
-        INNER JOIN categories c
-        ON c.id = t.category_id
+            INNER JOIN categories c
+                ON c.id = t.category_id
 
-        WHERE t.user_id = ?
+            WHERE t.user_id = ?
+            AND t.category_id = ?
+            AND c.type = 'Expense'
+            AND t.transaction_date >= ?
+            AND t.transaction_date < DATE_ADD(
+                ?,
+                INTERVAL 1 DAY
+            )
+            `,
+            [
+                userId,
+                categoryId,
+                startDate,
+                endDate
+            ]
+        );
 
-        AND t.category_id = ?
 
-        AND c.type = 'Expense'
-
-        AND t.transaction_date >= ?
-
-        AND t.transaction_date < DATE_ADD(?, INTERVAL 1 DAY)
-        `,
-        [
-            userId,
-            categoryId,
-            startDate,
-            endDate
-        ]
+    return Number(
+        rows[0].spent
     );
-
-    return Number(rows[0].spent);
 
 };
 
@@ -742,8 +752,14 @@ export const getBudgetVsActual = async (
         SELECT
             b.id AS budget_id,
             b.amount AS budget_amount,
-            b.start_date,
-            b.end_date,
+            DATE_FORMAT(
+                b.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+            DATE_FORMAT(
+                b.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
 
             c.id AS category_id,
             c.name AS category_name,
@@ -1084,25 +1100,6 @@ export const getSpendingAlerts = async (
                 alert.alertType === "OVERSPENT"
         ).length;
 
-
-    return {
-
-        summary: {
-
-            totalAlerts:
-                alerts.length,
-
-            warnings,
-
-            limitReached,
-
-            overspent
-
-        },
-
-        alerts
-
-    };
 
     return {
 

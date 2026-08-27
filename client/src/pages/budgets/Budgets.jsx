@@ -11,7 +11,8 @@ import {
 
 import {
     getBudgets,
-    getBudgetById
+    getBudgetById,
+    getBudgetVsActual
 } from "../../services/budget.service";
 
 import BudgetTable
@@ -25,6 +26,9 @@ import EditBudgetModal
 
 import DeleteBudgetModal
     from "../../components/budgets/DeleteBudgetModal";
+
+import BudgetVsActualTable
+    from "../../components/budgets/BudgetVsActualTable";
 
 
 function Budgets() {
@@ -68,6 +72,14 @@ function Budgets() {
         budgetProgress,
         setBudgetProgress
     ] = useState({});
+
+    const [
+        budgetVsActual,
+        setBudgetVsActual
+    ] = useState({
+        summary: null,
+        budgets: []
+    });
 
     const handleEdit = (
         budget
@@ -141,6 +153,8 @@ function Budgets() {
                 await loadBudgetProgress(
                     budgetList
                 );
+
+                await loadBudgetVsActual();
 
             } catch (error) {
 
@@ -243,6 +257,46 @@ function Budgets() {
 
     };
 
+    const loadBudgetVsActual = async () => {
+
+        try {
+
+            const data =
+                await getBudgetVsActual();
+
+
+            setBudgetVsActual({
+
+                summary:
+                    data?.summary ||
+                    null,
+
+                budgets:
+                    Array.isArray(
+                        data?.budgets
+                    )
+                        ? data.budgets
+                        : []
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load budget vs actual:",
+                error
+            );
+
+
+            setBudgetVsActual({
+                summary: null,
+                budgets: []
+            });
+
+        }
+
+    };
+
 
     useEffect(() => {
 
@@ -333,6 +387,16 @@ function Budgets() {
                     handleDelete
                 }
             />
+
+            <div className="mt-4">
+
+                <BudgetVsActualTable
+                    budgets={
+                        budgetVsActual.budgets
+                    }
+                />
+
+            </div>
 
             <AddBudgetModal
                 show={
