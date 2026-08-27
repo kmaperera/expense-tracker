@@ -16,6 +16,9 @@ import {
 import GoalList
     from "../../components/goals/GoalList";
 
+import AddGoalModal
+    from "../../components/goals/AddGoalModal";
+
 function Goals() {
 
     const [
@@ -23,18 +26,26 @@ function Goals() {
         setGoals
     ] = useState([]);
 
-
     const [
         loading,
         setLoading
     ] = useState(true);
-
 
     const [
         error,
         setError
     ] = useState("");
 
+    const [
+        showAddModal,
+        setShowAddModal
+    ] = useState(false);
+
+    const handleGoalCreated = async () => {
+
+        await loadGoals();
+
+    };
 
     const loadGoals = async () => {
 
@@ -111,7 +122,11 @@ function Goals() {
                 </div>
 
 
-                <Button disabled>
+                <Button
+                    onClick={() =>
+                        setShowAddModal(true)
+                    }
+                >
                     Add Goal
                 </Button>
 
@@ -151,6 +166,18 @@ function Goals() {
                 />
 
             )}
+
+            <AddGoalModal
+                show={
+                    showAddModal
+                }
+                onHide={() =>
+                    setShowAddModal(false)
+                }
+                onCreated={
+                    handleGoalCreated
+                }
+            />
 
         </div>
     );
