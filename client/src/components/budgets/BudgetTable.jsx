@@ -1,6 +1,7 @@
 import {
     Badge,
     Button,
+    ProgressBar,
     Table
 } from "react-bootstrap";
 
@@ -11,6 +12,7 @@ import {
 
 function BudgetTable({
     budgets = [],
+    progress = {},
     onEdit,
     onDelete
 }) {
@@ -115,6 +117,10 @@ function BudgetTable({
                             </th>
 
                             <th>
+                                Progress
+                            </th>
+
+                            <th>
                                 Start Date
                             </th>
 
@@ -138,13 +144,55 @@ function BudgetTable({
                     <tbody>
 
                         {budgets.map(
-                            (budget) => (
+                            (budget) => {
 
-                                <tr
-                                    key={
+                                const spending =
+                                    progress[
                                         budget.id
-                                    }
-                                >
+                                    ];
+
+
+                                const percentage =
+                                    Number(
+                                        spending?.percentage ||
+                                        0
+                                    );
+
+
+                                const displayPercentage =
+                                    Math.min(
+                                        percentage,
+                                        100
+                                    );
+
+
+                                let progressVariant =
+                                    "success";
+
+
+                                if (
+                                    percentage >= 100
+                                ) {
+
+                                    progressVariant =
+                                        "danger";
+
+                                } else if (
+                                    percentage >= 80
+                                ) {
+
+                                    progressVariant =
+                                        "warning";
+
+                                }
+
+
+                                return (
+                                    <tr
+                                        key={
+                                            budget.id
+                                        }
+                                    >
 
                                     <td>
 
@@ -166,6 +214,79 @@ function BudgetTable({
                                                 budget.amount
                                             )}
                                         </span>
+
+                                    </td>
+
+
+                                    <td
+                                        style={{
+                                            minWidth: "200px"
+                                        }}
+                                    >
+
+                                        {spending ? (
+
+                                            <div>
+
+                                                <div
+                                                    className="
+                                                        d-flex
+                                                        justify-content-between
+                                                        small
+                                                        mb-1
+                                                    "
+                                                >
+
+                                                    <span>
+                                                        {formatCurrency(
+                                                            spending.spent
+                                                        )}
+                                                    </span>
+
+                                                    <span>
+                                                        {percentage.toFixed(
+                                                            1
+                                                        )}%
+                                                    </span>
+
+                                                </div>
+
+
+                                                <ProgressBar
+                                                    now={
+                                                        displayPercentage
+                                                    }
+                                                    variant={
+                                                        progressVariant
+                                                    }
+                                                    style={{
+                                                        height: "8px"
+                                                    }}
+                                                />
+
+
+                                                <div
+                                                    className="
+                                                        text-muted
+                                                        small
+                                                        mt-1
+                                                    "
+                                                >
+                                                    Remaining:{" "}
+                                                    {formatCurrency(
+                                                        spending.remaining
+                                                    )}
+                                                </div>
+
+                                            </div>
+
+                                        ) : (
+
+                                            <span className="text-muted small">
+                                                Progress unavailable
+                                            </span>
+
+                                        )}
 
                                     </td>
 
@@ -238,7 +359,8 @@ function BudgetTable({
 
                                 </tr>
 
-                            )
+                            );
+                            }
                         )}
 
                     </tbody>

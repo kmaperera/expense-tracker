@@ -10,7 +10,8 @@ import {
 } from "react-bootstrap";
 
 import {
-    getBudgets
+    getBudgets,
+    getBudgetById
 } from "../../services/budget.service";
 
 import BudgetTable
@@ -33,12 +34,10 @@ function Budgets() {
         setBudgets
     ] = useState([]);
 
-
     const [
         loading,
         setLoading
     ] = useState(true);
-
 
     const [
         error,
@@ -64,6 +63,11 @@ function Budgets() {
         showDeleteModal,
         setShowDeleteModal
     ] = useState(false);
+
+    const [
+        budgetProgress,
+        setBudgetProgress
+    ] = useState({});
 
     const handleEdit = (
         budget
@@ -123,10 +127,19 @@ function Budgets() {
                     await getBudgets();
 
 
-                setBudgets(
+                const budgetList =
                     Array.isArray(data)
                         ? data
-                        : []
+                        : [];
+
+
+                setBudgets(
+                    budgetList
+                );
+
+
+                await loadBudgetProgress(
+                    budgetList
                 );
 
             } catch (error) {
@@ -149,6 +162,86 @@ function Budgets() {
             }
 
         };
+
+    const loadBudgetProgress = async (
+        budgetList
+    ) => {
+
+        if (
+            !Array.isArray(budgetList) ||
+            budgetList.length === 0
+        ) {
+
+            setBudgetProgress({});
+
+            return;
+
+        }
+
+
+        try {
+
+            const results =
+                await Promise.allSettled(
+                    budgetList.map(
+                        (budget) =>
+                            getBudgetById(
+                                budget.id
+                            )
+                    )
+                );
+
+
+            const progressMap = {};
+
+
+            results.forEach(
+                (
+                    result,
+                    index
+                ) => {
+
+                    if (
+                        result.status ===
+                        "fulfilled"
+                    ) {
+
+                        const budget =
+                            result.value;
+
+
+                        progressMap[
+                            budgetList[index].id
+                        ] =
+                            budget.spending || null;
+
+                    } else {
+
+                        console.error(
+                            `Failed to load budget progress for budget ${budgetList[index].id}:`,
+                            result.reason
+                        );
+
+                    }
+
+                }
+            );
+
+
+            setBudgetProgress(
+                progressMap
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load budget progress:",
+                error
+            );
+
+        }
+
+    };
 
 
     useEffect(() => {
@@ -229,6 +322,9 @@ function Budgets() {
             <BudgetTable
                 budgets={
                     budgets
+                }
+                progress={
+                    budgetProgress
                 }
                 onEdit={
                     handleEdit
