@@ -14,6 +14,7 @@ import NotFound from "../pages/NotFound";
 import Transactions from "../pages/transactions/Transactions";
 import Categories from "../pages/categories/Categories";
 import Reports from "../pages/reports/Reports";
+import Budgets from "../pages/budgets/Budgets";
 
 
 function AppRoutes() {
@@ -67,6 +68,13 @@ function AppRoutes() {
                     <Route
                         path="/reports"
                         element={<Reports />}
+                    />
+
+                    <Route
+                        path="/budgets"
+                        element={
+                            <Budgets />
+                        }
                     />
 
                 </Route>
