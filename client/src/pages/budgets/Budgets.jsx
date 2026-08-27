@@ -11,7 +11,6 @@ import {
 
 import {
     getBudgets,
-    getBudgetById,
     getBudgetVsActual,
     getSpendingAlerts
 } from "../../services/budget.service";
@@ -76,11 +75,6 @@ function Budgets() {
     ] = useState(false);
 
     const [
-        budgetProgress,
-        setBudgetProgress
-    ] = useState({});
-
-    const [
         budgetVsActual,
         setBudgetVsActual
     ] = useState({
@@ -110,12 +104,6 @@ function Budgets() {
     const [
         spendingAlertsError,
         setSpendingAlertsError
-    ] = useState("");
-
-
-    const [
-        budgetProgressError,
-        setBudgetProgressError
     ] = useState("");
 
     const handleEdit = (
@@ -188,12 +176,7 @@ function Budgets() {
 
 
             await Promise.all([
-                loadBudgetProgress(
-                    budgetList
-                ),
-
                 loadBudgetVsActual(),
-
                 loadSpendingAlerts()
             ]);
 
@@ -207,7 +190,6 @@ function Budgets() {
 
             setBudgets([]);
 
-            setBudgetProgress({});
 
             setBudgetVsActual({
                 summary: null,
@@ -234,91 +216,6 @@ function Budgets() {
         } finally {
 
             setLoading(false);
-
-        }
-
-    };
-
-    const loadBudgetProgress = async (
-        budgetList
-    ) => {
-
-        setBudgetProgressError("");
-
-
-        if (
-            !Array.isArray(budgetList) ||
-            budgetList.length === 0
-        ) {
-
-            setBudgetProgress({});
-
-            return;
-
-        }
-
-
-        const results =
-            await Promise.allSettled(
-                budgetList.map(
-                    (budget) =>
-                        getBudgetById(
-                            budget.id
-                        )
-                )
-            );
-
-
-        const progressMap = {};
-
-        let failedCount = 0;
-
-
-        results.forEach(
-            (
-                result,
-                index
-            ) => {
-
-                if (
-                    result.status ===
-                    "fulfilled"
-                ) {
-
-                    progressMap[
-                        budgetList[index].id
-                    ] =
-                        result.value?.spending ||
-                        null;
-
-                } else {
-
-                    failedCount += 1;
-
-
-                    console.error(
-                        `Failed to load progress for budget ${budgetList[index].id}:`,
-                        result.reason
-                    );
-
-                }
-
-            }
-        );
-
-
-        setBudgetProgress(
-            progressMap
-        );
-
-
-        if (failedCount > 0) {
-
-            setBudgetProgressError(
-                failedCount === budgetList.length
-                    ? "Budget progress could not be loaded."
-                    : "Some budget progress information could not be loaded."
-            );
 
         }
 
@@ -457,6 +354,47 @@ function Budgets() {
         );
 
     }
+
+    const budgetProgress =
+        Object.fromEntries(
+            (
+                budgetVsActual.budgets ||
+                []
+            ).map(
+                (budget) => [
+
+                    budget.budgetId,
+
+                    {
+                        spent:
+                            Number(
+                                budget.actual ||
+                                0
+                            ),
+
+                        remaining:
+                            Math.max(
+                                Number(
+                                    budget.budgeted ||
+                                    0
+                                ) -
+                                Number(
+                                    budget.actual ||
+                                    0
+                                ),
+                                0
+                            ),
+
+                        percentage:
+                            Number(
+                                budget.utilization ||
+                                0
+                            )
+                    }
+
+                ]
+            )
+        );
 
 
     return (
@@ -612,19 +550,6 @@ function Budgets() {
                         </div>
 
                     )}
-
-
-                    {budgetProgressError && (
-
-                        <Alert
-                            variant="warning"
-                            className="mb-3"
-                        >
-                            {budgetProgressError}
-                        </Alert>
-
-                    )}
-
 
                     <BudgetTable
                         budgets={
