@@ -13,6 +13,9 @@ import {
     getBudgets
 } from "../../services/budget.service";
 
+import BudgetTable
+    from "../../components/budgets/BudgetTable";
+
 
 function Budgets() {
 
@@ -32,6 +35,29 @@ function Budgets() {
         error,
         setError
     ] = useState("");
+
+    const handleEdit = (
+        budget
+    ) => {
+
+        console.log(
+            "Edit budget:",
+            budget
+        );
+
+    };
+
+
+    const handleDelete = (
+        budget
+    ) => {
+
+        console.log(
+            "Delete budget:",
+            budget
+        );
+
+    };
 
 
     useEffect(() => {
@@ -145,17 +171,17 @@ function Budgets() {
             )}
 
 
-            <div>
-
-                <p className="text-muted">
-
-                    {budgets.length === 0
-                        ? "No budgets have been created yet."
-                        : `${budgets.length} budget(s) found.`}
-
-                </p>
-
-            </div>
+            <BudgetTable
+                budgets={
+                    budgets
+                }
+                onEdit={
+                    handleEdit
+                }
+                onDelete={
+                    handleDelete
+                }
+            />
 
         </div>
     );
