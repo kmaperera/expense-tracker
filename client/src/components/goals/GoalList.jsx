@@ -8,7 +8,8 @@ import GoalCard
 
 
 function GoalList({
-    goals = []
+    goals = [],
+    onEdit
 }) {
 
     if (
@@ -65,6 +66,9 @@ function GoalList({
                         <GoalCard
                             goal={
                                 goal
+                            }
+                            onEdit={
+                                onEdit
                             }
                         />
 

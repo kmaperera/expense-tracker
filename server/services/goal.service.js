@@ -74,7 +74,10 @@ export const getGoals = async (
             title,
             target_amount,
             saved_amount,
-            target_date,
+            DATE_FORMAT(
+                target_date,
+                '%Y-%m-%d'
+            ) AS target_date,
             description,
             created_at,
             updated_at

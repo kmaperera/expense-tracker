@@ -1,5 +1,6 @@
 import {
     Badge,
+    Button,
     Card
 } from "react-bootstrap";
 
@@ -9,7 +10,8 @@ import {
 
 
 function GoalCard({
-    goal
+    goal,
+    onEdit
 }) {
 
     const formatDate = (
@@ -213,6 +215,26 @@ function GoalCard({
                             goal.remainingAmount
                         )}
                     </div>
+
+                </div>
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-end
+                        mt-3
+                    "
+                >
+
+                    <Button
+                        size="sm"
+                        variant="outline-primary"
+                        onClick={() =>
+                            onEdit?.(goal)
+                        }
+                    >
+                        Edit
+                    </Button>
 
                 </div>
 
