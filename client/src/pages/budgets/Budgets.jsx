@@ -34,6 +34,9 @@ import BudgetVsActualTable
 import SpendingAlerts
     from "../../components/budgets/SpendingAlerts";
 
+import BudgetSummaryCards
+    from "../../components/budgets/BudgetSummaryCards";
+
 
 function Budgets() {
 
@@ -98,6 +101,23 @@ function Budgets() {
         alerts: []
     });
 
+    const [
+        budgetVsActualError,
+        setBudgetVsActualError
+    ] = useState("");
+
+
+    const [
+        spendingAlertsError,
+        setSpendingAlertsError
+    ] = useState("");
+
+
+    const [
+        budgetProgressError,
+        setBudgetProgressError
+    ] = useState("");
+
     const handleEdit = (
         budget
     ) => {
@@ -146,59 +166,85 @@ function Budgets() {
 
     const loadBudgets = async () => {
 
-            setLoading(true);
-            setError("");
+        setLoading(true);
+        setError("");
 
 
-            try {
+        try {
 
-                const data =
-                    await getBudgets();
-
-
-                const budgetList =
-                    Array.isArray(data)
-                        ? data
-                        : [];
+            const data =
+                await getBudgets();
 
 
-                setBudgets(
+            const budgetList =
+                Array.isArray(data)
+                    ? data
+                    : [];
+
+
+            setBudgets(
+                budgetList
+            );
+
+
+            await Promise.all([
+                loadBudgetProgress(
                     budgetList
-                );
+                ),
+
+                loadBudgetVsActual(),
+
+                loadSpendingAlerts()
+            ]);
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load budgets:",
+                error
+            );
 
 
-                await loadBudgetProgress(
-                    budgetList
-                );
+            setBudgets([]);
 
-                await loadBudgetVsActual();
+            setBudgetProgress({});
 
-                await loadSpendingAlerts();
-
-            } catch (error) {
-
-                console.error(
-                    "Failed to load budgets:",
-                    error
-                );
+            setBudgetVsActual({
+                summary: null,
+                budgets: []
+            });
 
 
-                setError(
-                    error.response?.data?.message ||
-                    "Failed to load budgets."
-                );
+            setSpendingAlerts({
+                summary: {
+                    totalAlerts: 0,
+                    warnings: 0,
+                    limitReached: 0,
+                    overspent: 0
+                },
+                alerts: []
+            });
 
-            } finally {
 
-                setLoading(false);
+            setError(
+                error.response?.data?.message ||
+                "Failed to load budgets."
+            );
 
-            }
+        } finally {
 
-        };
+            setLoading(false);
+
+        }
+
+    };
 
     const loadBudgetProgress = async (
         budgetList
     ) => {
+
+        setBudgetProgressError("");
+
 
         if (
             !Array.isArray(budgetList) ||
@@ -212,64 +258,66 @@ function Budgets() {
         }
 
 
-        try {
-
-            const results =
-                await Promise.allSettled(
-                    budgetList.map(
-                        (budget) =>
-                            getBudgetById(
-                                budget.id
-                            )
-                    )
-                );
+        const results =
+            await Promise.allSettled(
+                budgetList.map(
+                    (budget) =>
+                        getBudgetById(
+                            budget.id
+                        )
+                )
+            );
 
 
-            const progressMap = {};
+        const progressMap = {};
+
+        let failedCount = 0;
 
 
-            results.forEach(
-                (
-                    result,
-                    index
-                ) => {
+        results.forEach(
+            (
+                result,
+                index
+            ) => {
 
-                    if (
-                        result.status ===
-                        "fulfilled"
-                    ) {
+                if (
+                    result.status ===
+                    "fulfilled"
+                ) {
 
-                        const budget =
-                            result.value;
+                    progressMap[
+                        budgetList[index].id
+                    ] =
+                        result.value?.spending ||
+                        null;
+
+                } else {
+
+                    failedCount += 1;
 
 
-                        progressMap[
-                            budgetList[index].id
-                        ] =
-                            budget.spending || null;
-
-                    } else {
-
-                        console.error(
-                            `Failed to load budget progress for budget ${budgetList[index].id}:`,
-                            result.reason
-                        );
-
-                    }
+                    console.error(
+                        `Failed to load progress for budget ${budgetList[index].id}:`,
+                        result.reason
+                    );
 
                 }
-            );
+
+            }
+        );
 
 
-            setBudgetProgress(
-                progressMap
-            );
+        setBudgetProgress(
+            progressMap
+        );
 
-        } catch (error) {
 
-            console.error(
-                "Failed to load budget progress:",
-                error
+        if (failedCount > 0) {
+
+            setBudgetProgressError(
+                failedCount === budgetList.length
+                    ? "Budget progress could not be loaded."
+                    : "Some budget progress information could not be loaded."
             );
 
         }
@@ -277,6 +325,9 @@ function Budgets() {
     };
 
     const loadBudgetVsActual = async () => {
+
+        setBudgetVsActualError("");
+
 
         try {
 
@@ -312,11 +363,20 @@ function Budgets() {
                 budgets: []
             });
 
+
+            setBudgetVsActualError(
+                error.response?.data?.message ||
+                "Budget comparison could not be loaded."
+            );
+
         }
 
     };
 
     const loadSpendingAlerts = async () => {
+
+        setSpendingAlertsError("");
+
 
         try {
 
@@ -361,9 +421,15 @@ function Budgets() {
                 alerts: []
             });
 
+
+            setSpendingAlertsError(
+                error.response?.data?.message ||
+                "Spending alerts could not be loaded."
+            );
+
         }
 
-};
+    };
 
 
     useEffect(() => {
@@ -432,48 +498,167 @@ function Budgets() {
             </div>
 
 
-            {error && (
+            {error ? (
 
                 <Alert variant="danger">
-                    {error}
+
+                    <div className="fw-semibold mb-1">
+                        Unable to load budgets
+                    </div>
+
+                    <div className="small">
+                        {error}
+                    </div>
+
+                    <Button
+                        variant="outline-danger"
+                        size="sm"
+                        className="mt-3"
+                        onClick={loadBudgets}
+                    >
+                        Try Again
+                    </Button>
+
                 </Alert>
 
+            ) : budgets.length === 0 ? (
+
+                <Alert variant="info">
+
+                    <div className="fw-semibold mb-1">
+                        No budgets yet
+                    </div>
+
+                    <div className="small">
+                        Create a budget to start tracking
+                        your spending.
+                    </div>
+
+                    <Button
+                        size="sm"
+                        className="mt-3"
+                        onClick={() =>
+                            setShowAddModal(true)
+                        }
+                    >
+                        Add Budget
+                    </Button>
+
+                </Alert>
+
+            ) : (
+
+                <>
+
+                    {budgetVsActualError ? (
+
+                        <Alert
+                            variant="warning"
+                            className="mb-4"
+                        >
+
+                            <div className="fw-semibold">
+                                Budget analysis unavailable
+                            </div>
+
+                            <div className="small">
+                                {budgetVsActualError}
+                            </div>
+
+                        </Alert>
+
+                    ) : (
+
+                        <div className="mb-4">
+
+                            <BudgetSummaryCards
+                                summary={
+                                    budgetVsActual.summary
+                                }
+                            />
+
+                        </div>
+
+                    )}
+
+
+                    {spendingAlertsError ? (
+
+                        <Alert
+                            variant="warning"
+                            className="mb-4"
+                        >
+
+                            <div className="fw-semibold">
+                                Spending alerts unavailable
+                            </div>
+
+                            <div className="small">
+                                {spendingAlertsError}
+                            </div>
+
+                        </Alert>
+
+                    ) : (
+
+                        <div className="mb-4">
+
+                            <SpendingAlerts
+                                data={
+                                    spendingAlerts
+                                }
+                            />
+
+                        </div>
+
+                    )}
+
+
+                    {budgetProgressError && (
+
+                        <Alert
+                            variant="warning"
+                            className="mb-3"
+                        >
+                            {budgetProgressError}
+                        </Alert>
+
+                    )}
+
+
+                    <BudgetTable
+                        budgets={
+                            budgets
+                        }
+                        progress={
+                            budgetProgress
+                        }
+                        onEdit={
+                            handleEdit
+                        }
+                        onDelete={
+                            handleDelete
+                        }
+                    />
+
+
+                    {!budgetVsActualError && (
+
+                        <div className="mt-4">
+
+                            <BudgetVsActualTable
+                                budgets={
+                                    budgetVsActual.budgets
+                                }
+                            />
+
+                        </div>
+
+                    )}
+
+                </>
+
             )}
-
-            <div className="mb-4">
-
-                <SpendingAlerts
-                    data={
-                        spendingAlerts
-                    }
-                />
-
-            </div>
-
-            <BudgetTable
-                budgets={
-                    budgets
-                }
-                progress={
-                    budgetProgress
-                }
-                onEdit={
-                    handleEdit
-                }
-                onDelete={
-                    handleDelete
-                }
-            />
-
-            <div className="mt-4">
-
-                <BudgetVsActualTable
-                    budgets={
-                        budgetVsActual.budgets
-                    }
-                />
-
-            </div>
 
             <AddBudgetModal
                 show={
