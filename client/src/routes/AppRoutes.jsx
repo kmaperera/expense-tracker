@@ -15,6 +15,7 @@ import Transactions from "../pages/transactions/Transactions";
 import Categories from "../pages/categories/Categories";
 import Reports from "../pages/reports/Reports";
 import Budgets from "../pages/budgets/Budgets";
+import Goals from "../pages/goals/Goals";
 
 
 function AppRoutes() {
@@ -74,6 +75,13 @@ function AppRoutes() {
                         path="/budgets"
                         element={
                             <Budgets />
+                        }
+                    />
+
+                    <Route
+                        path="/goals"
+                        element={
+                            <Goals />
                         }
                     />
 
