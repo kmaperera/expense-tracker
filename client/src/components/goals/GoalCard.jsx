@@ -11,7 +11,8 @@ import {
 
 function GoalCard({
     goal,
-    onEdit
+    onEdit,
+    onDelete
 }) {
 
     const formatDate = (
@@ -222,6 +223,7 @@ function GoalCard({
                     className="
                         d-flex
                         justify-content-end
+                        gap-2
                         mt-3
                     "
                 >
@@ -236,7 +238,18 @@ function GoalCard({
                         Edit
                     </Button>
 
-                </div>
+
+                    <Button
+                        size="sm"
+                        variant="outline-danger"
+                        onClick={() =>
+                            onDelete?.(goal)
+        }
+    >
+        Delete
+    </Button>
+
+</div>
 
             </Card.Body>
 

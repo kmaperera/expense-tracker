@@ -22,6 +22,9 @@ import AddGoalModal
 import EditGoalModal
     from "../../components/goals/EditGoalModal";
 
+import DeleteGoalModal
+    from "../../components/goals/DeleteGoalModal";
+
 function Goals() {
 
     const [
@@ -55,6 +58,11 @@ function Goals() {
         setShowEditModal
     ] = useState(false);
 
+    const [
+        showDeleteModal,
+        setShowDeleteModal
+    ] = useState(false);
+
     const handleGoalCreated = async () => {
 
         await loadGoals();
@@ -70,6 +78,20 @@ function Goals() {
         );
 
         setShowEditModal(
+            true
+        );
+
+    };
+
+    const handleDelete = (
+        goal
+    ) => {
+
+        setSelectedGoal(
+            goal
+        );
+
+        setShowDeleteModal(
             true
         );
 
@@ -118,6 +140,12 @@ function Goals() {
             setLoading(false);
 
         }
+
+    };
+
+    const handleGoalDeleted = async () => {
+
+        await loadGoals();
 
     };
 
@@ -201,6 +229,9 @@ function Goals() {
                     onEdit={
                         handleEdit
                     }
+                    onDelete={
+                        handleDelete
+                    }
                 />
 
             )}
@@ -233,6 +264,25 @@ function Goals() {
                 }}
                 onUpdated={
                     handleGoalUpdated
+                }
+            />
+
+            <DeleteGoalModal
+                show={
+                    showDeleteModal
+                }
+                goal={
+                    selectedGoal
+                }
+                onHide={() => {
+
+                    setShowDeleteModal(false);
+
+                    setSelectedGoal(null);
+
+                }}
+                onDeleted={
+                    handleGoalDeleted
                 }
             />
 
