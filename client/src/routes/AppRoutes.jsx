@@ -16,6 +16,7 @@ import Categories from "../pages/categories/Categories";
 import Reports from "../pages/reports/Reports";
 import Budgets from "../pages/budgets/Budgets";
 import Goals from "../pages/goals/Goals";
+import RecurringTransactions from "../pages/recurring/RecurringTransactions";
 
 
 function AppRoutes() {
@@ -82,6 +83,13 @@ function AppRoutes() {
                         path="/goals"
                         element={
                             <Goals />
+                        }
+                    />
+
+                    <Route
+                        path="/recurring-transactions"
+                        element={
+                            <RecurringTransactions />
                         }
                     />
 
