@@ -10,7 +10,8 @@ import GoalCard
 function GoalList({
     goals = [],
     onEdit,
-    onDelete
+    onDelete,
+    onProgress
 }) {
 
     if (
@@ -73,6 +74,9 @@ function GoalList({
                             }
                             onDelete={
                                 onDelete
+                            }
+                            onProgress={
+                                onProgress
                             }
                         />
 

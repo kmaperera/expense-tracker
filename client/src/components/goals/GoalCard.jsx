@@ -12,7 +12,8 @@ import {
 function GoalCard({
     goal,
     onEdit,
-    onDelete
+    onDelete,
+    onProgress
 }) {
 
     const formatDate = (
@@ -225,8 +226,23 @@ function GoalCard({
                         justify-content-end
                         gap-2
                         mt-3
+                        flex-wrap
                     "
                 >
+
+                    <Button
+                        size="sm"
+                        variant="outline-success"
+                        onClick={() =>
+                            onProgress?.(goal)
+                        }
+                        disabled={
+                            goal.status === "COMPLETED"
+                        }
+                    >
+                        Add Savings
+                    </Button>
+
 
                     <Button
                         size="sm"
@@ -244,12 +260,12 @@ function GoalCard({
                         variant="outline-danger"
                         onClick={() =>
                             onDelete?.(goal)
-        }
-    >
-        Delete
-    </Button>
+                        }
+                    >
+                        Delete
+                    </Button>
 
-</div>
+                </div>
 
             </Card.Body>
 

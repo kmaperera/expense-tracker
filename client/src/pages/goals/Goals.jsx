@@ -25,6 +25,9 @@ import EditGoalModal
 import DeleteGoalModal
     from "../../components/goals/DeleteGoalModal";
 
+import UpdateGoalProgressModal
+    from "../../components/goals/UpdateGoalProgressModal";
+
 function Goals() {
 
     const [
@@ -63,6 +66,11 @@ function Goals() {
         setShowDeleteModal
     ] = useState(false);
 
+    const [
+        showProgressModal,
+        setShowProgressModal
+    ] = useState(false);
+
     const handleGoalCreated = async () => {
 
         await loadGoals();
@@ -99,6 +107,26 @@ function Goals() {
 
 
     const handleGoalUpdated = async () => {
+
+        await loadGoals();
+
+    };
+
+    const handleProgress = (
+        goal
+    ) => {
+
+        setSelectedGoal(
+            goal
+        );
+
+        setShowProgressModal(
+            true
+        );
+
+    };
+
+    const handleGoalProgressUpdated = async () => {
 
         await loadGoals();
 
@@ -232,6 +260,9 @@ function Goals() {
                     onDelete={
                         handleDelete
                     }
+                    onProgress={
+                        handleProgress
+                    }
                 />
 
             )}
@@ -283,6 +314,25 @@ function Goals() {
                 }}
                 onDeleted={
                     handleGoalDeleted
+                }
+            />
+
+            <UpdateGoalProgressModal
+                show={
+                    showProgressModal
+                }
+                goal={
+                    selectedGoal
+                }
+                onHide={() => {
+
+                    setShowProgressModal(false);
+
+                    setSelectedGoal(null);
+
+                }}
+                onUpdated={
+                    handleGoalProgressUpdated
                 }
             />
 
