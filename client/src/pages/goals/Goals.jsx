@@ -80,6 +80,11 @@ function Goals() {
         setGoalSummary
     ] = useState(null);
 
+    const [
+        summaryError,
+        setSummaryError
+    ] = useState("");
+
     const handleGoalCreated = async () => {
 
         await loadGoals();
@@ -145,31 +150,37 @@ function Goals() {
 
         setLoading(true);
         setError("");
+        setSummaryError("");
 
 
         try {
 
-            const [
-                goalsData,
-                summaryData
-            ] = await Promise.all([
-                getGoals(),
-                getGoalSummary()
-            ]);
+            const data =
+                await getGoals();
+
+
+            const goalList =
+                Array.isArray(data)
+                    ? data
+                    : [];
 
 
             setGoals(
-                Array.isArray(
-                    goalsData
-                )
-                    ? goalsData
-                    : []
+                goalList
             );
 
 
-            setGoalSummary(
-                summaryData || null
-            );
+            if (
+                goalList.length > 0
+            ) {
+
+                await loadGoalSummary();
+
+            } else {
+
+                setGoalSummary(null);
+
+            }
 
         } catch (error) {
 
@@ -192,6 +203,41 @@ function Goals() {
         } finally {
 
             setLoading(false);
+
+        }
+
+    };
+
+    const loadGoalSummary = async () => {
+
+        setSummaryError("");
+
+
+        try {
+
+            const data =
+                await getGoalSummary();
+
+
+            setGoalSummary(
+                data || null
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load goal summary:",
+                error
+            );
+
+
+            setGoalSummary(null);
+
+
+            setSummaryError(
+                error.response?.data?.message ||
+                "Goal summary could not be loaded."
+            );
 
         }
 
@@ -250,32 +296,6 @@ function Goals() {
             </div>
 
 
-            {error && (
-
-                <Alert variant="danger">
-                    {error}
-                </Alert>
-
-            )}
-
-            {!loading &&
-                !error &&
-                goals.length > 0 &&
-                goalSummary && (
-
-                    <div className="mb-4">
-
-                        <GoalSummaryCards
-                            summary={
-                                goalSummary
-                            }
-                        />
-
-                    </div>
-
-                )
-            }
-
             {loading ? (
 
                 <div
@@ -291,22 +311,77 @@ function Goals() {
 
                 </div>
 
-            ) : (
+            ) : error ? (
+
+                <Alert variant="danger">
+
+                    <div className="fw-semibold mb-1">
+                        Unable to load financial goals
+                    </div>
+
+                    <div className="small">
+                        {error}
+                    </div>
+
+                    <Button
+                        variant="outline-danger"
+                        size="sm"
+                        className="mt-3"
+                        onClick={loadGoals}
+                    >
+                        Try Again
+                    </Button>
+
+                </Alert>
+
+            ) : goals.length === 0 ? (
 
                 <GoalList
-                    goals={
-                        goals
-                    }
-                    onEdit={
-                        handleEdit
-                    }
-                    onDelete={
-                        handleDelete
-                    }
-                    onProgress={
-                        handleProgress
-                    }
+                    goals={[]}
                 />
+
+            ) : (
+
+                <>
+
+                    {summaryError ? (
+
+                        <Alert
+                            variant="warning"
+                            className="mb-4"
+                        >
+
+                            <div className="fw-semibold mb-1">
+                                Goal summary unavailable
+                            </div>
+
+                            <div className="small">
+                                {summaryError}
+                            </div>
+
+                        </Alert>
+
+                    ) : goalSummary ? (
+
+                        <div className="mb-4">
+
+                            <GoalSummaryCards
+                                summary={goalSummary}
+                            />
+
+                        </div>
+
+                    ) : null}
+
+
+                    <GoalList
+                        goals={goals}
+                        onEdit={handleEdit}
+                        onDelete={handleDelete}
+                        onProgress={handleProgress}
+                    />
+
+                </>
 
             )}
 
