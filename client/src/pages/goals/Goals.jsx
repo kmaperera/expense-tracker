@@ -10,7 +10,8 @@ import {
 } from "react-bootstrap";
 
 import {
-    getGoals
+    getGoals,
+    getGoalSummary
 } from "../../services/goal.service";
 
 import GoalList
@@ -27,6 +28,9 @@ import DeleteGoalModal
 
 import UpdateGoalProgressModal
     from "../../components/goals/UpdateGoalProgressModal";
+
+import GoalSummaryCards
+    from "../../components/goals/GoalSummaryCards";
 
 function Goals() {
 
@@ -70,6 +74,11 @@ function Goals() {
         showProgressModal,
         setShowProgressModal
     ] = useState(false);
+
+    const [
+        goalSummary,
+        setGoalSummary
+    ] = useState(null);
 
     const handleGoalCreated = async () => {
 
@@ -140,14 +149,26 @@ function Goals() {
 
         try {
 
-            const data =
-                await getGoals();
+            const [
+                goalsData,
+                summaryData
+            ] = await Promise.all([
+                getGoals(),
+                getGoalSummary()
+            ]);
 
 
             setGoals(
-                Array.isArray(data)
-                    ? data
+                Array.isArray(
+                    goalsData
+                )
+                    ? goalsData
                     : []
+            );
+
+
+            setGoalSummary(
+                summaryData || null
             );
 
         } catch (error) {
@@ -156,6 +177,11 @@ function Goals() {
                 "Failed to load financial goals:",
                 error
             );
+
+
+            setGoals([]);
+
+            setGoalSummary(null);
 
 
             setError(
@@ -232,6 +258,23 @@ function Goals() {
 
             )}
 
+            {!loading &&
+                !error &&
+                goals.length > 0 &&
+                goalSummary && (
+
+                    <div className="mb-4">
+
+                        <GoalSummaryCards
+                            summary={
+                                goalSummary
+                            }
+                        />
+
+                    </div>
+
+                )
+            }
 
             {loading ? (
 
