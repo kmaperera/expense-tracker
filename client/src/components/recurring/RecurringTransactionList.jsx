@@ -8,7 +8,8 @@ import RecurringTransactionCard
 
 
 function RecurringTransactionList({
-    recurringTransactions = []
+    recurringTransactions = [],
+    onEdit
 }) {
 
     if (
@@ -65,6 +66,10 @@ function RecurringTransactionList({
                         <RecurringTransactionCard
                             recurring={
                                 recurring
+                            }
+
+                            onEdit={
+                                onEdit
                             }
                         />
 

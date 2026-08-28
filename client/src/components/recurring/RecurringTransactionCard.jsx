@@ -1,5 +1,6 @@
 import {
     Badge,
+    Button,
     Card
 } from "react-bootstrap";
 
@@ -9,7 +10,8 @@ import {
 
 
 function RecurringTransactionCard({
-    recurring
+    recurring,
+    onEdit
 }) {
 
     const formatDate = (
@@ -254,6 +256,26 @@ function RecurringTransactionCard({
                     </div>
 
                 )}
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-end
+                        mt-3
+                    "
+                >
+
+                    <Button
+                        size="sm"
+                        variant="outline-primary"
+                        onClick={() =>
+                            onEdit?.(recurring)
+                        }
+                    >
+                        Edit
+                    </Button>
+
+                </div>
 
             </Card.Body>
 
