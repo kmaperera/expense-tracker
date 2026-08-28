@@ -1,4 +1,89 @@
+import {
+    useEffect,
+    useState
+} from "react";
+
+import {
+    Alert,
+    Button,
+    Spinner
+} from "react-bootstrap";
+
+import {
+    getRecurringTransactions
+} from "../../services/recurring.service";
+
+import RecurringTransactionList
+    from "../../components/recurring/RecurringTransactionList";
+
+
 function RecurringTransactions() {
+
+    const [
+        recurringTransactions,
+        setRecurringTransactions
+    ] = useState([]);
+
+
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
+
+
+    const [
+        error,
+        setError
+    ] = useState("");
+
+
+    const loadRecurringTransactions =
+        async () => {
+
+            setLoading(true);
+            setError("");
+
+
+            try {
+
+                const data =
+                    await getRecurringTransactions();
+
+
+                setRecurringTransactions(
+                    Array.isArray(data)
+                        ? data
+                        : []
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Failed to load recurring transactions:",
+                    error
+                );
+
+
+                setError(
+                    error.response?.data?.message ||
+                    "Failed to load recurring transactions."
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+
+    useEffect(() => {
+
+        loadRecurringTransactions();
+
+    }, []);
+
 
     return (
         <div>
@@ -20,6 +105,7 @@ function RecurringTransactions() {
                         Recurring Transactions
                     </h2>
 
+
                     <p className="text-muted mb-0">
                         Manage your scheduled income and expenses.
                     </p>
@@ -27,35 +113,46 @@ function RecurringTransactions() {
                 </div>
 
 
-                <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled
-                >
+                <Button disabled>
                     Add Recurring Transaction
-                </button>
+                </Button>
 
             </div>
 
 
-            <div
-                className="
-                    bg-white
-                    rounded
-                    shadow-sm
-                    p-4
-                "
-            >
+            {error && (
 
-                <h5 className="mb-2">
-                    Recurring Transactions
-                </h5>
+                <Alert variant="danger">
+                    {error}
+                </Alert>
 
-                <p className="text-muted mb-0">
-                    Your recurring transactions will appear here.
-                </p>
+            )}
 
-            </div>
+
+            {loading ? (
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-center
+                        align-items-center
+                        py-5
+                    "
+                >
+
+                    <Spinner animation="border" />
+
+                </div>
+
+            ) : (
+
+                <RecurringTransactionList
+                    recurringTransactions={
+                        recurringTransactions
+                    }
+                />
+
+            )}
 
         </div>
     );

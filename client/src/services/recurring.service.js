@@ -5,7 +5,7 @@ export const getRecurringTransactions = async () => {
 
     const response =
         await api.get(
-            "/recurring"
+            "/recurring-transactions"
         );
 
     return response.data.data;
