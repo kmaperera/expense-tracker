@@ -1,7 +1,8 @@
 import {
     Badge,
     Button,
-    Card
+    Card,
+    ProgressBar
 } from "react-bootstrap";
 
 import {
@@ -97,6 +98,56 @@ function GoalCard({
 
 
         return "In Progress";
+
+    };
+
+    const progressPercentage =
+        Number(
+            goal.progressPercentage ||
+            0
+        );
+
+
+    const progressValue =
+        Math.min(
+            progressPercentage,
+            100
+        );
+
+
+    const getProgressVariant = () => {
+
+        if (
+            goal.status ===
+            "COMPLETED"
+        ) {
+            return "success";
+        }
+
+
+        if (
+            goal.status ===
+            "OVERDUE"
+        ) {
+            return "danger";
+        }
+
+
+        if (
+            progressPercentage >= 75
+        ) {
+            return "success";
+        }
+
+
+        if (
+            progressPercentage >= 40
+        ) {
+            return "primary";
+        }
+
+
+        return "warning";
 
     };
 
@@ -217,6 +268,57 @@ function GoalCard({
                             goal.remainingAmount
                         )}
                     </div>
+
+                </div>
+
+                <div className="mt-4">
+
+                    <div
+                        className="
+                            d-flex
+                            justify-content-between
+                            align-items-center
+                            mb-2
+                        "
+                    >
+
+                        <span
+                            className="
+                                small
+                                text-muted
+                            "
+                        >
+                            Progress
+                        </span>
+
+
+                        <span
+                            className="
+                                small
+                                fw-semibold
+                            "
+                        >
+                            {
+                                progressPercentage.toFixed(
+                                    1
+                                )
+                            }%
+                        </span>
+
+                    </div>
+
+
+                    <ProgressBar
+                        now={
+                            progressValue
+                        }
+                        variant={
+                            getProgressVariant()
+                        }
+                        style={{
+                            height: "8px"
+                        }}
+                    />
 
                 </div>
 
