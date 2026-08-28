@@ -89,9 +89,20 @@ export const createRecurringTransaction = async (
             rt.amount,
             rt.description,
             rt.frequency,
-            rt.start_date,
-            rt.next_run_date,
-            rt.end_date,
+            DATE_FORMAT(
+                rt.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+
+            DATE_FORMAT(
+                rt.next_run_date,
+                '%Y-%m-%d'
+            ) AS next_run_date,
+
+            DATE_FORMAT(
+                rt.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
             rt.is_active,
 
             c.id AS category_id,
@@ -133,9 +144,20 @@ export const getRecurringTransactions = async (
             rt.amount,
             rt.description,
             rt.frequency,
-            rt.start_date,
-            rt.next_run_date,
-            rt.end_date,
+            DATE_FORMAT(
+                rt.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+
+            DATE_FORMAT(
+                rt.next_run_date,
+                '%Y-%m-%d'
+            ) AS next_run_date,
+
+            DATE_FORMAT(
+                rt.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
             rt.is_active,
 
             c.id AS category_id,
@@ -178,9 +200,20 @@ export const getRecurringTransactionById = async (
             rt.amount,
             rt.description,
             rt.frequency,
-            rt.start_date,
-            rt.next_run_date,
-            rt.end_date,
+            DATE_FORMAT(
+                rt.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+
+            DATE_FORMAT(
+                rt.next_run_date,
+                '%Y-%m-%d'
+            ) AS next_run_date,
+
+            DATE_FORMAT(
+                rt.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
             rt.is_active,
 
             c.id AS category_id,
@@ -326,9 +359,20 @@ export const updateRecurringTransaction = async (
             rt.amount,
             rt.description,
             rt.frequency,
-            rt.start_date,
-            rt.next_run_date,
-            rt.end_date,
+            DATE_FORMAT(
+                rt.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+
+            DATE_FORMAT(
+                rt.next_run_date,
+                '%Y-%m-%d'
+            ) AS next_run_date,
+
+            DATE_FORMAT(
+                rt.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
             rt.is_active,
 
             c.id AS category_id,
@@ -589,9 +633,20 @@ export const getRecurringTransactionsSummary = async (
             rt.amount,
             rt.description,
             rt.frequency,
-            rt.start_date,
-            rt.next_run_date,
-            rt.end_date,
+            DATE_FORMAT(
+                rt.start_date,
+                '%Y-%m-%d'
+            ) AS start_date,
+
+            DATE_FORMAT(
+                rt.next_run_date,
+                '%Y-%m-%d'
+            ) AS next_run_date,
+
+            DATE_FORMAT(
+                rt.end_date,
+                '%Y-%m-%d'
+            ) AS end_date,
             rt.is_active,
 
             c.id AS category_id,

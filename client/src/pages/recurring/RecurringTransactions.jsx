@@ -16,6 +16,9 @@ import {
 import RecurringTransactionList
     from "../../components/recurring/RecurringTransactionList";
 
+import AddRecurringTransactionModal
+    from "../../components/recurring/AddRecurringTransactionModal";
+
 
 function RecurringTransactions() {
 
@@ -35,6 +38,11 @@ function RecurringTransactions() {
         error,
         setError
     ] = useState("");
+
+    const [
+        showAddModal,
+        setShowAddModal
+    ] = useState(false);
 
 
     const loadRecurringTransactions =
@@ -77,6 +85,12 @@ function RecurringTransactions() {
 
         };
 
+    const handleRecurringCreated = async () => {
+
+        await loadRecurringTransactions();
+
+    };
+
 
     useEffect(() => {
 
@@ -113,9 +127,19 @@ function RecurringTransactions() {
                 </div>
 
 
-                <Button disabled>
-                    Add Recurring Transaction
-                </Button>
+                <Button
+    onClick={() => {
+
+        console.log(
+            "Add recurring clicked"
+        );
+
+        setShowAddModal(true);
+
+    }}
+>
+    Add Recurring Transaction
+</Button>
 
             </div>
 
@@ -153,6 +177,18 @@ function RecurringTransactions() {
                 />
 
             )}
+
+            <AddRecurringTransactionModal
+                show={
+                    showAddModal
+                }
+                onHide={() =>
+                    setShowAddModal(false)
+                }
+                onCreated={
+                    handleRecurringCreated
+                }
+            />
 
         </div>
     );

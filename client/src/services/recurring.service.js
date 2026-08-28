@@ -19,7 +19,7 @@ export const getRecurringTransactionById = async (
 
     const response =
         await api.get(
-            `/recurring/${recurringId}`
+            `/recurring-transactions/${recurringId}`
         );
 
     return response.data.data;
@@ -33,7 +33,7 @@ export const createRecurringTransaction = async (
 
     const response =
         await api.post(
-            "/recurring",
+            "/recurring-transactions",
             recurringData
         );
 
@@ -49,7 +49,7 @@ export const updateRecurringTransaction = async (
 
     const response =
         await api.put(
-            `/recurring/${recurringId}`,
+            `/recurring-transactions/${recurringId}`,
             recurringData
         );
 
@@ -64,7 +64,7 @@ export const deleteRecurringTransaction = async (
 
     const response =
         await api.delete(
-            `/recurring/${recurringId}`
+            `/recurring-transactions/${recurringId}`
         );
 
     return response.data;
@@ -76,7 +76,7 @@ export const generateDueTransactions = async () => {
 
     const response =
         await api.post(
-            "/recurring/generate-due"
+            "/recurring-transactions/generate-due"
         );
 
     return response.data.data;
@@ -88,7 +88,7 @@ export const getRecurringSummary = async () => {
 
     const response =
         await api.get(
-            "/recurring/summary"
+            "/recurring-transactions/summary"
         );
 
     return response.data.data;
