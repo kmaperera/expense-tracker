@@ -1,0 +1,96 @@
+import api from "./api";
+
+
+export const getRecurringTransactions = async () => {
+
+    const response =
+        await api.get(
+            "/recurring"
+        );
+
+    return response.data.data;
+
+};
+
+
+export const getRecurringTransactionById = async (
+    recurringId
+) => {
+
+    const response =
+        await api.get(
+            `/recurring/${recurringId}`
+        );
+
+    return response.data.data;
+
+};
+
+
+export const createRecurringTransaction = async (
+    recurringData
+) => {
+
+    const response =
+        await api.post(
+            "/recurring",
+            recurringData
+        );
+
+    return response.data.data;
+
+};
+
+
+export const updateRecurringTransaction = async (
+    recurringId,
+    recurringData
+) => {
+
+    const response =
+        await api.put(
+            `/recurring/${recurringId}`,
+            recurringData
+        );
+
+    return response.data.data;
+
+};
+
+
+export const deleteRecurringTransaction = async (
+    recurringId
+) => {
+
+    const response =
+        await api.delete(
+            `/recurring/${recurringId}`
+        );
+
+    return response.data;
+
+};
+
+
+export const generateDueTransactions = async () => {
+
+    const response =
+        await api.post(
+            "/recurring/generate-due"
+        );
+
+    return response.data.data;
+
+};
+
+
+export const getRecurringSummary = async () => {
+
+    const response =
+        await api.get(
+            "/recurring/summary"
+        );
+
+    return response.data.data;
+
+};
