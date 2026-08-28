@@ -9,7 +9,8 @@ import RecurringTransactionCard
 
 function RecurringTransactionList({
     recurringTransactions = [],
-    onEdit
+    onEdit,
+    onDelete
 }) {
 
     if (
@@ -71,6 +72,11 @@ function RecurringTransactionList({
                             onEdit={
                                 onEdit
                             }
+
+                            onDelete={
+                                onDelete
+                            }
+
                         />
 
                     </Col>

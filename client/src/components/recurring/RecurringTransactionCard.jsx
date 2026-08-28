@@ -11,7 +11,8 @@ import {
 
 function RecurringTransactionCard({
     recurring,
-    onEdit
+    onEdit,
+    onDelete
 }) {
 
     const formatDate = (
@@ -261,6 +262,7 @@ function RecurringTransactionCard({
                     className="
                         d-flex
                         justify-content-end
+                        gap-2
                         mt-3
                     "
                 >
@@ -273,6 +275,17 @@ function RecurringTransactionCard({
                         }
                     >
                         Edit
+                    </Button>
+
+
+                    <Button
+                        size="sm"
+                        variant="outline-danger"
+                        onClick={() =>
+                            onDelete?.(recurring)
+                        }
+                    >
+                        Delete
                     </Button>
 
                 </div>

@@ -22,6 +22,9 @@ import AddRecurringTransactionModal
 import EditRecurringTransactionModal
     from "../../components/recurring/EditRecurringTransactionModal";
 
+import DeleteRecurringTransactionModal
+    from "../../components/recurring/DeleteRecurringTransactionModal";
+
 
 function RecurringTransactions() {
 
@@ -58,6 +61,11 @@ function RecurringTransactions() {
         setShowEditModal
     ] = useState(false);
 
+    const [
+        showDeleteModal,
+        setShowDeleteModal
+    ] = useState(false);
+
 
     const handleEdit = (
         recurring
@@ -73,12 +81,31 @@ function RecurringTransactions() {
 
     };
 
-
     const handleRecurringUpdated = async () => {
 
         await loadRecurringTransactions();
 
     };
+
+    const handleDelete = (
+        recurring
+    ) => {
+
+        setSelectedRecurring(
+            recurring
+        );
+
+        setShowDeleteModal(
+            true
+        );
+
+    };
+
+    const handleRecurringDeleted = async () => {
+
+        await loadRecurringTransactions();
+
+    };  
 
 
     const loadRecurringTransactions =
@@ -214,6 +241,10 @@ function RecurringTransactions() {
                     onEdit={
                         handleEdit
                     }
+
+                    onDelete={
+                        handleDelete
+                    }
                 />
 
             )}
@@ -246,6 +277,25 @@ function RecurringTransactions() {
                 }}
                 onUpdated={
                     handleRecurringUpdated
+                }
+            />
+
+            <DeleteRecurringTransactionModal
+                show={
+                    showDeleteModal
+                }
+                recurring={
+                    selectedRecurring
+                }
+                onHide={() => {
+
+                    setShowDeleteModal(false);
+
+                    setSelectedRecurring(null);
+
+                }}
+                onDeleted={
+                    handleRecurringDeleted
                 }
             />
 
