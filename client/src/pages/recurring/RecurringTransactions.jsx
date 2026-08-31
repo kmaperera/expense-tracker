@@ -10,7 +10,8 @@ import {
 } from "react-bootstrap";
 
 import {
-    getRecurringTransactions
+    getRecurringTransactions,
+    generateDueTransactions
 } from "../../services/recurring.service";
 
 import RecurringTransactionList
@@ -66,6 +67,23 @@ function RecurringTransactions() {
         setShowDeleteModal
     ] = useState(false);
 
+    const [
+        generating,
+        setGenerating
+    ] = useState(false);
+
+
+    const [
+        generateMessage,
+        setGenerateMessage
+    ] = useState("");
+
+
+    const [
+        generateError,
+        setGenerateError
+    ] = useState("");
+
 
     const handleEdit = (
         recurring
@@ -106,6 +124,72 @@ function RecurringTransactions() {
         await loadRecurringTransactions();
 
     };  
+
+    const handleGenerateDue = async () => {
+
+        setGenerateMessage("");
+        setGenerateError("");
+
+
+        try {
+
+            setGenerating(true);
+
+
+            const result =
+                await generateDueTransactions();
+
+
+            const generatedCount =
+                Number(
+                    result?.generatedCount ||
+                    0
+                );
+
+
+            if (
+                generatedCount === 0
+            ) {
+
+                setGenerateMessage(
+                    "No recurring transactions are due right now."
+                );
+
+            } else {
+
+                setGenerateMessage(
+                    `${generatedCount} transaction${
+                        generatedCount === 1
+                            ? ""
+                            : "s"
+                    } generated successfully.`
+                );
+
+            }
+
+
+            await loadRecurringTransactions();
+
+        } catch (error) {
+
+            console.error(
+                "Failed to generate due transactions:",
+                error
+            );
+
+
+            setGenerateError(
+                error.response?.data?.message ||
+                "Failed to generate due transactions."
+            );
+
+        } finally {
+
+            setGenerating(false);
+
+        }
+
+    };
 
 
     const loadRecurringTransactions =
@@ -168,44 +252,85 @@ function RecurringTransactions() {
             <div
                 className="
                     d-flex
-                    justify-content-between
-                    align-items-center
+                    gap-2
                     flex-wrap
-                    gap-3
-                    mb-4
                 "
             >
 
-                <div>
+                <Button
+                    variant="outline-success"
+                    onClick={
+                        handleGenerateDue
+                    }
+                    disabled={
+                        generating ||
+                        recurringTransactions.length === 0
+                    }
+                >
 
-                    <h2 className="fw-bold mb-1">
-                        Recurring Transactions
-                    </h2>
+                    {generating ? (
 
+                        <>
+                            <Spinner
+                                animation="border"
+                                size="sm"
+                                className="me-2"
+                            />
 
-                    <p className="text-muted mb-0">
-                        Manage your scheduled income and expenses.
-                    </p>
+                            Generating...
+                        </>
 
-                </div>
+                    ) : (
+
+                        "Generate Due"
+
+                    )}
+
+                </Button>
 
 
                 <Button
-    onClick={() => {
-
-        console.log(
-            "Add recurring clicked"
-        );
-
-        setShowAddModal(true);
-
-    }}
->
-    Add Recurring Transaction
-</Button>
+                    onClick={() =>
+                        setShowAddModal(true)
+                    }
+                    disabled={
+                        generating
+                    }
+                >
+                    Add Recurring Transaction
+                </Button>
 
             </div>
 
+
+            {generateMessage && (
+
+                <Alert
+                    variant="success"
+                    dismissible
+                    onClose={() =>
+                        setGenerateMessage("")
+                    }
+                >
+                    {generateMessage}
+                </Alert>
+
+            )}
+
+
+            {generateError && (
+
+                <Alert
+                    variant="danger"
+                    dismissible
+                    onClose={() =>
+                        setGenerateError("")
+                    }
+                >
+                    {generateError}
+                </Alert>
+
+            )}
 
             {error && (
 
