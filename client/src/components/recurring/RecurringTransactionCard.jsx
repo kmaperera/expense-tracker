@@ -15,6 +15,65 @@ function RecurringTransactionCard({
     onDelete
 }) {
 
+    const getStatusVariant = (
+        status
+    ) => {
+
+        if (
+            status === "DUE"
+        ) {
+            return "danger";
+        }
+
+
+        if (
+            status === "UPCOMING"
+        ) {
+            return "primary";
+        }
+
+
+        if (
+            status === "ENDED"
+        ) {
+            return "dark";
+        }
+
+
+        return "secondary";
+
+    };
+
+
+    const getStatusLabel = (
+        status
+    ) => {
+
+        if (
+            status === "DUE"
+        ) {
+            return "Due";
+        }
+
+
+        if (
+            status === "UPCOMING"
+        ) {
+            return "Upcoming";
+        }
+
+
+        if (
+            status === "ENDED"
+        ) {
+            return "Ended";
+        }
+
+
+        return "Inactive";
+
+    };
+
     const formatDate = (
         date
     ) => {
@@ -123,15 +182,15 @@ function RecurringTransactionCard({
 
                             <Badge
                                 bg={
-                                    recurring.isActive
-                                        ? "primary"
-                                        : "secondary"
+                                    getStatusVariant(
+                                        recurring.status
+                                    )
                                 }
                             >
                                 {
-                                    recurring.isActive
-                                        ? "Active"
-                                        : "Inactive"
+                                    getStatusLabel(
+                                        recurring.status
+                                    )
                                 }
                             </Badge>
 
@@ -204,14 +263,76 @@ function RecurringTransactionCard({
                 <div className="mb-2">
 
                     <small className="text-muted">
-                        Next Run Date
+                        Next Run
                     </small>
 
-                    <div className="fw-semibold">
-                        {formatDate(
-                            recurring.nextRunDate
-                        )}
+
+                    <div
+                        className={
+                            `
+                            fw-semibold
+                            ${
+                                recurring.status === "DUE"
+                                    ? "text-danger"
+                                    : ""
+                            }
+                            `
+                        }
+                    >
+                        {
+                            recurring.status === "ENDED"
+                                ? "No more runs"
+                                : formatDate(
+                                    recurring.nextRunDate
+                                )
+                        }
                     </div>
+
+
+                    {recurring.status === "DUE" && (
+
+                        <small className="text-danger">
+                            Ready to generate
+                        </small>
+
+                    )}
+
+
+                    {recurring.status === "UPCOMING" && (
+
+                        <small className="text-muted">
+                            Scheduled
+                        </small>
+
+                    )}
+
+                    {recurring.status === "INACTIVE" && (
+
+                        <div
+                            className="
+                                small
+                                text-muted
+                                mb-2
+                            "
+                        >
+                            This recurring transaction is currently disabled.
+                        </div>
+
+                    )}
+
+                    {recurring.status === "ENDED" && (
+
+                        <div
+                            className="
+                                small
+                                text-muted
+                                mb-2
+                            "
+                        >
+                            This recurring schedule has ended.
+                        </div>
+
+                    )}
 
                 </div>
 
