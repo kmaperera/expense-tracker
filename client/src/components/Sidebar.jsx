@@ -107,6 +107,15 @@ function Sidebar() {
                     Recurring Transactions
                 </NavLink>
 
+                <NavLink
+                    to="/profile"
+                    className={
+                        linkClass
+                    }
+                >
+                    Profile & Settings
+                </NavLink>
+
             </nav>
 
         </aside>
