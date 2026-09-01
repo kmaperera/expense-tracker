@@ -11,6 +11,7 @@ import {
 
 import {
     getRecurringTransactions,
+    getRecurringSummary,    
     generateDueTransactions
 } from "../../services/recurring.service";
 
@@ -25,6 +26,9 @@ import EditRecurringTransactionModal
 
 import DeleteRecurringTransactionModal
     from "../../components/recurring/DeleteRecurringTransactionModal";
+
+import RecurringSummaryCards
+    from "../../components/recurring/RecurringSummaryCards";
 
 
 function RecurringTransactions() {
@@ -83,6 +87,12 @@ function RecurringTransactions() {
         generateError,
         setGenerateError
     ] = useState("");
+
+
+    const [
+        recurringSummary,
+        setRecurringSummary
+    ] = useState(null);
 
 
     const handleEdit = (
@@ -201,14 +211,26 @@ function RecurringTransactions() {
 
             try {
 
-                const data =
-                    await getRecurringTransactions();
+                const [
+                    recurringData,
+                    summaryData
+                ] = await Promise.all([
+                    getRecurringTransactions(),
+                    getRecurringSummary()
+                ]);
 
 
                 setRecurringTransactions(
-                    Array.isArray(data)
-                        ? data
+                    Array.isArray(
+                        recurringData
+                    )
+                        ? recurringData
                         : []
+                );
+
+
+                setRecurringSummary(
+                    summaryData || null
                 );
 
             } catch (error) {
@@ -217,6 +239,11 @@ function RecurringTransactions() {
                     "Failed to load recurring transactions:",
                     error
                 );
+
+
+                setRecurringTransactions([]);
+
+                setRecurringSummary(null);
 
 
                 setError(
@@ -339,6 +366,24 @@ function RecurringTransactions() {
                 </Alert>
 
             )}
+
+            {!loading &&
+                !error &&
+                recurringTransactions.length > 0 &&
+                recurringSummary && (
+
+                    <div className="mb-4">
+
+                        <RecurringSummaryCards
+                            summary={
+                                recurringSummary
+                            }
+                        />
+
+                    </div>
+
+                )
+            }
 
 
             {loading ? (
