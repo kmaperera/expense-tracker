@@ -1,9 +1,143 @@
 import {
-    Button
+    useEffect,
+    useState
+} from "react";
+
+import {
+    Alert,
+    Button,
+    Card,
+    Col,
+    Row,
+    Spinner
 } from "react-bootstrap";
+
+import {
+    getProfile
+} from "../../services/auth.service";
 
 
 function Profile() {
+
+    const [
+        profile,
+        setProfile
+    ] = useState(null);
+
+
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
+
+
+    const [
+        error,
+        setError
+    ] = useState("");
+
+
+    const loadProfile = async () => {
+
+        setLoading(true);
+        setError("");
+
+
+        try {
+
+            const data =
+                await getProfile();
+
+
+            setProfile(
+                data || null
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load profile:",
+                error
+            );
+
+
+            setProfile(null);
+
+
+            setError(
+                error.response?.data?.message ||
+                "Failed to load profile."
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
+
+    useEffect(() => {
+
+        loadProfile();
+
+    }, []);
+
+
+    const formatDate = (
+        value
+    ) => {
+
+        if (!value) {
+            return "-";
+        }
+
+
+        const date =
+            new Date(value);
+
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+            return value;
+        }
+
+
+        return date.toLocaleDateString(
+            "en-GB",
+            {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }
+        );
+
+    };
+
+
+    if (loading) {
+
+        return (
+            <div
+                className="
+                    d-flex
+                    justify-content-center
+                    align-items-center
+                    py-5
+                "
+            >
+
+                <Spinner animation="border" />
+
+            </div>
+        );
+
+    }
+
 
     return (
         <div>
@@ -34,35 +168,281 @@ function Profile() {
                 </div>
 
 
-                <Button
-                    variant="primary"
-                    disabled
-                >
+                <Button disabled>
                     Edit Profile
                 </Button>
 
             </div>
 
 
-            <div
-                className="
-                    bg-white
-                    rounded
-                    shadow-sm
-                    p-4
-                "
-            >
+            {error ? (
 
-                <h5 className="mb-2">
-                    Profile Information
-                </h5>
+                <Alert variant="danger">
+
+                    <div className="fw-semibold mb-1">
+                        Unable to load profile
+                    </div>
 
 
-                <p className="text-muted mb-0">
-                    Your profile details will appear here.
-                </p>
+                    <div className="small">
+                        {error}
+                    </div>
 
-            </div>
+
+                    <Button
+                        variant="outline-danger"
+                        size="sm"
+                        className="mt-3"
+                        onClick={
+                            loadProfile
+                        }
+                    >
+                        Try Again
+                    </Button>
+
+                </Alert>
+
+            ) : profile ? (
+
+                <Row className="g-4">
+
+                    <Col
+                        xs={12}
+                        lg={4}
+                    >
+
+                        <Card
+                            className="
+                                border-0
+                                shadow-sm
+                                h-100
+                            "
+                        >
+
+                            <Card.Body
+                                className="
+                                    text-center
+                                    d-flex
+                                    flex-column
+                                    justify-content-center
+                                    align-items-center
+                                "
+                            >
+
+                                <div
+                                    className="
+                                        rounded-circle
+                                        bg-light
+                                        d-flex
+                                        align-items-center
+                                        justify-content-center
+                                        mb-3
+                                    "
+                                    style={{
+                                        width: "90px",
+                                        height: "90px",
+                                        fontSize: "2rem"
+                                    }}
+                                >
+
+                                    {
+                                        profile.name
+                                            ?.charAt(0)
+                                            ?.toUpperCase() ||
+                                        "U"
+                                    }
+
+                                </div>
+
+
+                                <h4 className="fw-bold mb-1">
+                                    {
+                                        profile.name ||
+                                        "User"
+                                    }
+                                </h4>
+
+
+                                <p className="text-muted mb-0">
+                                    {
+                                        profile.email ||
+                                        "-"
+                                    }
+                                </p>
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+
+                    <Col
+                        xs={12}
+                        lg={8}
+                    >
+
+                        <Card
+                            className="
+                                border-0
+                                shadow-sm
+                                h-100
+                            "
+                        >
+
+                            <Card.Body>
+
+                                <h5
+                                    className="
+                                        fw-semibold
+                                        mb-4
+                                    "
+                                >
+                                    Profile Information
+                                </h5>
+
+
+                                <Row className="g-4">
+
+                                    <Col
+                                        xs={12}
+                                        md={6}
+                                    >
+
+                                        <small className="text-muted">
+                                            Full Name
+                                        </small>
+
+
+                                        <div
+                                            className="
+                                                fw-semibold
+                                                mt-1
+                                            "
+                                        >
+                                            {
+                                                profile.name ||
+                                                "-"
+                                            }
+                                        </div>
+
+                                    </Col>
+
+
+                                    <Col
+                                        xs={12}
+                                        md={6}
+                                    >
+
+                                        <small className="text-muted">
+                                            Email Address
+                                        </small>
+
+
+                                        <div
+                                            className="
+                                                fw-semibold
+                                                mt-1
+                                            "
+                                        >
+                                            {
+                                                profile.email ||
+                                                "-"
+                                            }
+                                        </div>
+
+                                    </Col>
+
+
+                                    <Col
+                                        xs={12}
+                                        md={6}
+                                    >
+
+                                        <small className="text-muted">
+                                            Account ID
+                                        </small>
+
+
+                                        <div
+                                            className="
+                                                fw-semibold
+                                                mt-1
+                                            "
+                                        >
+                                            {
+                                                profile.id ??
+                                                "-"
+                                            }
+                                        </div>
+
+                                    </Col>
+
+
+                                    <Col
+                                        xs={12}
+                                        md={6}
+                                    >
+
+                                        <small className="text-muted">
+                                            Account Created
+                                        </small>
+
+
+                                        <div
+                                            className="
+                                                fw-semibold
+                                                mt-1
+                                            "
+                                        >
+                                            {formatDate(
+                                                profile.created_at
+                                            )}
+                                        </div>
+
+                                    </Col>
+
+
+                                    <Col
+                                        xs={12}
+                                        md={6}
+                                    >
+
+                                        <small className="text-muted">
+                                            Last Updated
+                                        </small>
+
+
+                                        <div
+                                            className="
+                                                fw-semibold
+                                                mt-1
+                                            "
+                                        >
+                                            {formatDate(
+                                                profile.updated_at
+                                            )}
+                                        </div>
+
+                                    </Col>
+
+                                </Row>
+
+                            </Card.Body>
+
+                        </Card>
+
+                    </Col>
+
+                </Row>
+
+            ) : (
+
+                <Alert variant="info">
+                    Profile information is unavailable.
+                </Alert>
+
+            )}
 
         </div>
     );
