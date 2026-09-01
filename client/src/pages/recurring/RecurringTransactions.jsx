@@ -90,9 +90,21 @@ function RecurringTransactions() {
 
 
     const [
+        summaryError,
+        setSummaryError
+    ] = useState("");
+
+
+    const [
         recurringSummary,
         setRecurringSummary
     ] = useState(null);
+
+
+    const [
+        generateMessageVariant,
+        setGenerateMessageVariant
+    ] = useState("success");
 
 
     const handleEdit = (
@@ -161,11 +173,19 @@ function RecurringTransactions() {
                 generatedCount === 0
             ) {
 
+                setGenerateMessageVariant(
+                    "info"
+                );
+
                 setGenerateMessage(
                     "No recurring transactions are due right now."
                 );
 
             } else {
+
+                setGenerateMessageVariant(
+                    "success"
+                );
 
                 setGenerateMessage(
                     `${generatedCount} transaction${
@@ -206,32 +226,40 @@ function RecurringTransactions() {
         async () => {
 
             setLoading(true);
+
             setError("");
+
+            setSummaryError("");
 
 
             try {
 
-                const [
-                    recurringData,
-                    summaryData
-                ] = await Promise.all([
-                    getRecurringTransactions(),
-                    getRecurringSummary()
-                ]);
+                const data =
+                    await getRecurringTransactions();
+
+
+                const recurringList =
+                    Array.isArray(data)
+                        ? data
+                        : [];
 
 
                 setRecurringTransactions(
-                    Array.isArray(
-                        recurringData
-                    )
-                        ? recurringData
-                        : []
+                    recurringList
                 );
 
 
-                setRecurringSummary(
-                    summaryData || null
-                );
+                if (
+                    recurringList.length > 0
+                ) {
+
+                    await loadRecurringSummary();
+
+                } else {
+
+                    setRecurringSummary(null);
+
+                }
 
             } catch (error) {
 
@@ -258,6 +286,42 @@ function RecurringTransactions() {
             }
 
         };
+
+
+    const loadRecurringSummary = async () => {
+
+        setSummaryError("");
+
+
+        try {
+
+            const data =
+                await getRecurringSummary();
+
+
+            setRecurringSummary(
+                data || null
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load recurring transaction summary:",
+                error
+            );
+
+
+            setRecurringSummary(null);
+
+
+            setSummaryError(
+                error.response?.data?.message ||
+                "Recurring transaction summary could not be loaded."
+            );
+
+        }
+
+    };
 
     const handleRecurringCreated = async () => {
 
@@ -333,7 +397,9 @@ function RecurringTransactions() {
             {generateMessage && (
 
                 <Alert
-                    variant="success"
+                    variant={
+                        generateMessageVariant
+                    }
                     dismissible
                     onClose={() =>
                         setGenerateMessage("")
@@ -359,28 +425,40 @@ function RecurringTransactions() {
 
             )}
 
-            {error && (
-
-                <Alert variant="danger">
-                    {error}
-                </Alert>
-
-            )}
-
             {!loading &&
                 !error &&
-                recurringTransactions.length > 0 &&
-                recurringSummary && (
+                recurringTransactions.length > 0 && (
 
-                    <div className="mb-4">
+                    summaryError ? (
 
-                        <RecurringSummaryCards
-                            summary={
-                                recurringSummary
-                            }
-                        />
+                        <Alert
+                            variant="warning"
+                            className="mb-4"
+                        >
 
-                    </div>
+                            <div className="fw-semibold mb-1">
+                                Recurring summary unavailable
+                            </div>
+
+                            <div className="small">
+                                {summaryError}
+                            </div>
+
+                        </Alert>
+
+                    ) : recurringSummary ? (
+
+                        <div className="mb-4">
+
+                            <RecurringSummaryCards
+                                summary={
+                                    recurringSummary
+                                }
+                            />
+
+                        </div>
+
+                    ) : null
 
                 )
             }
@@ -396,26 +474,55 @@ function RecurringTransactions() {
                         py-5
                     "
                 >
-
                     <Spinner animation="border" />
-
                 </div>
+
+            ) : error ? (
+
+                <Alert variant="danger">
+
+                    <div className="fw-semibold mb-1">
+                        Unable to load recurring transactions
+                    </div>
+
+                    <div className="small">
+                        {error}
+                    </div>
+
+                    <Button
+                        variant="outline-danger"
+                        size="sm"
+                        className="mt-3"
+                        onClick={
+                            loadRecurringTransactions
+                        }
+                    >
+                        Try Again
+                    </Button>
+
+                </Alert>
+
+            ) : recurringTransactions.length === 0 ? (
+
+                <RecurringTransactionList
+                    recurringTransactions={[]}
+                    onEdit={handleEdit}
+                    onDelete={handleDelete}
+                />
 
             ) : (
 
-                <RecurringTransactionList
-                    recurringTransactions={
-                        recurringTransactions
-                    }
-
-                    onEdit={
-                        handleEdit
-                    }
-
-                    onDelete={
-                        handleDelete
-                    }
-                />
+                    <RecurringTransactionList
+                        recurringTransactions={
+                            recurringTransactions
+                        }
+                        onEdit={
+                            handleEdit
+                        }
+                        onDelete={
+                            handleDelete
+                        }
+                    />
 
             )}
 
