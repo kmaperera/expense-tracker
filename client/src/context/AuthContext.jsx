@@ -31,6 +31,23 @@ export function AuthProvider({
             localStorage.getItem("token")
         );
 
+    const updateUser = (
+        userData
+    ) => {
+
+        localStorage.setItem(
+            "user",
+            JSON.stringify(
+                userData
+            )
+        );
+
+        setUser(
+            userData
+        );
+
+    };
+
 
     const login = (
         userData,
@@ -71,7 +88,8 @@ export function AuthProvider({
             Boolean(token),
 
         login,
-        logout
+        logout,
+        updateUser
 
     };
 

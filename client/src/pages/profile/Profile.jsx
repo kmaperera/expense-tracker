@@ -25,6 +25,13 @@ import ChangePasswordCard
 import SettingsCard
     from "../../components/profile/SettingsCard";
 
+import AccountActionsCard
+    from "../../components/profile/AccountActionsCard";
+
+import {
+    useAuth
+} from "../../context/AuthContext";
+
 
 function Profile() {
 
@@ -38,6 +45,11 @@ function Profile() {
         loading,
         setLoading
     ] = useState(true);
+
+
+    const {
+        updateUser
+    } = useAuth();
 
 
     const [
@@ -107,6 +119,18 @@ function Profile() {
         setProfile(
             updatedProfile
         );
+
+
+        updateUser({
+            id:
+                updatedProfile.id,
+
+            name:
+                updatedProfile.name,
+
+            email:
+                updatedProfile.email
+        });
 
     };
 
@@ -491,6 +515,8 @@ function Profile() {
                         setProfileSettings
                     }
                 />
+                
+                <AccountActionsCard />
 
             </>
 
