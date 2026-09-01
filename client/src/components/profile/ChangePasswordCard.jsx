@@ -7,13 +7,15 @@ import {
     Button,
     Card,
     Form,
-    InputGroup,
-    Spinner
+    InputGroup
 } from "react-bootstrap";
 
 import {
     changePassword
 } from "../../services/auth.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function ChangePasswordCard() {
@@ -442,32 +444,15 @@ function ChangePasswordCard() {
                         "
                     >
 
-                        <Button
+                        <LoadingButton
                             type="submit"
-                            disabled={
+                            loading={
                                 submitting
                             }
+                            loadingText="Changing..."
                         >
-
-                            {submitting ? (
-
-                                <>
-                                    <Spinner
-                                        animation="border"
-                                        size="sm"
-                                        className="me-2"
-                                    />
-
-                                    Changing...
-                                </>
-
-                            ) : (
-
-                                "Change Password"
-
-                            )}
-
-                        </Button>
+                            Change Password
+                        </LoadingButton>
 
                     </div>
 

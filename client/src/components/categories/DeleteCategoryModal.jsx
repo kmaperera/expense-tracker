@@ -13,6 +13,9 @@ import {
     deleteCategory
 } from "../../services/category.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function DeleteCategoryModal({
     show,
@@ -178,31 +181,14 @@ function DeleteCategoryModal({
                 </Button>
 
 
-                <Button
+                <LoadingButton
+                    type="button"
                     variant="danger"
-                    onClick={
-                        handleDelete
-                    }
-                    disabled={
-                        loading
-                    }
+                    loading={loading}
+                    loadingText="Deleting..."
                 >
-
-                    {loading ? (
-                        <>
-                            <Spinner
-                                animation="border"
-                                size="sm"
-                                className="me-2"
-                            />
-
-                            Deleting...
-                        </>
-                    ) : (
-                        "Delete Category"
-                    )}
-
-                </Button>
+                    Delete Category
+                </LoadingButton>
 
             </Modal.Footer>
 

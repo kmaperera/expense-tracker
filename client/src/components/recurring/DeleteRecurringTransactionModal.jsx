@@ -5,8 +5,7 @@ import {
 import {
     Alert,
     Button,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -16,6 +15,9 @@ import {
 import {
     formatCurrency
 } from "../../utils/formatCurrency";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function DeleteRecurringTransactionModal({
@@ -235,35 +237,18 @@ function DeleteRecurringTransactionModal({
                 </Button>
 
 
-                <Button
+                <LoadingButton
                     variant="danger"
                     onClick={
                         handleDelete
                     }
-                    disabled={
+                    loading={
                         deleting
                     }
+                    loadingText="Deleting..."
                 >
-
-                    {deleting ? (
-
-                        <>
-                            <Spinner
-                                animation="border"
-                                size="sm"
-                                className="me-2"
-                            />
-
-                            Deleting...
-                        </>
-
-                    ) : (
-
-                        "Delete Recurring Transaction"
-
-                    )}
-
-                </Button>
+                    Delete
+                </LoadingButton>
 
             </Modal.Footer>
 

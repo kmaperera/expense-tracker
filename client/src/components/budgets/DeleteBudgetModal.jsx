@@ -17,6 +17,9 @@ import {
     formatCurrency
 } from "../../utils/formatCurrency";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function DeleteBudgetModal({
     show,
@@ -220,35 +223,18 @@ function DeleteBudgetModal({
                 </Button>
 
 
-                <Button
+                <LoadingButton
                     variant="danger"
                     onClick={
                         handleDelete
                     }
-                    disabled={
+                    loading={
                         deleting
                     }
+                    loadingText="Deleting..."
                 >
-
-                    {deleting ? (
-
-                        <>
-                            <Spinner
-                                animation="border"
-                                size="sm"
-                                className="me-2"
-                            />
-
-                            Deleting...
-                        </>
-
-                    ) : (
-
-                        "Delete Budget"
-
-                    )}
-
-                </Button>
+                    Delete
+                </LoadingButton>
 
             </Modal.Footer>
 

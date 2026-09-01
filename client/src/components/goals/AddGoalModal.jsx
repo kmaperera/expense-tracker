@@ -14,6 +14,9 @@ import {
     createGoal
 } from "../../services/goal.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function AddGoalModal({
     show,
@@ -440,32 +443,15 @@ function AddGoalModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        disabled={
+                        loading={
                             submitting
                         }
+                        loadingText="Adding..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Creating...
-                            </>
-
-                        ) : (
-
-                            "Create Goal"
-
-                        )}
-
-                    </Button>
+                        Add Goal
+                    </LoadingButton>
 
                 </Modal.Footer>
 

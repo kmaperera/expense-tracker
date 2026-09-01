@@ -9,17 +9,18 @@ import {
 
 import {
     Alert,
-    Button,
     Card,
     Col,
     Form,
-    Row,
-    Spinner
+    Row
 } from "react-bootstrap";
 
 import {
     registerUser
 } from "../../services/auth.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function Register() {
@@ -284,27 +285,15 @@ function Register() {
                             </Form.Group>
 
 
-                            <Button
+                            <LoadingButton
                                 type="submit"
                                 variant="primary"
                                 className="w-100 py-2"
-                                disabled={loading}
+                                loading={loading}
+                                loadingText="Creating Account..."
                             >
-
-                                {loading ? (
-                                    <>
-                                        <Spinner
-                                            size="sm"
-                                            className="me-2"
-                                        />
-
-                                        Creating Account...
-                                    </>
-                                ) : (
-                                    "Create Account"
-                                )}
-
-                            </Button>
+                                Create Account
+                            </LoadingButton>
 
                         </Form>
 

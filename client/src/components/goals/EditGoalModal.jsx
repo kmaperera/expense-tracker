@@ -15,6 +15,9 @@ import {
     updateGoal
 } from "../../services/goal.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function EditGoalModal({
     show,
@@ -452,32 +455,15 @@ function EditGoalModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        disabled={
+                        loading={
                             submitting
                         }
+                        loadingText="Updating..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-
-                        ) : (
-
-                            "Update Goal"
-
-                        )}
-
-                    </Button>
+                        Save Changes
+                    </LoadingButton>
 
                 </Modal.Footer>
 

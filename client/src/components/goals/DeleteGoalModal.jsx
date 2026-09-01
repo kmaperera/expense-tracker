@@ -17,6 +17,9 @@ import {
     formatCurrency
 } from "../../utils/formatCurrency";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function DeleteGoalModal({
     show,
@@ -219,35 +222,15 @@ function DeleteGoalModal({
                 </Button>
 
 
-                <Button
-                    variant="danger"
-                    onClick={
-                        handleDelete
+                <LoadingButton
+                    type="submit"
+                    loading={
+                        submitting
                     }
-                    disabled={
-                        deleting
-                    }
+                    loadingText="Updating..."
                 >
-
-                    {deleting ? (
-
-                        <>
-                            <Spinner
-                                animation="border"
-                                size="sm"
-                                className="me-2"
-                            />
-
-                            Deleting...
-                        </>
-
-                    ) : (
-
-                        "Delete Goal"
-
-                    )}
-
-                </Button>
+                    Save Changes
+                </LoadingButton>
 
             </Modal.Footer>
 

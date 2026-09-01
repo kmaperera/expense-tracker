@@ -7,8 +7,7 @@ import {
     Alert,
     Button,
     Form,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -18,6 +17,9 @@ import {
 import {
     formatCurrency
 } from "../../utils/formatCurrency";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function UpdateGoalProgressModal({
@@ -333,33 +335,15 @@ function UpdateGoalProgressModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        variant="success"
-                        disabled={
+                        loading={
                             submitting
                         }
+                        loadingText="Updating..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-
-                        ) : (
-
-                            "Add Savings"
-
-                        )}
-
-                    </Button>
+                        Update Progress
+                    </LoadingButton>
 
                 </Modal.Footer>
 

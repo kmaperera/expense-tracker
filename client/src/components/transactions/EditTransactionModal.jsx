@@ -19,6 +19,9 @@ import {
     getCategories
 } from "../../services/category.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function EditTransactionModal({
     show,
@@ -443,30 +446,15 @@ function EditTransactionModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        variant="primary"
-                        disabled={
-                            loading ||
-                            categoriesLoading
+                        loading={
+                            submitting
                         }
+                        loadingText="Updating..."
                     >
-
-                        {loading ? (
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-                        ) : (
-                            "Update Transaction"
-                        )}
-
-                    </Button>
+                        Save Changes
+                    </LoadingButton>
 
                 </Modal.Footer>
 

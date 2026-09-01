@@ -15,6 +15,9 @@ import {
     updateCategory
 } from "../../services/category.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function EditCategoryModal({
     show,
@@ -290,29 +293,14 @@ function EditCategoryModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
                         variant="primary"
-                        disabled={
-                            loading
-                        }
+                        loading={loading}
+                        loadingText="Updating..."
                     >
-
-                        {loading ? (
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-                        ) : (
-                            "Update Category"
-                        )}
-
-                    </Button>
+                        Update Category
+                    </LoadingButton>
 
                 </Modal.Footer>
 

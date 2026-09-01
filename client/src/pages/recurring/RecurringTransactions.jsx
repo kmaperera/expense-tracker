@@ -5,8 +5,7 @@ import {
 
 import {
     Alert,
-    Button,
-    Spinner
+    Button
 } from "react-bootstrap";
 
 import {
@@ -38,6 +37,9 @@ import ErrorState
 
 import EmptyState
     from "../../components/common/EmptyState";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function RecurringTransactions() {
@@ -364,36 +366,22 @@ function RecurringTransactions() {
                 "
             >
 
-                <Button
+                <LoadingButton
                     variant="outline-success"
                     onClick={
                         handleGenerateDue
                     }
+                    loading={
+                        generating
+                    }
+                    loadingText="Generating..."
                     disabled={
-                        generating ||
-                        recurringTransactions.length === 0
+                        recurringTransactions.length === 0 ||
+                        Boolean(error)
                     }
                 >
-
-                    {generating ? (
-
-                        <>
-                            <Spinner
-                                animation="border"
-                                size="sm"
-                                className="me-2"
-                            />
-
-                            Generating...
-                        </>
-
-                    ) : (
-
-                        "Generate Due"
-
-                    )}
-
-                </Button>
+                    Generate Due
+                </LoadingButton>
 
 
                 <Button

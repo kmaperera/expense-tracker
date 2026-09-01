@@ -9,12 +9,10 @@ import {
 
 import {
     Alert,
-    Button,
     Card,
     Col,
     Form,
-    Row,
-    Spinner
+    Row
 } from "react-bootstrap";
 
 import {
@@ -24,6 +22,9 @@ import {
 import {
     useAuth
 } from "../../context/AuthContext";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function Login() {
@@ -219,27 +220,15 @@ function Login() {
                             </Form.Group>
 
 
-                            <Button
+                            <LoadingButton
                                 type="submit"
                                 variant="primary"
                                 className="w-100 py-2"
-                                disabled={loading}
+                                loading={loading}
+                                loadingText="Signing In..."
                             >
-
-                                {loading ? (
-                                    <>
-                                        <Spinner
-                                            size="sm"
-                                            className="me-2"
-                                        />
-
-                                        Signing In...
-                                    </>
-                                ) : (
-                                    "Sign In"
-                                )}
-
-                            </Button>
+                                Sign In
+                            </LoadingButton>
 
                         </Form>
 

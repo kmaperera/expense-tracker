@@ -7,8 +7,7 @@ import {
     Alert,
     Button,
     Form,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -18,6 +17,9 @@ import {
 import {
     getCategories
 } from "../../services/category.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function AddTransactionModal({
@@ -432,30 +434,15 @@ function AddTransactionModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        variant="primary"
-                        disabled={
-                            loading ||
-                            categoriesLoading
+                        loading={
+                            submitting
                         }
+                        loadingText="Adding..."
                     >
-
-                        {loading ? (
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Adding...
-                            </>
-                        ) : (
-                            "Add Transaction"
-                        )}
-
-                    </Button>
+                        Add Transaction
+                    </LoadingButton>
 
                 </Modal.Footer>
 

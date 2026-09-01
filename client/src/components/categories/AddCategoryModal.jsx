@@ -14,6 +14,9 @@ import {
     createCategory
 } from "../../services/category.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function AddCategoryModal({
     show,
@@ -313,29 +316,14 @@ function AddCategoryModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
                         variant="primary"
-                        disabled={
-                            loading
-                        }
+                        loading={loading}
+                        loadingText="Adding Category..."
                     >
-
-                        {loading ? (
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Adding...
-                            </>
-                        ) : (
-                            "Add Category"
-                        )}
-
-                    </Button>
+                        Add Category
+                    </LoadingButton>
 
                 </Modal.Footer>
 

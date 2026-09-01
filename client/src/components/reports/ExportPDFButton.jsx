@@ -3,14 +3,15 @@ import {
 } from "react";
 
 import {
-    Alert,
-    Button,
-    Spinner
+    Alert
 } from "react-bootstrap";
 
 import {
     exportTransactionsPDF
 } from "../../services/report.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function ExportPDFButton({
@@ -120,36 +121,21 @@ function ExportPDFButton({
     return (
         <div>
 
-            <Button
-                type="button"
+            <LoadingButton
                 variant="outline-danger"
                 onClick={
                     handleExport
                 }
+                loading={
+                    exporting
+                }
+                loadingText="Exporting..."
                 disabled={
-                    loading ||
                     disabled
                 }
             >
-
-                {loading ? (
-
-                    <>
-                        <Spinner
-                            size="sm"
-                            className="me-2"
-                        />
-
-                        Exporting...
-                    </>
-
-                ) : (
-
-                    "Export PDF"
-
-                )}
-
-            </Button>
+                Export PDF
+            </LoadingButton>
 
 
             {error && (

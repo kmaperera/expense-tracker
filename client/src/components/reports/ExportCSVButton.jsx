@@ -3,14 +3,15 @@ import {
 } from "react";
 
 import {
-    Alert,
-    Button,
-    Spinner
+    Alert
 } from "react-bootstrap";
 
 import {
     exportTransactionsCSV
 } from "../../services/report.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function ExportCSVButton({
@@ -111,35 +112,21 @@ function ExportCSVButton({
     return (
         <div>
 
-            <Button
-                type="button"
+            <LoadingButton
                 variant="outline-success"
                 onClick={
                     handleExport
                 }
+                loading={
+                    exporting
+                }
+                loadingText="Exporting..."
                 disabled={
-                    loading || disabled
+                    disabled
                 }
             >
-
-                {loading ? (
-
-                    <>
-                        <Spinner
-                            size="sm"
-                            className="me-2"
-                        />
-
-                        Exporting...
-                    </>
-
-                ) : (
-
-                    "Export CSV"
-
-                )}
-
-            </Button>
+                Export CSV
+            </LoadingButton>
 
 
             {error && (

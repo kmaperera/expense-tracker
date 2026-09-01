@@ -19,6 +19,9 @@ import {
     updateBudget
 } from "../../services/budget.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function EditBudgetModal({
     show,
@@ -508,33 +511,15 @@ function EditBudgetModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        disabled={
-                            submitting ||
-                            loadingCategories
+                        loading={
+                            submitting
                         }
+                        loadingText="Updating..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-
-                        ) : (
-
-                            "Update Budget"
-
-                        )}
-
-                    </Button>
+                        Save Changes
+                    </LoadingButton>
 
                 </Modal.Footer>
 

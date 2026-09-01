@@ -7,8 +7,7 @@ import {
     Alert,
     Button,
     Form,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -308,32 +307,15 @@ function EditProfileModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        disabled={
+                        loading={
                             submitting
                         }
+                        loadingText="Updating..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-
-                        ) : (
-
-                            "Save Changes"
-
-                        )}
-
-                    </Button>
+                        Save Changes
+                    </LoadingButton>
 
                 </Modal.Footer>
 

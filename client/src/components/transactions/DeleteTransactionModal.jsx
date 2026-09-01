@@ -13,6 +13,9 @@ import {
     deleteTransaction
 } from "../../services/transaction.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function DeleteTransactionModal({
     show,
@@ -189,31 +192,18 @@ function DeleteTransactionModal({
                 </Button>
 
 
-                <Button
+                <LoadingButton
                     variant="danger"
                     onClick={
                         handleDelete
                     }
-                    disabled={
-                        loading
+                    loading={
+                        deleting
                     }
+                    loadingText="Deleting..."
                 >
-
-                    {loading ? (
-                        <>
-                            <Spinner
-                                animation="border"
-                                size="sm"
-                                className="me-2"
-                            />
-
-                            Deleting...
-                        </>
-                    ) : (
-                        "Delete Transaction"
-                    )}
-
-                </Button>
+                    Delete
+                </LoadingButton>
 
             </Modal.Footer>
 

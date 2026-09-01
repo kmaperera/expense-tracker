@@ -19,6 +19,8 @@ import {
     createBudget
 } from "../../services/budget.service";
 
+import LoadingButton
+    from "../common/LoadingButton";
 
 function AddBudgetModal({
     show,
@@ -472,34 +474,15 @@ function AddBudgetModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        disabled={
-                            submitting ||
-                            loadingCategories ||
-                            categories.length === 0
+                        loading={
+                            submitting
                         }
+                        loadingText="Adding..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Creating...
-                            </>
-
-                        ) : (
-
-                            "Create Budget"
-
-                        )}
-
-                    </Button>
+                        Add Budget
+                    </LoadingButton>
 
                 </Modal.Footer>
 

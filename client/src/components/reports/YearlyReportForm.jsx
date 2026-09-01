@@ -4,16 +4,17 @@ import {
 
 import {
     Alert,
-    Button,
     Col,
     Form,
-    Row,
-    Spinner
+    Row
 } from "react-bootstrap";
 
 import {
     getYearlyReport
 } from "../../services/report.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function YearlyReportForm({
@@ -181,32 +182,16 @@ function YearlyReportForm({
                     "
                 >
 
-                    <Button
+                    <LoadingButton
                         type="submit"
                         className="w-100"
-                        disabled={
+                        loading={
                             loading
                         }
+                        loadingText="Generating..."
                     >
-
-                        {loading ? (
-
-                            <>
-                                <Spinner
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Generating...
-                            </>
-
-                        ) : (
-
-                            "Generate Report"
-
-                        )}
-
-                    </Button>
+                        Generate Report
+                    </LoadingButton>
 
                 </Col>
 

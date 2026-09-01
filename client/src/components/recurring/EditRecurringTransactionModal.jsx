@@ -7,8 +7,7 @@ import {
     Alert,
     Button,
     Form,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -18,6 +17,9 @@ import {
 import {
     updateRecurringTransaction
 } from "../../services/recurring.service";
+
+import LoadingButton
+    from "../common/LoadingButton";
 
 
 function EditRecurringTransactionModal({
@@ -713,33 +715,15 @@ function EditRecurringTransactionModal({
                     </Button>
 
 
-                    <Button
+                    <LoadingButton
                         type="submit"
-                        disabled={
-                            submitting ||
-                            loadingCategories
+                        loading={
+                            submitting
                         }
+                        loadingText="Updating..."
                     >
-
-                        {submitting ? (
-
-                            <>
-                                <Spinner
-                                    animation="border"
-                                    size="sm"
-                                    className="me-2"
-                                />
-
-                                Updating...
-                            </>
-
-                        ) : (
-
-                            "Update Recurring Transaction"
-
-                        )}
-
-                    </Button>
+                        Save Changes
+                    </LoadingButton>
 
                 </Modal.Footer>
 
