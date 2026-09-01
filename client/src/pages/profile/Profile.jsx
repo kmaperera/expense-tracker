@@ -19,6 +19,9 @@ import {
 import EditProfileModal
     from "../../components/profile/EditProfileModal";
 
+import ChangePasswordCard
+    from "../../components/profile/ChangePasswordCard";
+
 
 function Profile() {
 
@@ -230,6 +233,8 @@ function Profile() {
                 </Alert>
 
             ) : profile ? (
+
+                <>
 
                 <Row className="g-4">
 
@@ -462,6 +467,10 @@ function Profile() {
                     </Col>
 
                 </Row>
+
+                <ChangePasswordCard />
+
+            </>
 
             ) : (
 
