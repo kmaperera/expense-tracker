@@ -40,6 +40,9 @@ import LoadingState
 import ErrorState
     from "../../components/common/ErrorState";
 
+import EmptyState
+    from "../../components/common/EmptyState";
+
 function Transactions() {
 
     const [
@@ -832,28 +835,44 @@ function Transactions() {
             </Card>
 
 
-            <Card className="border-0 shadow-sm">
+            {transactions.length === 0 ? (
 
-                <Card.Body className="p-0">
+                <EmptyState
+                    icon="💳"
+                    title="No transactions found"
+                    message="Add your first income or expense transaction."
+                    actionText="Add Transaction"
+                    onAction={() =>
+                        setShowAddModal(true)
+                    }
+                />
 
-                    <TransactionTable
-                        transactions={
-                            transactions
-                        }
-                        onView={
-                            handleView
-                        }
-                        onEdit={
-                            handleEdit
-                        }
-                        onDelete={
-                            handleDelete
-                        }
-                    />
+            ) : (
 
-                </Card.Body>
+                <Card className="border-0 shadow-sm">
 
-            </Card>
+                    <Card.Body className="p-0">
+
+                        <TransactionTable
+                            transactions={
+                                transactions
+                            }
+                            onView={
+                                handleView
+                            }
+                            onEdit={
+                                handleEdit
+                            }
+                            onDelete={
+                                handleDelete
+                            }
+                        />
+
+                    </Card.Body>
+
+                </Card>
+
+            )}
 
 
             {pagination &&

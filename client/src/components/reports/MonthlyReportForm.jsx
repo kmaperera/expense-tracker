@@ -70,6 +70,20 @@ function MonthlyReportForm({
                     Number(month)
                 );
 
+            if (!report) {
+
+                setError(
+                    "No transaction data was found for the selected month."
+                );
+
+                onReportGenerated(
+                    null
+                );
+
+                return;
+
+            }
+
 
             onReportGenerated(
                 report

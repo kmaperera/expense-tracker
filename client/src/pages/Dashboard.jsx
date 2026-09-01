@@ -4,10 +4,8 @@ import {
 } from "react";
 
 import {
-    Alert,
     Col,
-    Row,
-    Spinner
+    Row
 } from "react-bootstrap";
 
 import StatCard
@@ -36,6 +34,12 @@ import IncomeExpenseChart
 import ExpenseCategoryChart
     from "../components/charts/ExpenseCategoryChart";
 
+import LoadingState
+    from "../components/common/LoadingState";
+
+import ErrorState
+    from "../components/common/ErrorState";
+
 
 function Dashboard() {
 
@@ -59,162 +63,200 @@ function Dashboard() {
         useState("");
 
     const [
+        errorVariant,
+        setErrorVariant
+    ] = useState("danger");
+
+    const [
         monthlyOverview,
         setMonthlyOverview
     ] = useState([]);
 
 
-    useEffect(() => {
+    const loadDashboard = async () => {
 
-        const loadDashboard = async () => {
+        setLoading(true);
+        setError("");
+        setErrorVariant("danger");
 
-            setLoading(true);
-            setError("");
+        try {
 
-            try {
+            const results =
+                await Promise.allSettled([
 
-                const results =
-                    await Promise.allSettled([
+                    getDashboardSummary(),
+                    getRecentTransactions(),
+                    getExpenseByCategory(),
+                    getMonthlyOverview()
 
-                        getDashboardSummary(),
-                        getRecentTransactions(),
-                        getExpenseByCategory(),
-                        getMonthlyOverview()
-
-                    ]);
-
-
-                const [
-                    summaryResult,
-                    recentResult,
-                    expenseResult,
-                    monthlyResult
-                ] = results;
+                ]);
 
 
-                if (
-                    summaryResult.status ===
-                    "fulfilled"
-                ) {
-
-                    setSummary(
-                        summaryResult.value
-                    );
-
-                } else {
-
-                    console.error(
-                        "Summary API failed:",
-                        summaryResult.reason
-                    );
-
-                }
+            const [
+                summaryResult,
+                recentResult,
+                expenseResult,
+                monthlyResult
+            ] = results;
 
 
-                if (
-                    recentResult.status ===
-                    "fulfilled"
-                ) {
+            if (
+                summaryResult.status ===
+                "fulfilled"
+            ) {
 
-                    setRecentTransactions(
-                        Array.isArray(
-                            recentResult.value
-                        )
-                            ? recentResult.value
-                            : []
-                    );
+                setSummary(
+                    summaryResult.value
+                );
 
-                } else {
+            } else {
 
-                    console.error(
-                        "Recent transactions API failed:",
-                        recentResult.reason
-                    );
-
-                }
-
-
-                if (
-                    expenseResult.status ===
-                    "fulfilled"
-                ) {
-
-                    setExpenseByCategory(
-                        Array.isArray(
-                            expenseResult.value
-                        )
-                            ? expenseResult.value
-                            : []
-                    );
-
-                } else {
-
-                    console.error(
-                        "Expense category API failed:",
-                        expenseResult.reason
-                    );
-
-                }
-
-                if (
-                    monthlyResult.status ===
-                    "fulfilled"
-                ) {
-
-                    setMonthlyOverview(
-                        Array.isArray(
-                            monthlyResult.value
-                        )
-                            ? monthlyResult.value
-                            : []
-                    );
-
-                } else {
-
-                    console.error(
-                        "Monthly overview API failed:",
-                        monthlyResult.reason
-                    );
-
-                }
-
-
-                const failedRequests =
-                    results.filter(
-                        (result) =>
-                            result.status ===
-                            "rejected"
-                    );
-
-
-                if (failedRequests.length > 0) {
-
-                    setError(
-                        "Some dashboard data could not be loaded."
-                    );
-
-                }
-
-
-            } catch (error) {
+                setSummary(null);
 
                 console.error(
-                    "Dashboard error:",
-                    error
+                    "Summary API failed:",
+                    summaryResult.reason
                 );
-
-                setError(
-                    "Failed to load dashboard data."
-                );
-
-            } finally {
-
-                setLoading(false);
 
             }
 
-        };
 
+            if (
+                recentResult.status ===
+                "fulfilled"
+            ) {
+
+                setRecentTransactions(
+                    Array.isArray(
+                        recentResult.value
+                    )
+                        ? recentResult.value
+                        : []
+                );
+
+            } else {
+
+                setRecentTransactions([]);
+
+                console.error(
+                    "Recent transactions API failed:",
+                    recentResult.reason
+                );
+
+            }
+
+
+            if (
+                expenseResult.status ===
+                "fulfilled"
+            ) {
+
+                setExpenseByCategory(
+                    Array.isArray(
+                        expenseResult.value
+                    )
+                        ? expenseResult.value
+                        : []
+                );
+
+            } else {
+
+                setExpenseByCategory([]);
+
+                console.error(
+                    "Expense category API failed:",
+                    expenseResult.reason
+                );
+
+            }
+
+
+            if (
+                monthlyResult.status ===
+                "fulfilled"
+            ) {
+
+                setMonthlyOverview(
+                    Array.isArray(
+                        monthlyResult.value
+                    )
+                        ? monthlyResult.value
+                        : []
+                );
+
+            } else {
+
+                setMonthlyOverview([]);
+
+                console.error(
+                    "Monthly overview API failed:",
+                    monthlyResult.reason
+                );
+
+            }
+
+
+            const failedRequests =
+                results.filter(
+                    (result) =>
+                        result.status ===
+                        "rejected"
+                );
+
+
+            if (
+                failedRequests.length ===
+                results.length
+            ) {
+
+                setErrorVariant(
+                    "danger"
+                );
+
+                setError(
+                    "Dashboard data could not be loaded."
+                );
+
+            } else if (
+                failedRequests.length > 0
+            ) {
+
+                setErrorVariant(
+                    "warning"
+                );
+
+                setError(
+                    "Some dashboard data could not be loaded."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Dashboard error:",
+                error
+            );
+
+
+            setErrorVariant(
+                "danger"
+            );
+
+            setError(
+                "Failed to load dashboard data."
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
+
+    useEffect(() => {
 
         loadDashboard();
 
@@ -224,18 +266,9 @@ function Dashboard() {
     if (loading) {
 
         return (
-            <div
-                className="
-                    d-flex
-                    justify-content-center
-                    align-items-center
-                    py-5
-                "
-            >
-
-                <Spinner animation="border" />
-
-            </div>
+            <LoadingState
+                message="Loading dashboard..."
+            />
         );
 
     }
@@ -269,9 +302,22 @@ function Dashboard() {
 
             {error && (
 
-                <Alert variant="danger">
-                    {error}
-                </Alert>
+                <ErrorState
+                    title={
+                        errorVariant === "warning"
+                            ? "Some dashboard data is unavailable"
+                            : "Unable to load dashboard"
+                    }
+                    message={
+                        error
+                    }
+                    onRetry={
+                        loadDashboard
+                    }
+                    variant={
+                        errorVariant
+                    }
+                />
 
             )}
 

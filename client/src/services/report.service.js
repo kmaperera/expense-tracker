@@ -17,6 +17,13 @@ export const getMonthlyReport = async (
             }
         );
 
+    if (
+        response.status === 204 ||
+        !response.data
+    ) {
+        return null;
+    }
+
     return response.data.data;
 };
 

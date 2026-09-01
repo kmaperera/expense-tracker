@@ -37,6 +37,9 @@ import LoadingState
 import ErrorState
     from "../../components/common/ErrorState";
 
+import EmptyState
+    from "../../components/common/EmptyState";
+
 function Goals() {
 
     const [
@@ -326,8 +329,14 @@ function Goals() {
 
             ) : goals.length === 0 ? (
 
-                <GoalList
-                    goals={[]}
+                <EmptyState
+                    icon="🎯"
+                    title="No financial goals yet"
+                    message="Create your first financial goal and start tracking your progress."
+                    actionText="Add Goal"
+                    onAction={() =>
+                        setShowAddModal(true)
+                    }
                 />
 
             ) : (

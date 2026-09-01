@@ -28,7 +28,6 @@ import ExportPDFButton
 import ReportPlaceholder
     from "../../components/reports/ReportPlaceholder";
 
-
 function Reports() {
 
     const [

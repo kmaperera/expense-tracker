@@ -30,6 +30,9 @@ import LoadingState
 import ErrorState
     from "../../components/common/ErrorState";
 
+import EmptyState
+    from "../../components/common/EmptyState";
+
 function Categories() {
 
     const [
@@ -245,9 +248,23 @@ function Categories() {
             )}
 
 
-            <Card className="border-0 shadow-sm">
+            {categories.length === 0 ? (
 
-                <Card.Body className="p-0">
+                <EmptyState
+                    icon="📂"
+                    title="No categories found"
+                    message="Create a category to organize your transactions."
+                    actionText="Add Category"
+                    onAction={() =>
+                        setShowAddModal(true)
+                    }
+                />
+
+            ) : (
+
+                <Card className="border-0 shadow-sm">
+
+                    <Card.Body className="p-0">
 
                         <CategoryTable
                             categories={
@@ -261,9 +278,11 @@ function Categories() {
                             }
                         />
 
-                </Card.Body>
+                    </Card.Body>
 
-            </Card>
+                </Card>
+
+            )}
 
             <AddCategoryModal
                 show={

@@ -144,6 +144,9 @@ function YearlyReportForm({
                                         event.target.value
                                     )
                             }
+                            disabled={
+                                loading
+                            }
                         >
 
                             {years.map(

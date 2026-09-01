@@ -41,6 +41,8 @@ import ErrorState
 import LoadingState
     from "../../components/common/LoadingState";
 
+import EmptyState from "../../components/common/EmptyState";
+
 
 function Budgets() {
 
@@ -446,28 +448,15 @@ function Budgets() {
 
             ) : budgets.length === 0 ? (
 
-                <Alert variant="info">
-
-                    <div className="fw-semibold mb-1">
-                        No budgets yet
-                    </div>
-
-                    <div className="small">
-                        Create a budget to start tracking
-                        your spending.
-                    </div>
-
-                    <Button
-                        size="sm"
-                        className="mt-3"
-                        onClick={() =>
-                            setShowAddModal(true)
-                        }
-                    >
-                        Add Budget
-                    </Button>
-
-                </Alert>
+                <EmptyState
+                    icon="💰"
+                    title="No budgets yet"
+                    message="Create your first budget to start tracking your spending."
+                    actionText="Add Budget"
+                    onAction={() =>
+                        setShowAddModal(true)
+                    }
+                />
 
             ) : (
 

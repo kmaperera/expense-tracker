@@ -36,6 +36,9 @@ import LoadingState
 import ErrorState
     from "../../components/common/ErrorState";
 
+import EmptyState
+    from "../../components/common/EmptyState";
+
 
 function RecurringTransactions() {
 
@@ -483,10 +486,14 @@ function RecurringTransactions() {
 
             ) : recurringTransactions.length === 0 ? (
 
-                <RecurringTransactionList
-                    recurringTransactions={[]}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
+                <EmptyState
+                    icon="🔁"
+                    title="No recurring transactions yet"
+                    message="Create your first recurring transaction to automate repeated income or expenses."
+                    actionText="Add Recurring Transaction"
+                    onAction={() =>
+                        setShowAddModal(true)
+                    }
                 />
 
             ) : (
