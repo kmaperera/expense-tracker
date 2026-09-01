@@ -5,8 +5,7 @@ import {
 
 import {
     Alert,
-    Button,
-    Spinner
+    Button
 } from "react-bootstrap";
 
 import {
@@ -35,6 +34,12 @@ import SpendingAlerts
 
 import BudgetSummaryCards
     from "../../components/budgets/BudgetSummaryCards";
+
+import ErrorState
+    from "../../components/common/ErrorState";
+
+import LoadingState
+    from "../../components/common/LoadingState";
 
 
 function Budgets() {
@@ -339,18 +344,9 @@ function Budgets() {
     if (loading) {
 
         return (
-            <div
-                className="
-                    d-flex
-                    justify-content-center
-                    align-items-center
-                    py-5
-                "
-            >
-
-                <Spinner animation="border" />
-
-            </div>
+            <LoadingState
+                message="Loading budgets..."
+            />
         );
 
     }
@@ -438,26 +434,15 @@ function Budgets() {
 
             {error ? (
 
-                <Alert variant="danger">
-
-                    <div className="fw-semibold mb-1">
-                        Unable to load budgets
-                    </div>
-
-                    <div className="small">
-                        {error}
-                    </div>
-
-                    <Button
-                        variant="outline-danger"
-                        size="sm"
-                        className="mt-3"
-                        onClick={loadBudgets}
-                    >
-                        Try Again
-                    </Button>
-
-                </Alert>
+                <ErrorState
+                    title="Unable to load budgets"
+                    message={
+                        error
+                    }
+                    onRetry={
+                        loadBudgets
+                    }
+                />
 
             ) : budgets.length === 0 ? (
 

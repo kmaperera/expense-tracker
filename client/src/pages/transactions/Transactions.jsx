@@ -8,8 +8,7 @@ import {
     Button,
     Card,
     Form,
-    Pagination,
-    Spinner
+    Pagination
 } from "react-bootstrap";
 
 import {
@@ -34,6 +33,12 @@ import TransactionDetailsModal
 import {
     getCategories
 } from "../../services/category.service";
+
+import LoadingState
+    from "../../components/common/LoadingState";
+
+import ErrorState
+    from "../../components/common/ErrorState";
 
 function Transactions() {
 
@@ -62,7 +67,7 @@ function Transactions() {
         setShowAddModal
     ] = useState(false);
 
-        const [
+    const [
         selectedTransaction,
         setSelectedTransaction
     ] = useState(null);
@@ -146,6 +151,156 @@ function Transactions() {
         currentPage,
         setCurrentPage
     ] = useState(1);
+
+    const handleTransactionCreated =
+        async () => {
+
+            await loadTransactions();
+
+        };
+
+    const handleView = (
+        transaction
+    ) => {
+
+        setTransactionToView(
+            transaction
+        );
+
+        setShowDetailsModal(
+            true
+        );
+
+    };
+
+    const handleEdit = (
+        transaction
+    ) => {
+
+        setSelectedTransaction(
+            transaction
+        );
+
+        setShowEditModal(
+            true
+        );
+
+    };
+
+    const handleTransactionUpdated =
+    async () => {
+
+        await loadTransactions();
+
+    };
+
+    const handleDelete = (
+        transaction
+    ) => {
+
+        setTransactionToDelete(
+            transaction
+        );
+
+        setShowDeleteModal(
+            true
+        );
+
+    };
+
+    const handleTransactionDeleted =
+        async () => {
+
+            await loadTransactions();
+
+        };
+
+    const handleSearchSubmit = (
+        event
+    ) => {
+
+        event.preventDefault();
+
+        setCurrentPage(1);
+
+        setAppliedSearch(
+            search.trim()
+        );
+
+    };
+
+    const getPageNumbers = () => {
+
+        if (!pagination) {
+            return [];
+        }
+
+        const totalPages =
+            pagination.totalPages;
+
+        const page =
+            pagination.currentPage;
+
+        const start =
+            Math.max(
+                1,
+                page - 2
+            );
+
+        const end =
+            Math.min(
+                totalPages,
+                page + 2
+            );
+
+        const pages = [];
+
+        for (
+            let i = start;
+            i <= end;
+            i++
+        ) {
+
+            pages.push(i);
+
+        }
+
+        return pages;
+    };
+
+    const handleResetFilters = () => {
+
+        setSearch("");
+        setAppliedSearch("");
+
+        setTypeFilter("");
+        setCategoryFilter("");
+
+        setFromDate("");
+        setToDate("");
+
+        setSortBy(
+            "transactionDate"
+        );
+
+        setSortOrder(
+            "desc"
+        );
+
+        setCurrentPage(1);
+
+        setFilterError("");
+    };
+
+    const hasActiveFilters =
+        search ||
+        appliedSearch ||
+        typeFilter ||
+        categoryFilter ||
+        fromDate ||
+        toDate ||
+        sortBy !== "transactionDate" ||
+        sortOrder !== "desc";
 
 
     const loadTransactions =
@@ -342,155 +497,15 @@ function Transactions() {
         currentPage
     ]);
 
-    const handleTransactionCreated =
-        async () => {
+    if (loading) {
 
-            await loadTransactions();
-
-        };
-
-    const handleView = (
-        transaction
-    ) => {
-
-        setTransactionToView(
-            transaction
+        return (
+            <LoadingState
+                message="Loading transactions..."
+            />
         );
 
-        setShowDetailsModal(
-            true
-        );
-
-    };
-
-    const handleEdit = (
-        transaction
-    ) => {
-
-        setSelectedTransaction(
-            transaction
-        );
-
-        setShowEditModal(
-            true
-        );
-
-    };
-
-    const handleTransactionUpdated =
-    async () => {
-
-        await loadTransactions();
-
-    };
-
-    const handleDelete = (
-        transaction
-    ) => {
-
-        setTransactionToDelete(
-            transaction
-        );
-
-        setShowDeleteModal(
-            true
-        );
-
-    };
-
-    const handleTransactionDeleted =
-        async () => {
-
-            await loadTransactions();
-
-        };
-
-    const handleSearchSubmit = (
-        event
-    ) => {
-
-        event.preventDefault();
-
-        setCurrentPage(1);
-
-        setAppliedSearch(
-            search.trim()
-        );
-
-    };
-
-    const getPageNumbers = () => {
-
-        if (!pagination) {
-            return [];
-        }
-
-        const totalPages =
-            pagination.totalPages;
-
-        const page =
-            pagination.currentPage;
-
-        const start =
-            Math.max(
-                1,
-                page - 2
-            );
-
-        const end =
-            Math.min(
-                totalPages,
-                page + 2
-            );
-
-        const pages = [];
-
-        for (
-            let i = start;
-            i <= end;
-            i++
-        ) {
-
-            pages.push(i);
-
-        }
-
-        return pages;
-    };
-
-    const handleResetFilters = () => {
-
-        setSearch("");
-        setAppliedSearch("");
-
-        setTypeFilter("");
-        setCategoryFilter("");
-
-        setFromDate("");
-        setToDate("");
-
-        setSortBy(
-            "transactionDate"
-        );
-
-        setSortOrder(
-            "desc"
-        );
-
-        setCurrentPage(1);
-
-        setFilterError("");
-    };
-
-    const hasActiveFilters =
-        search ||
-        appliedSearch ||
-        typeFilter ||
-        categoryFilter ||
-        fromDate ||
-        toDate ||
-        sortBy !== "transactionDate" ||
-        sortOrder !== "desc";
+    }
 
     return (
         <div>
@@ -531,9 +546,15 @@ function Transactions() {
 
             {error && (
 
-                <Alert variant="danger">
-                    {error}
-                </Alert>
+                <ErrorState
+                    title="Unable to load transactions"
+                    message={
+                        error
+                    }
+                    onRetry={
+                        loadTransactions
+                    }
+                />
 
             )}
 
@@ -815,32 +836,20 @@ function Transactions() {
 
                 <Card.Body className="p-0">
 
-                    {loading ? (
-
-                        <div className="text-center py-5">
-
-                            <Spinner animation="border" />
-
-                        </div>
-
-                    ) : (
-
-                        <TransactionTable
-                            transactions={
-                                transactions
-                            }
-                            onView={
-                                handleView
-                            }
-                            onEdit={
-                                handleEdit
-                            }
-                            onDelete={
-                                handleDelete
-                            }
-                        />
-
-                    )}
+                    <TransactionTable
+                        transactions={
+                            transactions
+                        }
+                        onView={
+                            handleView
+                        }
+                        onEdit={
+                            handleEdit
+                        }
+                        onDelete={
+                            handleDelete
+                        }
+                    />
 
                 </Card.Body>
 

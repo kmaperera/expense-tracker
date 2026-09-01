@@ -30,6 +30,12 @@ import DeleteRecurringTransactionModal
 import RecurringSummaryCards
     from "../../components/recurring/RecurringSummaryCards";
 
+import LoadingState
+    from "../../components/common/LoadingState";
+
+import ErrorState
+    from "../../components/common/ErrorState";
+
 
 function RecurringTransactions() {
 
@@ -121,12 +127,6 @@ function RecurringTransactions() {
 
     };
 
-    const handleRecurringUpdated = async () => {
-
-        await loadRecurringTransactions();
-
-    };
-
     const handleDelete = (
         recurring
     ) => {
@@ -141,11 +141,117 @@ function RecurringTransactions() {
 
     };
 
-    const handleRecurringDeleted = async () => {
+    const loadRecurringSummary = async () => {
+
+        setSummaryError("");
+
+
+        try {
+
+            const data =
+                await getRecurringSummary();
+
+
+            setRecurringSummary(
+                data || null
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load recurring transaction summary:",
+                error
+            );
+
+
+            setRecurringSummary(null);
+
+
+            setSummaryError(
+                error.response?.data?.message ||
+                "Recurring transaction summary could not be loaded."
+            );
+
+        }
+
+    };
+
+    const loadRecurringTransactions =
+        async () => {
+
+            setLoading(true);
+
+            setError("");
+
+            setSummaryError("");
+
+
+            try {
+
+                const data =
+                    await getRecurringTransactions();
+
+
+                const recurringList =
+                    Array.isArray(data)
+                        ? data
+                        : [];
+
+
+                setRecurringTransactions(
+                    recurringList
+                );
+
+
+                if (
+                    recurringList.length > 0
+                ) {
+
+                    await loadRecurringSummary();
+
+                } else {
+
+                    setRecurringSummary(null);
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Failed to load recurring transactions:",
+                    error
+                );
+
+
+                setRecurringTransactions([]);
+
+                setRecurringSummary(null);
+
+
+                setError(
+                    error.response?.data?.message ||
+                    "Failed to load recurring transactions."
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+    const handleRecurringCreated = async () => {
 
         await loadRecurringTransactions();
 
-    };  
+    };
+
+    const handleRecurringUpdated = async () => {
+
+        await loadRecurringTransactions();
+
+    };
 
     const handleGenerateDue = async () => {
 
@@ -221,120 +327,27 @@ function RecurringTransactions() {
 
     };
 
-
-    const loadRecurringTransactions =
-        async () => {
-
-            setLoading(true);
-
-            setError("");
-
-            setSummaryError("");
-
-
-            try {
-
-                const data =
-                    await getRecurringTransactions();
-
-
-                const recurringList =
-                    Array.isArray(data)
-                        ? data
-                        : [];
-
-
-                setRecurringTransactions(
-                    recurringList
-                );
-
-
-                if (
-                    recurringList.length > 0
-                ) {
-
-                    await loadRecurringSummary();
-
-                } else {
-
-                    setRecurringSummary(null);
-
-                }
-
-            } catch (error) {
-
-                console.error(
-                    "Failed to load recurring transactions:",
-                    error
-                );
-
-
-                setRecurringTransactions([]);
-
-                setRecurringSummary(null);
-
-
-                setError(
-                    error.response?.data?.message ||
-                    "Failed to load recurring transactions."
-                );
-
-            } finally {
-
-                setLoading(false);
-
-            }
-
-        };
-
-
-    const loadRecurringSummary = async () => {
-
-        setSummaryError("");
-
-
-        try {
-
-            const data =
-                await getRecurringSummary();
-
-
-            setRecurringSummary(
-                data || null
-            );
-
-        } catch (error) {
-
-            console.error(
-                "Failed to load recurring transaction summary:",
-                error
-            );
-
-
-            setRecurringSummary(null);
-
-
-            setSummaryError(
-                error.response?.data?.message ||
-                "Recurring transaction summary could not be loaded."
-            );
-
-        }
-
-    };
-
-    const handleRecurringCreated = async () => {
+    const handleRecurringDeleted = async () => {
 
         await loadRecurringTransactions();
 
     };
-
 
     useEffect(() => {
 
         loadRecurringTransactions();
 
     }, []);
+
+    if (loading) {
+
+        return (
+            <LoadingState
+                message="Loading recurring transactions..."
+            />
+        );
+
+    }
 
 
     return (
@@ -425,26 +438,18 @@ function RecurringTransactions() {
 
             )}
 
-            {!loading &&
-                !error &&
+            {!error &&
                 recurringTransactions.length > 0 && (
 
                     summaryError ? (
 
-                        <Alert
+                        <ErrorState
+                            title="Recurring summary unavailable"
+                            message={
+                                summaryError
+                            }
                             variant="warning"
-                            className="mb-4"
-                        >
-
-                            <div className="fw-semibold mb-1">
-                                Recurring summary unavailable
-                            </div>
-
-                            <div className="small">
-                                {summaryError}
-                            </div>
-
-                        </Alert>
+                        />
 
                     ) : recurringSummary ? (
 
@@ -464,43 +469,17 @@ function RecurringTransactions() {
             }
 
 
-            {loading ? (
+            {error ? (
 
-                <div
-                    className="
-                        d-flex
-                        justify-content-center
-                        align-items-center
-                        py-5
-                    "
-                >
-                    <Spinner animation="border" />
-                </div>
-
-            ) : error ? (
-
-                <Alert variant="danger">
-
-                    <div className="fw-semibold mb-1">
-                        Unable to load recurring transactions
-                    </div>
-
-                    <div className="small">
-                        {error}
-                    </div>
-
-                    <Button
-                        variant="outline-danger"
-                        size="sm"
-                        className="mt-3"
-                        onClick={
-                            loadRecurringTransactions
-                        }
-                    >
-                        Try Again
-                    </Button>
-
-                </Alert>
+                <ErrorState
+                    title="Unable to load recurring transactions"
+                    message={
+                        error
+                    }
+                    onRetry={
+                        loadRecurringTransactions
+                    }
+                />
 
             ) : recurringTransactions.length === 0 ? (
 
@@ -512,17 +491,17 @@ function RecurringTransactions() {
 
             ) : (
 
-                    <RecurringTransactionList
-                        recurringTransactions={
-                            recurringTransactions
-                        }
-                        onEdit={
-                            handleEdit
-                        }
-                        onDelete={
-                            handleDelete
-                        }
-                    />
+                <RecurringTransactionList
+                    recurringTransactions={
+                        recurringTransactions
+                    }
+                    onEdit={
+                        handleEdit
+                    }
+                    onDelete={
+                        handleDelete
+                    }
+                />
 
             )}
 

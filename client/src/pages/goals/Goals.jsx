@@ -5,8 +5,7 @@ import {
 
 import {
     Alert,
-    Button,
-    Spinner
+    Button
 } from "react-bootstrap";
 
 import {
@@ -31,6 +30,12 @@ import UpdateGoalProgressModal
 
 import GoalSummaryCards
     from "../../components/goals/GoalSummaryCards";
+
+import LoadingState
+    from "../../components/common/LoadingState";
+
+import ErrorState
+    from "../../components/common/ErrorState";
 
 function Goals() {
 
@@ -257,6 +262,17 @@ function Goals() {
     }, []);
 
 
+    if (loading) {
+
+        return (
+            <LoadingState
+                message="Loading financial goals..."
+            />
+        );
+
+    }
+
+
     return (
         <div>
 
@@ -296,43 +312,17 @@ function Goals() {
             </div>
 
 
-            {loading ? (
+            {error ? (
 
-                <div
-                    className="
-                        d-flex
-                        justify-content-center
-                        align-items-center
-                        py-5
-                    "
-                >
-
-                    <Spinner animation="border" />
-
-                </div>
-
-            ) : error ? (
-
-                <Alert variant="danger">
-
-                    <div className="fw-semibold mb-1">
-                        Unable to load financial goals
-                    </div>
-
-                    <div className="small">
-                        {error}
-                    </div>
-
-                    <Button
-                        variant="outline-danger"
-                        size="sm"
-                        className="mt-3"
-                        onClick={loadGoals}
-                    >
-                        Try Again
-                    </Button>
-
-                </Alert>
+                <ErrorState
+                    title="Unable to load financial goals"
+                    message={
+                        error
+                    }
+                    onRetry={
+                        loadGoals
+                    }
+                />
 
             ) : goals.length === 0 ? (
 

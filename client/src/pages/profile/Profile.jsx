@@ -32,6 +32,12 @@ import {
     useAuth
 } from "../../context/AuthContext";
 
+import LoadingState
+    from "../../components/common/LoadingState";
+
+import ErrorState
+    from "../../components/common/ErrorState";
+
 
 function Profile() {
 
@@ -179,18 +185,9 @@ function Profile() {
     if (loading) {
 
         return (
-            <div
-                className="
-                    d-flex
-                    justify-content-center
-                    align-items-center
-                    py-5
-                "
-            >
-
-                <Spinner animation="border" />
-
-            </div>
+            <LoadingState
+                message="Loading profile..."
+            />
         );
 
     }
@@ -242,30 +239,15 @@ function Profile() {
 
             {error ? (
 
-                <Alert variant="danger">
-
-                    <div className="fw-semibold mb-1">
-                        Unable to load profile
-                    </div>
-
-
-                    <div className="small">
-                        {error}
-                    </div>
-
-
-                    <Button
-                        variant="outline-danger"
-                        size="sm"
-                        className="mt-3"
-                        onClick={
-                            loadProfile
-                        }
-                    >
-                        Try Again
-                    </Button>
-
-                </Alert>
+                <ErrorState
+                    title="Unable to load profile"
+                    message={
+                        error
+                    }
+                    onRetry={
+                        loadProfile
+                    }
+                />
 
             ) : profile ? (
 

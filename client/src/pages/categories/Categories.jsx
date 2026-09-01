@@ -4,10 +4,8 @@ import {
 } from "react";
 
 import {
-    Alert,
     Button,
-    Card,
-    Spinner
+    Card
 } from "react-bootstrap";
 
 import {
@@ -25,6 +23,12 @@ import EditCategoryModal
 
 import DeleteCategoryModal
     from "../../components/categories/DeleteCategoryModal";
+
+import LoadingState
+    from "../../components/common/LoadingState";
+
+import ErrorState
+    from "../../components/common/ErrorState";
 
 function Categories() {
 
@@ -131,6 +135,16 @@ function Categories() {
 
     }, []);
 
+    if (loading) {
+
+        return (
+            <LoadingState
+                message="Loading categories..."
+            />
+        );
+
+    }
+
 
     const handleCategoryCreated =
         async () => {
@@ -222,9 +236,11 @@ function Categories() {
 
             {error && (
 
-                <Alert variant="danger">
-                    {error}
-                </Alert>
+                <ErrorState
+                    title="Unable to load categories"
+                    message={error}
+                    onRetry={loadCategories}
+                />
 
             )}
 
@@ -232,16 +248,6 @@ function Categories() {
             <Card className="border-0 shadow-sm">
 
                 <Card.Body className="p-0">
-
-                    {loading ? (
-
-                        <div className="text-center py-5">
-
-                            <Spinner animation="border" />
-
-                        </div>
-
-                    ) : (
 
                         <CategoryTable
                             categories={
@@ -254,8 +260,6 @@ function Categories() {
                                 handleDelete
                             }
                         />
-
-                    )}
 
                 </Card.Body>
 
