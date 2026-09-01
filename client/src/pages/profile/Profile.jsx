@@ -16,6 +16,9 @@ import {
     getProfile
 } from "../../services/auth.service";
 
+import EditProfileModal
+    from "../../components/profile/EditProfileModal";
+
 
 function Profile() {
 
@@ -35,6 +38,12 @@ function Profile() {
         error,
         setError
     ] = useState("");
+
+
+    const [
+        showEditModal,
+        setShowEditModal
+    ] = useState(false);
 
 
     const loadProfile = async () => {
@@ -74,6 +83,17 @@ function Profile() {
             setLoading(false);
 
         }
+
+    };
+
+
+    const handleProfileUpdated = async (
+        updatedProfile
+    ) => {
+
+        setProfile(
+            updatedProfile
+        );
 
     };
 
@@ -168,7 +188,14 @@ function Profile() {
                 </div>
 
 
-                <Button disabled>
+                <Button
+                    onClick={() =>
+                        setShowEditModal(true)
+                    }
+                    disabled={
+                        !profile
+                    }
+                >
                     Edit Profile
                 </Button>
 
@@ -443,6 +470,21 @@ function Profile() {
                 </Alert>
 
             )}
+
+            <EditProfileModal
+                show={
+                    showEditModal
+                }
+                profile={
+                    profile
+                }
+                onHide={() =>
+                    setShowEditModal(false)
+                }
+                onUpdated={
+                    handleProfileUpdated
+                }
+            />
 
         </div>
     );
