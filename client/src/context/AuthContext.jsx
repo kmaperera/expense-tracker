@@ -19,9 +19,34 @@ export function AuthProvider({
             const storedUser =
                 localStorage.getItem("user");
 
-            return storedUser
-                ? JSON.parse(storedUser)
-                : null;
+
+            if (!storedUser) {
+                return null;
+            }
+
+
+            try {
+
+                return JSON.parse(
+                    storedUser
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Failed to parse stored user:",
+                    error
+                );
+
+
+                localStorage.removeItem(
+                    "user"
+                );
+
+
+                return null;
+
+            }
 
         });
 

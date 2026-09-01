@@ -230,7 +230,8 @@ function Profile() {
                         setShowEditModal(true)
                     }
                     disabled={
-                        !profile
+                        !profile ||
+                        Boolean(error)
                     }
                 >
                     Edit Profile
@@ -522,8 +523,29 @@ function Profile() {
 
             ) : (
 
-                <Alert variant="info">
-                    Profile information is unavailable.
+                <Alert variant="warning">
+
+                    <div className="fw-semibold mb-1">
+                        Profile information unavailable
+                    </div>
+
+
+                    <div className="small">
+                        Your profile details could not be displayed.
+                    </div>
+
+
+                    <Button
+                        variant="outline-warning"
+                        size="sm"
+                        className="mt-3"
+                        onClick={
+                            loadProfile
+                        }
+                    >
+                        Reload Profile
+                    </Button>
+
                 </Alert>
 
             )}

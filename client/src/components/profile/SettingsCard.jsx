@@ -37,6 +37,12 @@ function SettingsCard({
     ] = useState("");
 
 
+    const [
+        settingsError,
+        setSettingsError
+    ] = useState("");
+
+
     useEffect(() => {
 
         try {
@@ -80,6 +86,11 @@ function SettingsCard({
                 error
             );
 
+
+            setSettingsError(
+                "Saved preferences could not be loaded."
+            );
+
         }
 
     }, [onSettingsChange]);
@@ -89,6 +100,9 @@ function SettingsCard({
         event
     ) => {
 
+        setSavedMessage("");
+        setSettingsError("");
+
         const updatedSettings = {
             ...settings,
 
@@ -96,29 +110,41 @@ function SettingsCard({
                 event.target.checked
         };
 
-
         setSettings(
             updatedSettings
         );
 
+        try {
 
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(
-                updatedSettings
-            )
-        );
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(
+                    updatedSettings
+                )
+            );
 
+            setSavedMessage(
+                "Preference saved."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to save profile settings:",
+                error
+            );
+
+            setSavedMessage("");
+
+            setSettingsError(
+                "Preference could not be saved."
+            );
+
+        }
 
         onSettingsChange?.(
             updatedSettings
         );
-
-
-        setSavedMessage(
-            "Preference saved."
-        );
-
     };
 
 
@@ -158,6 +184,21 @@ function SettingsCard({
                         }
                     >
                         {savedMessage}
+                    </Alert>
+
+                )}
+
+
+                {settingsError && (
+
+                    <Alert
+                        variant="warning"
+                        dismissible
+                        onClose={() =>
+                            setSettingsError("")
+                        }
+                    >
+                        {settingsError}
                     </Alert>
 
                 )}
