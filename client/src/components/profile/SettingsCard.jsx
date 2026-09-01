@@ -1,0 +1,211 @@
+import {
+    useEffect,
+    useState
+} from "react";
+
+import {
+    Alert,
+    Card,
+    Form
+} from "react-bootstrap";
+
+
+const STORAGE_KEY =
+    "expenseTrackerProfileSettings";
+
+
+const DEFAULT_SETTINGS = {
+    showAccountDetails: true
+};
+
+
+function SettingsCard({
+    onSettingsChange
+}) {
+
+    const [
+        settings,
+        setSettings
+    ] = useState(
+        DEFAULT_SETTINGS
+    );
+
+
+    const [
+        savedMessage,
+        setSavedMessage
+    ] = useState("");
+
+
+    useEffect(() => {
+
+        try {
+
+            const storedSettings =
+                localStorage.getItem(
+                    STORAGE_KEY
+                );
+
+
+            if (!storedSettings) {
+                return;
+            }
+
+
+            const parsedSettings =
+                JSON.parse(
+                    storedSettings
+                );
+
+
+            const loadedSettings = {
+                ...DEFAULT_SETTINGS,
+                ...parsedSettings
+            };
+
+
+            setSettings(
+                loadedSettings
+            );
+
+
+            onSettingsChange?.(
+                loadedSettings
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load profile settings:",
+                error
+            );
+
+        }
+
+    }, [onSettingsChange]);
+
+
+    const handleShowAccountDetailsChange = (
+        event
+    ) => {
+
+        const updatedSettings = {
+            ...settings,
+
+            showAccountDetails:
+                event.target.checked
+        };
+
+
+        setSettings(
+            updatedSettings
+        );
+
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(
+                updatedSettings
+            )
+        );
+
+
+        onSettingsChange?.(
+            updatedSettings
+        );
+
+
+        setSavedMessage(
+            "Preference saved."
+        );
+
+    };
+
+
+    return (
+        <Card
+            className="
+                border-0
+                shadow-sm
+                mt-4
+            "
+        >
+
+            <Card.Body>
+
+                <div className="mb-4">
+
+                    <h5 className="fw-semibold mb-1">
+                        Preferences
+                    </h5>
+
+
+                    <p className="text-muted small mb-0">
+                        Customize how your profile
+                        information is displayed.
+                    </p>
+
+                </div>
+
+
+                {savedMessage && (
+
+                    <Alert
+                        variant="success"
+                        dismissible
+                        onClose={() =>
+                            setSavedMessage("")
+                        }
+                    >
+                        {savedMessage}
+                    </Alert>
+
+                )}
+
+
+                <div
+                    className="
+                        d-flex
+                        justify-content-between
+                        align-items-center
+                        gap-3
+                    "
+                >
+
+                    <div>
+
+                        <div className="fw-semibold">
+                            Show Account Details
+                        </div>
+
+
+                        <small className="text-muted">
+                            Display your account ID,
+                            creation date and last
+                            updated date.
+                        </small>
+
+                    </div>
+
+
+                    <Form.Check
+                        type="switch"
+                        id="show-account-details"
+                        checked={
+                            settings.showAccountDetails
+                        }
+                        onChange={
+                            handleShowAccountDetailsChange
+                        }
+                    />
+
+                </div>
+
+            </Card.Body>
+
+        </Card>
+    );
+
+}
+
+export default SettingsCard;

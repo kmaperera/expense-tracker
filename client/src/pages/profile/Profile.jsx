@@ -22,6 +22,9 @@ import EditProfileModal
 import ChangePasswordCard
     from "../../components/profile/ChangePasswordCard";
 
+import SettingsCard
+    from "../../components/profile/SettingsCard";
+
 
 function Profile() {
 
@@ -47,6 +50,13 @@ function Profile() {
         showEditModal,
         setShowEditModal
     ] = useState(false);
+
+    const [
+        profileSettings,
+        setProfileSettings
+    ] = useState({
+        showAccountDetails: true
+    });
 
 
     const loadProfile = async () => {
@@ -386,6 +396,7 @@ function Profile() {
                                     </Col>
 
 
+                                {profileSettings.showAccountDetails && (
                                     <Col
                                         xs={12}
                                         md={6}
@@ -409,8 +420,10 @@ function Profile() {
                                         </div>
 
                                     </Col>
+                                )}
 
 
+                                {profileSettings.showAccountDetails && (
                                     <Col
                                         xs={12}
                                         md={6}
@@ -433,8 +446,10 @@ function Profile() {
                                         </div>
 
                                     </Col>
+                                )}
 
 
+                                {profileSettings.showAccountDetails && (
                                     <Col
                                         xs={12}
                                         md={6}
@@ -457,6 +472,7 @@ function Profile() {
                                         </div>
 
                                     </Col>
+                                )}
 
                                 </Row>
 
@@ -469,6 +485,12 @@ function Profile() {
                 </Row>
 
                 <ChangePasswordCard />
+
+                <SettingsCard
+                    onSettingsChange={
+                        setProfileSettings
+                    }
+                />
 
             </>
 
