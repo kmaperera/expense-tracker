@@ -1,8 +1,168 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+
 body {
     margin: 0;
+    overflow-x: hidden;
+}
+
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
     background-color: #f8f9fa;
 }
 
-.auth-card {
-    max-width: 450px;
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.app-content {
+    flex: 1;
+    width: 100%;
+    padding: 24px;
+    overflow-x: hidden;
+}
+
+
+.page-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+
+.app-content h2 {
+    font-size: 1.75rem;
+}
+
+
+.card {
+    border-radius: 12px;
+}
+
+
+.card-body {
+    min-width: 0;
+}
+
+
+img,
+svg,
+canvas {
+    max-width: 100%;
+}
+
+
+.row {
+    min-width: 0;
+}
+
+
+[class*="col-"] {
+    min-width: 0;
+}
+
+
+.form-control,
+.form-select {
+    max-width: 100%;
+}
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+
+.responsive-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+
+@media (max-width: 991.98px) {
+
+    .app-content {
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .app-content {
+        padding: 16px;
+    }
+
+
+    .app-content h2 {
+        font-size: 1.5rem;
+    }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+    .app-content {
+        padding: 12px;
+    }
+
+
+    .app-content h2 {
+        font-size: 1.35rem;
+    }
+
+
+    .page-header {
+        align-items: stretch;
+    }
+
+
+    .page-header > * {
+        width: 100%;
+    }
+
+
+    .page-header .btn {
+        width: 100%;
+    }
+
+
+    .responsive-actions {
+        width: 100%;
+    }
+
+
+    .responsive-actions > .btn {
+        flex: 1 1 100%;
+    }
+
 }

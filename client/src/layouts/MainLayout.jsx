@@ -9,42 +9,22 @@ import TopNavbar from "../components/TopNavbar";
 function MainLayout() {
 
     return (
-        <div
-            className="
-                d-flex
-                min-vh-100
-                bg-light
-            "
-        >
+        <div className="app-layout">
 
-            <div
-                style={{
-                    width: "240px",
-                    flexShrink: 0
-                }}
-            >
-                <Sidebar />
-            </div>
+            <Sidebar />
 
-
-            <div
-                className="
-                    flex-grow-1
-                    d-flex
-                    flex-column
-                "
-            >
+            <div className="app-main">
 
                 <TopNavbar />
 
+                <main className="app-content">
 
-                <main
-                    className="
-                        flex-grow-1
-                        p-4
-                    "
-                >
-                    <Outlet />
+                    <div className="page-container">
+
+                        <Outlet />
+
+                    </div>
+
                 </main>
 
             </div>
