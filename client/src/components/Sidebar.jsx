@@ -2,59 +2,29 @@ import {
     NavLink
 } from "react-router-dom";
 
+import {
+    Offcanvas
+} from "react-bootstrap";
 
-function Sidebar() {
 
-    const linkClass = ({
-        isActive
-    }) => {
-
-        return `
-            d-block
-            text-decoration-none
-            rounded
-            px-3
-            py-2
-            mb-1
-            ${
-                isActive
-                    ? "bg-primary text-white"
-                    : "text-dark"
-            }
-        `;
-
-    };
-
+function SidebarContent({
+    onNavigate
+}) {
 
     return (
-        <aside
-            className="
-                bg-white
-                border-end
-                min-vh-100
-                p-3
-            "
-        >
+        <div className="sidebar-content">
 
-            <div className="mb-4">
-
-                <h4
-                    className="
-                        fw-bold
-                        mb-0
-                    "
-                >
-                    Expense Tracker
-                </h4>
-
+            <div className="sidebar-brand">
+                Expense Tracker
             </div>
 
 
-            <nav>
+            <nav className="sidebar-nav">
 
                 <NavLink
                     to="/dashboard"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Dashboard
                 </NavLink>
@@ -62,7 +32,8 @@ function Sidebar() {
 
                 <NavLink
                     to="/transactions"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Transactions
                 </NavLink>
@@ -70,7 +41,8 @@ function Sidebar() {
 
                 <NavLink
                     to="/categories"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Categories
                 </NavLink>
@@ -78,7 +50,8 @@ function Sidebar() {
 
                 <NavLink
                     to="/reports"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Reports
                 </NavLink>
@@ -86,7 +59,8 @@ function Sidebar() {
 
                 <NavLink
                     to="/budgets"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Budgets
                 </NavLink>
@@ -94,7 +68,8 @@ function Sidebar() {
 
                 <NavLink
                     to="/goals"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Financial Goals
                 </NavLink>
@@ -102,23 +77,71 @@ function Sidebar() {
 
                 <NavLink
                     to="/recurring-transactions"
-                    className={linkClass}
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
                     Recurring Transactions
                 </NavLink>
 
+
                 <NavLink
                     to="/profile"
-                    className={
-                        linkClass
-                    }
+                    className="sidebar-link"
+                    onClick={onNavigate}
                 >
-                    Profile & Settings
+                    Profile
                 </NavLink>
 
             </nav>
 
-        </aside>
+        </div>
+    );
+
+}
+
+
+function Sidebar({
+    show,
+    onHide
+}) {
+
+    return (
+        <>
+
+            <aside className="app-sidebar d-none d-lg-block">
+
+                <SidebarContent />
+
+            </aside>
+
+
+            <Offcanvas
+                show={show}
+                onHide={onHide}
+                placement="start"
+                className="mobile-sidebar"
+            >
+
+                <Offcanvas.Header closeButton>
+
+                    <Offcanvas.Title>
+                        Expense Tracker
+                    </Offcanvas.Title>
+
+                </Offcanvas.Header>
+
+
+                <Offcanvas.Body>
+
+                    <SidebarContent
+                        onNavigate={onHide}
+                    />
+
+                </Offcanvas.Body>
+
+            </Offcanvas>
+
+        </>
     );
 
 }

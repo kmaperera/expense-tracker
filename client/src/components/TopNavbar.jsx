@@ -1,5 +1,6 @@
 import {
     Button,
+    Container,
     Navbar
 } from "react-bootstrap";
 
@@ -12,7 +13,9 @@ import {
 } from "../context/AuthContext";
 
 
-function TopNavbar() {
+function TopNavbar({
+        onMenuClick
+    }) {
 
     const navigate =
         useNavigate();
@@ -36,52 +39,81 @@ function TopNavbar() {
 
     return (
         <Navbar
-            className="
-                bg-white
-                border-bottom
-                px-4
-                py-3
-            "
+            bg="white"
+            className="top-navbar border-bottom"
         >
 
-            <div
-                className="
-                    w-100
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                "
-            >
+            <Container fluid>
 
-                <div>
+                <div className="d-flex align-items-center">
 
-                    <span className="text-muted">
-                        Welcome,
-                    </span>
-
-                    <strong className="ms-1">
-                        {
-                            user?.name ||
-                            "User"
+                    <Button
+                        variant="outline-secondary"
+                        className="
+                            d-lg-none
+                            me-2
+                            navbar-menu-button
+                        "
+                        onClick={
+                            onMenuClick
                         }
-                    </strong>
+                        aria-label="Open navigation menu"
+                    >
+                        ☰
+                    </Button>
+
+
+                    <Navbar.Brand
+                        className="
+                            mb-0
+                            fw-semibold
+                        "
+                    >
+                        Expense Tracker
+                    </Navbar.Brand>
 
                 </div>
 
-
-                <Button
-                    variant="outline-danger"
-                    size="sm"
-                    onClick={
-                        handleLogout
-                    }
+                <div
+                    className="
+                        w-100
+                        d-flex
+                        justify-content-between
+                        align-items-center
+                    "
                 >
-                    Logout
-                </Button>
 
-            </div>
+                    <div>
 
-        </Navbar>
+                        <span className="text-muted">
+                            Welcome,
+                        </span>
+
+                        <strong className="ms-1">
+                            {
+                                user?.name ||
+                                "User"
+                            }
+                        </strong>
+
+                    </div>
+
+
+                    <Button
+                        variant="outline-danger"
+                        size="sm"
+                        onClick={
+                            handleLogout
+                        }
+                    >
+                        Logout
+                    </Button>
+
+                </div>
+
+            </Container>
+
+    </Navbar>
     );
 
 }
