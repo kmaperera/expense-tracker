@@ -86,10 +86,8 @@ function ReportCategoryChart({
             className="
                 border-0
                 shadow-sm
+                report-chart-card
             "
-            style={{
-                minWidth: 0
-            }}
         >
 
             <Card.Body>
@@ -135,13 +133,13 @@ function ReportCategoryChart({
                 ) : (
 
                     <div
+                        className="report-category-chart-container"
                         style={{
-                            width: "100%",
-                            height:
-                                Math.max(
+                            "--report-category-chart-height":
+                                `${Math.max(
                                     320,
                                     chartData.length * 55
-                                )
+                                )}px`
                         }}
                     >
 
@@ -155,9 +153,9 @@ function ReportCategoryChart({
                             layout="vertical"
                             margin={{
                                 top: 10,
-                                right: 20,
-                                left: 20,
-                                bottom: 10
+                                right: 10,
+                                left: 5,
+                                bottom: 5
                             }}
                         >
 
@@ -180,10 +178,16 @@ function ReportCategoryChart({
                             <YAxis
                                 type="category"
                                 dataKey="categoryName"
-                                width={120}
+                                width={100}
                                 tick={{
                                     fontSize: 11
                                 }}
+                                tickFormatter={
+                                    (value) =>
+                                        String(value).length > 14
+                                            ? `${String(value).slice(0, 14)}…`
+                                            : value
+                                }
                             />
 
 

@@ -139,9 +139,8 @@ function MonthlyReportForm({
 
     return (
         <Form
-            onSubmit={
-                handleSubmit
-            }
+            onSubmit={handleSubmit}
+            className="report-form"
         >
 
             {error && (
@@ -158,6 +157,7 @@ function MonthlyReportForm({
             <Row className="g-3">
 
                 <Col
+                    xs={12}
                     md={4}
                 >
 
@@ -177,6 +177,7 @@ function MonthlyReportForm({
                                         event.target.value
                                     )
                             }
+                            disabled={loading}
                         >
 
                             <option value="1">
@@ -235,6 +236,7 @@ function MonthlyReportForm({
 
 
                 <Col
+                    xs={12}
                     md={4}
                 >
 
@@ -254,6 +256,7 @@ function MonthlyReportForm({
                                         event.target.value
                                     )
                             }
+                            disabled={loading}
                         >
 
                             {years.map(
@@ -281,6 +284,7 @@ function MonthlyReportForm({
 
 
                 <Col
+                    xs={12}
                     md={4}
                     className="
                         d-flex

@@ -111,9 +111,8 @@ function YearlyReportForm({
 
     return (
         <Form
-            onSubmit={
-                handleSubmit
-            }
+            onSubmit={handleSubmit}
+            className="report-form"
         >
 
             {error && (
@@ -127,7 +126,10 @@ function YearlyReportForm({
 
             <Row className="g-3">
 
-                <Col md={6}>
+                <Col
+                    xs={12}
+                    md={6}
+                >
 
                     <Form.Group>
 
@@ -175,6 +177,7 @@ function YearlyReportForm({
 
 
                 <Col
+                    xs={12}
                     md={6}
                     className="
                         d-flex

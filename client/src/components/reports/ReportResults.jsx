@@ -39,7 +39,7 @@ function ReportResults({
 
 
     return (
-        <div className="mt-4">
+        <div className="mt-4 report-results">
 
             <ReportSummaryCards
                 summary={
@@ -70,7 +70,7 @@ function ReportResults({
                             report.monthlyBreakdown
                         ) && (
 
-                            <div className="mt-4">
+                            <div className="mt-4 report-result-section">
 
                                 <YearlyTrendChart
                                     data={
@@ -82,7 +82,7 @@ function ReportResults({
 
                     )}
 
-                    <div className="mt-4">
+                    <div className="mt-4 report-result-section">
 
                         <ReportCategoryChart
                             data={
@@ -93,7 +93,7 @@ function ReportResults({
 
                     </div>
 
-                    <div className="mt-4">
+                    <div className="mt-4 report-result-section">
 
                         <CategoryBreakdown
                             categories={
@@ -109,7 +109,7 @@ function ReportResults({
                         report.transactions
                     ) && (
 
-                        <div className="mt-4">
+                        <div className="mt-4 report-result-section">
 
                             <ReportTransactions
                                 transactions={

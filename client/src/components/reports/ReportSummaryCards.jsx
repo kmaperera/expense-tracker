@@ -22,6 +22,7 @@ function ReportSummaryCards({
         <Row className="g-3">
 
             <Col
+                xs={12}
                 md={6}
                 xl={3}
             >
@@ -31,6 +32,7 @@ function ReportSummaryCards({
                         border-0
                         shadow-sm
                         h-100
+                        report-summary-card
                     "
                 >
 
@@ -52,6 +54,7 @@ function ReportSummaryCards({
                                 fw-bold
                                 text-success
                                 mb-0
+                                report-summary-value
                             "
                         >
                             {formatCurrency(
@@ -67,6 +70,7 @@ function ReportSummaryCards({
 
 
             <Col
+                xs={12}
                 md={6}
                 xl={3}
             >
@@ -76,6 +80,7 @@ function ReportSummaryCards({
                         border-0
                         shadow-sm
                         h-100
+                        report-summary-card
                     "
                 >
 
@@ -97,6 +102,7 @@ function ReportSummaryCards({
                                 fw-bold
                                 text-danger
                                 mb-0
+                                report-summary-value
                             "
                         >
                             {formatCurrency(
@@ -112,6 +118,7 @@ function ReportSummaryCards({
 
 
             <Col
+                xs={12}
                 md={6}
                 xl={3}
             >
@@ -121,6 +128,7 @@ function ReportSummaryCards({
                         border-0
                         shadow-sm
                         h-100
+                        report-summary-card
                     "
                 >
 
@@ -141,6 +149,7 @@ function ReportSummaryCards({
                             className={`
                                 fw-bold
                                 mb-0
+                                report-summary-value
                                 ${
                                     Number(
                                         summary.balance
@@ -163,6 +172,7 @@ function ReportSummaryCards({
 
 
             <Col
+                xs={12}
                 md={6}
                 xl={3}
             >
@@ -172,6 +182,7 @@ function ReportSummaryCards({
                         border-0
                         shadow-sm
                         h-100
+                        report-summary-card
                     "
                 >
 
@@ -192,6 +203,7 @@ function ReportSummaryCards({
                             className="
                                 fw-bold
                                 mb-0
+                                report-summary-value
                             "
                         >
                             {Number(

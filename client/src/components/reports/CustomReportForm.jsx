@@ -130,9 +130,8 @@ function CustomReportForm({
 
     return (
         <Form
-            onSubmit={
-                handleSubmit
-            }
+            onSubmit={handleSubmit}
+            className="report-form"
         >
 
             {error && (
@@ -148,7 +147,10 @@ function CustomReportForm({
 
             <Row className="g-3">
 
-                <Col md={4}>
+                <Col
+                    xs={12}
+                    md={4}
+                >
 
                     <Form.Group>
 
@@ -167,6 +169,7 @@ function CustomReportForm({
                                         event.target.value
                                     )
                             }
+                            disabled={loading}
                         />
 
                     </Form.Group>
@@ -174,7 +177,10 @@ function CustomReportForm({
                 </Col>
 
 
-                <Col md={4}>
+                <Col
+                    xs={12}
+                    md={4}
+                >
 
                     <Form.Group>
 
@@ -193,6 +199,7 @@ function CustomReportForm({
                                         event.target.value
                                     )
                             }
+                            disabled={loading}
                         />
 
                     </Form.Group>
@@ -201,6 +208,7 @@ function CustomReportForm({
 
 
                 <Col
+                    xs={12}
                     md={4}
                     className="
                         d-flex

@@ -116,10 +116,11 @@ function ExportCSVButton({
 
 
     return (
-        <div>
+        <div className="report-export-button">
 
             <LoadingButton
                 variant="outline-success"
+                className="report-export-control"
                 onClick={
                     handleExport
                 }

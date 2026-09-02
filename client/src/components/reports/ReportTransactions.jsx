@@ -22,6 +22,7 @@ function ReportTransactions({
             className="
                 border-0
                 shadow-sm
+                report-transactions-card
             "
         >
 
@@ -67,13 +68,19 @@ function ReportTransactions({
 
                 ) : (
 
-                    <div className="table-responsive">
+                    <div
+                        className="
+                            table-responsive
+                            report-transactions-table-wrapper
+                        "
+                    >
 
                         <Table
                             hover
                             className="
                                 align-middle
                                 mb-0
+                                report-transactions-table
                             "
                         >
 
@@ -89,11 +96,11 @@ function ReportTransactions({
                                         Title
                                     </th>
 
-                                    <th>
+                                    <th className="d-none d-md-table-cell">
                                         Category
                                     </th>
 
-                                    <th>
+                                    <th className="d-none d-sm-table-cell">
                                         Type
                                     </th>
 
@@ -122,16 +129,21 @@ function ReportTransactions({
                                                 }
                                             >
 
-                                                <td>
+                                                <td className="d-none d-md-table-cell">
                                                     {formatDate(
                                                         transaction.transactionDate
                                                     )}
                                                 </td>
 
 
-                                                <td>
+                                                <td className="report-transaction-title-column">
 
-                                                    <span className="fw-semibold">
+                                                    <span
+                                                        className="
+                                                            fw-semibold
+                                                            report-transaction-title
+                                                        "
+                                                    >
                                                         {
                                                             transaction.title
                                                         }
@@ -140,7 +152,7 @@ function ReportTransactions({
                                                 </td>
 
 
-                                                <td>
+                                                <td className="d-none d-md-table-cell">
                                                     {
                                                         transaction
                                                             .category
@@ -150,7 +162,7 @@ function ReportTransactions({
                                                 </td>
 
 
-                                                <td>
+                                                <td className="d-none d-md-table-cell">
 
                                                     <Badge
                                                         bg={
@@ -170,6 +182,7 @@ function ReportTransactions({
                                                     className={`
                                                         text-end
                                                         fw-semibold
+                                                        report-currency-column
                                                         ${
                                                             type ===
                                                             "Income"

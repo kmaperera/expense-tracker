@@ -125,20 +125,15 @@ function ExportPDFButton({
 
 
     return (
-        <div>
+        <div className="report-export-button">
 
             <LoadingButton
                 variant="outline-danger"
-                onClick={
-                    handleExport
-                }
-                loading={
-                    loading
-                }
+                className="report-export-control"
+                onClick={handleExport}
+                loading={loading}
                 loadingText="Exporting..."
-                disabled={
-                    disabled
-                }
+                disabled={disabled}
             >
                 Export PDF
             </LoadingButton>

@@ -19,6 +19,7 @@ function CategoryBreakdown({
                 border-0
                 shadow-sm
                 h-100
+                report-breakdown-card
             "
         >
 
@@ -64,13 +65,19 @@ function CategoryBreakdown({
 
                 ) : (
 
-                    <div className="table-responsive">
+                    <div
+                        className="
+                            table-responsive
+                            report-breakdown-table-wrapper
+                        "
+                    >
 
                         <Table
                             hover
                             className="
                                 align-middle
                                 mb-0
+                                report-breakdown-table
                             "
                         >
 
@@ -86,7 +93,7 @@ function CategoryBreakdown({
                                         Type
                                     </th>
 
-                                    <th>
+                                    <th className="d-none d-md-table-cell">
                                         Transactions
                                     </th>
 
@@ -110,9 +117,14 @@ function CategoryBreakdown({
                                             }
                                         >
 
-                                            <td>
+                                            <td className="report-category-name-column">
 
-                                                <span className="fw-semibold">
+                                                <span
+                                                    className="
+                                                        fw-semibold
+                                                        report-category-name
+                                                    "
+                                                >
                                                     {
                                                         category.categoryName
                                                     }
@@ -137,10 +149,8 @@ function CategoryBreakdown({
                                             </td>
 
 
-                                            <td>
-                                                {
-                                                    category.transactionCount
-                                                }
+                                            <td className="d-none d-md-table-cell">
+                                                {category.transactionCount}
                                             </td>
 
 
@@ -148,6 +158,7 @@ function CategoryBreakdown({
                                                 className={`
                                                     text-end
                                                     fw-semibold
+                                                    report-currency-column
                                                     ${
                                                         category.type ===
                                                         "Income"

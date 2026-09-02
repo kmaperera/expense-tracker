@@ -707,3 +707,242 @@ canvas {
     }
 
 }
+
+/* =========================
+   Reports
+========================= */
+
+.report-type-card,
+.report-content-card,
+.report-results,
+.report-result-section,
+.report-chart-card,
+.report-summary-card,
+.report-breakdown-card,
+.report-transactions-card {
+    min-width: 0;
+}
+
+
+.report-type-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+
+.report-export-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+
+.report-export-button {
+    min-width: 0;
+}
+
+
+.report-form {
+    min-width: 0;
+}
+
+
+.report-form .form-control,
+.report-form .form-select {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Summary */
+
+.report-summary-value {
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+
+
+/* Category breakdown */
+
+.report-breakdown-table-wrapper {
+    width: 100%;
+}
+
+
+.report-breakdown-table {
+    min-width: 480px;
+}
+
+
+.report-category-name-column {
+    min-width: 140px;
+    max-width: 280px;
+}
+
+
+.report-category-name {
+    overflow-wrap: anywhere;
+}
+
+
+.report-currency-column {
+    white-space: nowrap;
+}
+
+
+/* Transactions */
+
+.report-transactions-table-wrapper {
+    width: 100%;
+}
+
+
+.report-transactions-table {
+    min-width: 620px;
+}
+
+
+.report-transaction-date {
+    white-space: nowrap;
+}
+
+
+.report-transaction-title-column {
+    min-width: 140px;
+    max-width: 280px;
+}
+
+
+.report-transaction-title {
+    overflow-wrap: anywhere;
+}
+
+
+/* Charts */
+
+.report-yearly-chart-container {
+    width: 100%;
+    height: 380px;
+    min-width: 0;
+}
+
+
+.report-category-chart-container {
+    width: 100%;
+    height: var(
+        --report-category-chart-height,
+        320px
+    );
+    min-width: 0;
+}
+
+
+/* Tablet */
+
+@media (max-width: 991.98px) {
+
+    .report-yearly-chart-container {
+        height: 350px;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .report-type-selector .btn {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+
+
+    .report-yearly-chart-container {
+        height: 320px;
+    }
+
+
+    .report-transactions-table {
+        min-width: 500px;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+
+    .report-type-card .card-body,
+    .report-content-card .card-body,
+    .report-summary-card .card-body,
+    .report-breakdown-card .card-body,
+    .report-transactions-card .card-body,
+    .report-chart-card .card-body {
+        padding: 1rem;
+    }
+
+
+    .report-type-selector {
+        flex-direction: column;
+    }
+
+
+    .report-type-selector .btn {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+
+    .report-export-actions {
+        width: 100%;
+    }
+
+
+    .report-export-button {
+        width: 100%;
+    }
+
+
+    .report-export-control {
+        width: 100%;
+    }
+
+
+    .report-summary-value {
+        font-size: 1.2rem;
+    }
+
+
+    .report-yearly-chart-container {
+        height: 290px;
+    }
+
+
+    .report-breakdown-table {
+        min-width: 400px;
+        font-size: 0.875rem;
+    }
+
+
+    .report-transactions-table {
+        min-width: 420px;
+        font-size: 0.875rem;
+    }
+
+
+    .report-breakdown-table th,
+    .report-breakdown-table td,
+    .report-transactions-table th,
+    .report-transactions-table td {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+
+
+    .report-transaction-title-column {
+        min-width: 110px;
+        max-width: 180px;
+    }
+
+}

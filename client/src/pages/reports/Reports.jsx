@@ -160,16 +160,7 @@ function Reports() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                    flex-wrap
-                    gap-3
-                    mb-4
-                "
-            >
+            <div className="page-header">
 
                 <div>
 
@@ -185,31 +176,16 @@ function Reports() {
                 </div>
 
 
-                <div
-                    className="
-                        d-flex
-                        gap-2
-                        flex-wrap
-                    "
-                >
+                <div className="report-export-actions">
 
                     <ExportCSVButton
-                        params={
-                            exportParams
-                        }
-                        disabled={
-                            !report
-                        }
+                        params={exportParams}
+                        disabled={!report}
                     />
 
-
                     <ExportPDFButton
-                        params={
-                            exportParams
-                        }
-                        disabled={
-                            !report
-                        }
+                        params={exportParams}
+                        disabled={!report}
                     />
 
                 </div>
@@ -222,18 +198,13 @@ function Reports() {
                     border-0
                     shadow-sm
                     mb-4
+                    report-type-card
                 "
             >
 
                 <Card.Body>
 
-                    <div
-                        className="
-                            d-flex
-                            gap-2
-                            flex-wrap
-                        "
-                    >
+                    <div className="report-type-selector">
 
                         <Button
                             variant={
@@ -302,6 +273,7 @@ function Reports() {
                 className="
                     border-0
                     shadow-sm
+                    report-content-card
                 "
             >
 

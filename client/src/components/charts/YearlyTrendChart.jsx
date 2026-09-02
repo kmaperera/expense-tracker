@@ -70,10 +70,8 @@ function YearlyTrendChart({
             className="
                 border-0
                 shadow-sm
+                report-chart-card
             "
-            style={{
-                minWidth: 0
-            }}
         >
 
             <Card.Body>
@@ -118,13 +116,7 @@ function YearlyTrendChart({
 
                 ) : (
 
-                    <div
-                        style={{
-                            width: "100%",
-                            minHeight: 320,
-                            height: "clamp(320px, 45vw, 400px)"
-                        }}
-                    >
+                    <div className="report-yearly-chart-container">
 
                     <ResponsiveContainer
                         width="100%"
@@ -137,9 +129,9 @@ function YearlyTrendChart({
                             }
                             margin={{
                                 top: 10,
-                                right: 20,
-                                left: 10,
-                                bottom: 10
+                                right: 10,
+                                left: 0,
+                                bottom: 5
                             }}
                         >
 
@@ -158,8 +150,9 @@ function YearlyTrendChart({
 
 
                             <YAxis
+                                width={55}
                                 tick={{
-                                    fontSize: 12
+                                    fontSize: 11
                                 }}
                                 tickFormatter={
                                     formatAxisValue
@@ -180,7 +173,11 @@ function YearlyTrendChart({
                             />
 
 
-                            <Legend />
+                            <Legend
+                                wrapperStyle={{
+                                    fontSize: "12px"
+                                }}
+                            />
 
 
                             <Line
