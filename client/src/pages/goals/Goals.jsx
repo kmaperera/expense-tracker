@@ -40,6 +40,10 @@ import ErrorState
 import EmptyState
     from "../../components/common/EmptyState";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 function Goals() {
 
     const [
@@ -229,8 +233,10 @@ function Goals() {
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to load financial goals."
+                getApiErrorMessage(
+                    error,
+                    "Failed to load financial goals."
+                )
             );
 
         } finally {
@@ -276,8 +282,10 @@ function Goals() {
 
 
             setSummaryError(
-                error.response?.data?.message ||
-                "Goal summary could not be loaded."
+                getApiErrorMessage(
+                    error,
+                    "Financial goal summary could not be loaded."
+                )
             );
 
         }

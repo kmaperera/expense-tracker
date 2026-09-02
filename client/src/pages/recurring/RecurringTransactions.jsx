@@ -41,6 +41,10 @@ import EmptyState
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function RecurringTransactions() {
 
@@ -179,8 +183,10 @@ function RecurringTransactions() {
 
 
             setSummaryError(
-                error.response?.data?.message ||
-                "Recurring transaction summary could not be loaded."
+                getApiErrorMessage(
+                    error,
+                    "Recurring transaction summary could not be loaded."
+                )
             );
 
         }
@@ -253,8 +259,10 @@ function RecurringTransactions() {
 
 
                 setError(
-                    error.response?.data?.message ||
-                    "Failed to load recurring transactions."
+                    getApiErrorMessage(
+                        error,
+                        "Failed to load recurring transactions."
+                    )
                 );
 
             } finally {
@@ -353,8 +361,10 @@ function RecurringTransactions() {
 
 
             setGenerateError(
-                error.response?.data?.message ||
-                "Failed to generate due transactions."
+                getApiErrorMessage(
+                    error,
+                    "Failed to generate due transactions."
+                )
             );
 
         } finally {

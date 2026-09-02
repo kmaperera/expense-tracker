@@ -13,6 +13,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function ExportCSVButton({
     params = {},
@@ -96,8 +100,10 @@ function ExportCSVButton({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to export CSV. Please try again."
+                getApiErrorMessage(
+                    error,
+                    "Failed to export CSV."
+                )
             );
 
         } finally {

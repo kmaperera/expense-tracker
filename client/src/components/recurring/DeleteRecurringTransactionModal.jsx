@@ -19,6 +19,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function DeleteRecurringTransactionModal({
     show,
@@ -89,8 +93,10 @@ function DeleteRecurringTransactionModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to delete recurring transaction."
+                getApiErrorMessage(
+                    error,
+                    "Failed to delete recurring transaction."
+                )
             );
 
         } finally {

@@ -16,6 +16,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function DeleteTransactionModal({
     show,
@@ -86,8 +90,10 @@ function DeleteTransactionModal({
             );
 
             setError(
-                error.response?.data?.message ||
-                "Failed to delete transaction."
+                getApiErrorMessage(
+                    error,
+                    "Failed to delete transaction."
+                )
             );
 
         } finally {

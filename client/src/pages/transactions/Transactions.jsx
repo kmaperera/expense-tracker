@@ -43,6 +43,10 @@ import ErrorState
 import EmptyState
     from "../../components/common/EmptyState";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 function Transactions() {
 
     const [
@@ -422,8 +426,10 @@ function Transactions() {
                 );
 
                 setError(
-                    error.response?.data?.message ||
-                    "Failed to load transactions."
+                    getApiErrorMessage(
+                        error,
+                        "Failed to load transactions."
+                    )
                 );
 
             } finally {

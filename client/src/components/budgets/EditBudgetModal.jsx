@@ -22,6 +22,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function EditBudgetModal({
     show,
@@ -309,8 +313,10 @@ function EditBudgetModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to update budget."
+                getApiErrorMessage(
+                    error,
+                    "Failed to update budget."
+                )
             );
 
         } finally {

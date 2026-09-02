@@ -37,6 +37,10 @@ import LoadingState
 import ErrorState
     from "../../components/common/ErrorState";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function Profile() {
 
@@ -104,8 +108,10 @@ function Profile() {
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to load profile."
+                getApiErrorMessage(
+                    error,
+                    "Failed to load profile."
+                )
             );
 
         } finally {

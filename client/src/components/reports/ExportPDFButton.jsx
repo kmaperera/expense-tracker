@@ -13,6 +13,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function ExportPDFButton({
     params = {},
@@ -105,8 +109,10 @@ function ExportPDFButton({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to export PDF. Please try again."
+                getApiErrorMessage(
+                    error,
+                    "Failed to export PDF."
+                )
             );
 
         } finally {

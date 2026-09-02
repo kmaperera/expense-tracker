@@ -43,6 +43,10 @@ import LoadingState
 
 import EmptyState from "../../components/common/EmptyState";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function Budgets() {
 
@@ -237,8 +241,10 @@ function Budgets() {
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to load budgets."
+                getApiErrorMessage(
+                    error,
+                    "Failed to load budgets."
+                )
             );
 
         } finally {

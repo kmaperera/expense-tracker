@@ -21,6 +21,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function AddRecurringTransactionModal({
     show,
@@ -331,8 +335,10 @@ function AddRecurringTransactionModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to create recurring transaction."
+                getApiErrorMessage(
+                    error,
+                    "Failed to create recurring transaction."
+                )
             );
 
         } finally {

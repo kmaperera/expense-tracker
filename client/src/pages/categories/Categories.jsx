@@ -33,6 +33,10 @@ import ErrorState
 import EmptyState
     from "../../components/common/EmptyState";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 function Categories() {
 
     const [
@@ -137,8 +141,10 @@ function Categories() {
                 );
 
                 setError(
-                    error.response?.data?.message ||
-                    "Failed to load categories."
+                    getApiErrorMessage(
+                        error,
+                        "Failed to load categories."
+                    )
                 );
 
             } finally {

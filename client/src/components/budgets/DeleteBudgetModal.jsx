@@ -20,6 +20,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function DeleteBudgetModal({
     show,
@@ -94,8 +98,10 @@ function DeleteBudgetModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to delete budget."
+                getApiErrorMessage(
+                    error,
+                    "Failed to delete budget."
+                )
             );
 
         } finally {

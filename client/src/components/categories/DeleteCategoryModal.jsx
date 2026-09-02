@@ -16,6 +16,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function DeleteCategoryModal({
     show,
@@ -86,14 +90,11 @@ function DeleteCategoryModal({
             );
 
 
-            const errorMessage =
-                error.response?.data?.message ||
-                error.response?.data?.error ||
-                error.response?.data?.details ||
-                "Failed to delete category.";
-
             setError(
-                errorMessage
+                getApiErrorMessage(
+                    error,
+                    "Failed to delete category."
+                )
             );
 
         } finally {

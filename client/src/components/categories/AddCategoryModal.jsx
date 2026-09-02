@@ -17,6 +17,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function AddCategoryModal({
     show,
@@ -189,8 +193,10 @@ function AddCategoryModal({
             );
 
             setError(
-                error.response?.data?.message ||
-                "Failed to create category."
+                getApiErrorMessage(
+                    error,
+                    "Failed to add category."
+                )
             );
 
         } finally {

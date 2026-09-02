@@ -40,6 +40,10 @@ import LoadingState
 import ErrorState
     from "../components/common/ErrorState";
 
+import {
+    getApiErrorMessage
+} from "../utils/getApiErrorMessage";
+
 
 function Dashboard() {
 
@@ -244,7 +248,10 @@ function Dashboard() {
             );
 
             setError(
-                "Failed to load dashboard data."
+                getApiErrorMessage(
+                    error,
+                    "Failed to load dashboard data."
+                )
             );
 
         } finally {

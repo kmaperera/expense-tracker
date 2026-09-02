@@ -20,6 +20,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function DeleteGoalModal({
     show,
@@ -89,8 +93,10 @@ function DeleteGoalModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to delete financial goal."
+                getApiErrorMessage(
+                    error,
+                    "Failed to delete financial goal."
+                )
             );
 
         } finally {

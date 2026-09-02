@@ -16,6 +16,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function CustomReportForm({
     onReportGenerated
@@ -103,14 +107,11 @@ function CustomReportForm({
             );
 
 
-            const errorMessage =
-                error.response?.data?.message ||
-                error.response?.data?.error ||
-                "Failed to generate custom date range report. Please try again.";
-
-
             setError(
-                errorMessage
+                getApiErrorMessage(
+                    error,
+                    "Failed to generate custom date range report. Please try again."
+                )
             );
 
 

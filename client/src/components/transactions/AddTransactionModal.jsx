@@ -21,6 +21,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function AddTransactionModal({
     show,
@@ -96,8 +100,10 @@ function AddTransactionModal({
                     );
 
                     setError(
-                        error.response?.data?.message ||
-                        "Failed to load categories."
+                        getApiErrorMessage(
+                            error,
+                            "Failed to add transaction."
+                        )
                     );
 
                 } finally {

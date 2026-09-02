@@ -14,6 +14,13 @@ import {
     updateProfile
 } from "../../services/auth.service";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
+import LoadingButton
+    from "../common/LoadingButton";
+
 
 function EditProfileModal({
     show,
@@ -184,8 +191,10 @@ function EditProfileModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to update profile."
+                getApiErrorMessage(
+                    error,
+                    "Failed to update profile."
+                )
             );
 
         } finally {

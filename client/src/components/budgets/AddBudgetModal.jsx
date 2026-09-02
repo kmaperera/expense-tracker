@@ -22,6 +22,11 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
+
 function AddBudgetModal({
     show,
     onHide,
@@ -271,8 +276,10 @@ function AddBudgetModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to create budget."
+                getApiErrorMessage(
+                    error,
+                    "Failed to create budget."
+                )
             );
 
         } finally {

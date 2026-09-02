@@ -22,6 +22,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function Register() {
 
@@ -125,12 +129,12 @@ function Register() {
 
         } catch (error) {
 
-            const message =
-                error.response?.data?.message ||
-                error.message ||
-                "Registration failed.";
-
-            setError(message);
+            setError(
+                    getApiErrorMessage(
+                        error,
+                        "Registration failed. Please try again."
+                    )
+                );
 
         } finally {
 

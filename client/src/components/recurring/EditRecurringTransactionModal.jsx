@@ -21,6 +21,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function EditRecurringTransactionModal({
     show,
@@ -359,8 +363,10 @@ function EditRecurringTransactionModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to update recurring transaction."
+                getApiErrorMessage(
+                    error,
+                    "Failed to update recurring transaction."
+                )
             );
 
         } finally {

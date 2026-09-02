@@ -17,6 +17,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function ChangePasswordCard() {
 
@@ -195,8 +199,10 @@ function ChangePasswordCard() {
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to change password."
+                getApiErrorMessage(
+                    error,
+                    "Failed to change password."
+                )
             );
 
         } finally {

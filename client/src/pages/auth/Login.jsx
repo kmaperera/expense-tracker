@@ -26,6 +26,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function Login() {
 
@@ -113,12 +117,12 @@ function Login() {
 
         } catch (error) {
 
-            const message =
-                error.response?.data?.message ||
-                error.message ||
-                "Login failed.";
-
-            setError(message);
+            setError(
+                getApiErrorMessage(
+                    error,
+                    "Login failed. Please try again."
+                )
+            );
 
         } finally {
 

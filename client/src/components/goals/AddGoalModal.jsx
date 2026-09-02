@@ -17,6 +17,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function AddGoalModal({
     show,
@@ -226,8 +230,10 @@ function AddGoalModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to create financial goal."
+                getApiErrorMessage(
+                    error,
+                    "Failed to create financial goal."
+                )
             );
 
         } finally {

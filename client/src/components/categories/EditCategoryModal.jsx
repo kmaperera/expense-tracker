@@ -18,6 +18,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function EditCategoryModal({
     show,
@@ -183,13 +187,12 @@ function EditCategoryModal({
                 error
             );
 
-            const errorMessage =
-                error.response?.data?.message ||
-                error.response?.data?.error ||
-                error.response?.data?.details ||
-                "Failed to update category.";
-
-            setError(errorMessage);
+            setError(
+                getApiErrorMessage(
+                    error,
+                    "Failed to update category."
+                )
+            );
 
         } finally {
 

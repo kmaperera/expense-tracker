@@ -21,6 +21,10 @@ import {
 import LoadingButton
     from "../common/LoadingButton";
 
+import {
+    getApiErrorMessage
+} from "../../utils/getApiErrorMessage";
+
 
 function UpdateGoalProgressModal({
     show,
@@ -161,8 +165,10 @@ function UpdateGoalProgressModal({
 
 
             setError(
-                error.response?.data?.message ||
-                "Failed to update goal progress."
+                getApiErrorMessage(
+                    error,
+                    "Failed to update goal progress."
+                )
             );
 
         } finally {
