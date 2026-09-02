@@ -20,7 +20,7 @@ import {
 } from "../../services/auth.service";
 
 import LoadingButton
-    from "../common/LoadingButton";
+    from "../../components/common/LoadingButton";
 
 import {
     getApiErrorMessage

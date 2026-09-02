@@ -443,7 +443,7 @@ function AddTransactionModal({
                     <LoadingButton
                         type="submit"
                         loading={
-                            submitting
+                            loading
                         }
                         loadingText="Adding..."
                     >

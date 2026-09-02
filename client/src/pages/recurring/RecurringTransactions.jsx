@@ -39,7 +39,7 @@ import EmptyState
     from "../../components/common/EmptyState";
 
 import LoadingButton
-    from "../common/LoadingButton";
+    from "../../components/common/LoadingButton";
 
 import {
     getApiErrorMessage

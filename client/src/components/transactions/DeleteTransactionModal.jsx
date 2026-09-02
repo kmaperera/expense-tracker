@@ -204,7 +204,7 @@ function DeleteTransactionModal({
                         handleDelete
                     }
                     loading={
-                        deleting
+                        loading
                     }
                     loadingText="Deleting..."
                 >

@@ -185,6 +185,7 @@ function DeleteCategoryModal({
                 <LoadingButton
                     type="button"
                     variant="danger"
+                    onClick={handleDelete}
                     loading={loading}
                     loadingText="Deleting..."
                 >

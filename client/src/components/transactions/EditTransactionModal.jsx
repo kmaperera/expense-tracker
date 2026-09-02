@@ -455,7 +455,7 @@ function EditTransactionModal({
                     <LoadingButton
                         type="submit"
                         loading={
-                            submitting
+                            loading
                         }
                         loadingText="Updating..."
                     >

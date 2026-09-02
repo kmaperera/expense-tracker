@@ -231,7 +231,7 @@ function DeleteGoalModal({
                 <LoadingButton
                     type="submit"
                     loading={
-                        submitting
+                        deleting
                     }
                     loadingText="Updating..."
                 >

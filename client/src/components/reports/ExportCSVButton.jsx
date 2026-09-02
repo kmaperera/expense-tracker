@@ -124,7 +124,7 @@ function ExportCSVButton({
                     handleExport
                 }
                 loading={
-                    exporting
+                    loading
                 }
                 loadingText="Exporting..."
                 disabled={

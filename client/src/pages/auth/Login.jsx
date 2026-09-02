@@ -24,7 +24,7 @@ import {
 } from "../../context/AuthContext";
 
 import LoadingButton
-    from "../common/LoadingButton";
+    from "../../components/common/LoadingButton";
 
 import {
     getApiErrorMessage

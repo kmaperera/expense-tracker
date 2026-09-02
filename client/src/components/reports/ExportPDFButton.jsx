@@ -133,7 +133,7 @@ function ExportPDFButton({
                     handleExport
                 }
                 loading={
-                    exporting
+                    loading
                 }
                 loadingText="Exporting..."
                 disabled={

@@ -157,7 +157,10 @@ function EditCategoryModal({
             const categoryData = {
 
                 name:
-                    categoryName
+                    categoryName,
+
+                type:
+                    formData.type
             };
 
 
