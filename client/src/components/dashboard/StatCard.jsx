@@ -9,7 +9,12 @@ function StatCard({
 
     return (
         <Card
-            className="border-0 shadow-sm h-100"
+            className="
+                border-0
+                shadow-sm
+                h-100
+                dashboard-stat-card
+            "
         >
 
             <Card.Body>
@@ -28,6 +33,7 @@ function StatCard({
                     className="
                         fw-bold
                         mb-1
+                        dashboard-stat-value
                     "
                 >
                     {value}

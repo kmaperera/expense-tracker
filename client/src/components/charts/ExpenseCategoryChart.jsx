@@ -107,13 +107,7 @@ function ExpenseCategoryChart({
 
                     ) : (
 
-                        <div
-                            style={{
-                                width: "100%",
-                                minHeight: 320,
-                                height: "clamp(320px, 45vw, 400px)"
-                            }}
-                        >
+                        <div className="dashboard-category-chart-container">
 
                             <ResponsiveContainer
                                 width="100%"
@@ -129,9 +123,9 @@ function ExpenseCategoryChart({
                                 dataKey="value"
                                 nameKey="name"
                                 cx="50%"
-                                cy="50%"
-                                outerRadius="72%"
-                                innerRadius="42%"
+                                cy="48%"
+                                outerRadius="68%"
+                                innerRadius="40%"
                                 paddingAngle={2}
                             >
 

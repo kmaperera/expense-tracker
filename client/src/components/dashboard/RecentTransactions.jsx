@@ -7,6 +7,10 @@ import {
     formatCurrency
 } from "../../utils/formatCurrency";
 
+import {
+    formatDate
+} from "../../utils/formatDate";
+
 
 function RecentTransactions({
     transactions = []
@@ -18,6 +22,7 @@ function RecentTransactions({
                 border-0
                 shadow-sm
                 h-100
+                dashboard-recent-card
             "
         >
 
@@ -66,8 +71,13 @@ function RecentTransactions({
 
                                 <tr>
                                     <th>Title</th>
-                                    <th>Category</th>
-                                    <th>Type</th>
+                                    <th className="d-none d-md-table-cell">
+                                        Category
+                                    </th>
+
+                                    <th className="d-none d-sm-table-cell">
+                                        Type
+                                    </th>
                                     <th>Date</th>
                                     <th className="text-end">
                                         Amount
@@ -87,13 +97,11 @@ function RecentTransactions({
                                             }
                                         >
 
-                                            <td>
-                                                {
-                                                    transaction.title
-                                                }
+                                            <td className="dashboard-transaction-title">
+                                                {transaction.title}
                                             </td>
 
-                                            <td>
+                                            <td className="d-none d-md-table-cell">
                                                 {
                                                     transaction.category
                                                         ?.name ||
@@ -101,7 +109,7 @@ function RecentTransactions({
                                                 }
                                             </td>
 
-                                            <td>
+                                            <td className="d-none d-sm-table-cell">
 
                                                 <span
                                                     className={
@@ -122,20 +130,19 @@ function RecentTransactions({
 
                                             </td>
 
-                                            <td>
+                                            <td className="dashboard-transaction-date">
                                                 {
-                                                    transaction
-                                                        .transactionDate
-                                                        ? new Date(
-                                                            transaction
-                                                                .transactionDate
-                                                        ).toLocaleDateString()
-                                                        : "-"
+                                                    formatDate(
+                                                        transaction.transactionDate
+                                                    )
                                                 }
                                             </td>
 
                                             <td
-                                                className="text-end"
+                                                className="
+                                                    text-end
+                                                    dashboard-transaction-amount
+                                                "
                                             >
                                                 {
                                                     formatCurrency(

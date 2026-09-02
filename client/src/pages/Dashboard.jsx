@@ -284,25 +284,19 @@ function Dashboard() {
     return (
         <div>
 
-            <div className="mb-4">
+            <div className="page-header">
 
-                <h2
-                    className="
-                        fw-bold
-                        mb-1
-                    "
-                >
-                    Dashboard
-                </h2>
+                <div>
 
-                <p
-                    className="
-                        text-muted
-                        mb-0
-                    "
-                >
-                    Overview of your financial activity.
-                </p>
+                    <h2 className="fw-bold mb-1">
+                        Dashboard
+                    </h2>
+
+                    <p className="text-muted mb-0">
+                        Overview of your financial activity.
+                    </p>
+
+                </div>
 
             </div>
 
@@ -410,7 +404,7 @@ function Dashboard() {
 
             </Row>
 
-            <Row className="g-4 mb-4">
+            <Row className="g-3 g-lg-4 mb-4">
 
                 <Col xs={12}>
 
@@ -425,7 +419,7 @@ function Dashboard() {
             </Row>
 
 
-            <Row className="g-4 mb-4">
+            <Row className="g-3 g-lg-4 mb-4">
 
                 <Col
                     xs={12}

@@ -82,13 +82,7 @@ function IncomeExpenseChart({
 
                 ) : (
 
-                    <div
-                        style={{
-                            width: "100%",
-                            minHeight: 300,
-                            height: "clamp(300px, 42vw, 380px)"
-                        }}
-                    >
+                    <div className="dashboard-income-chart-container">
 
                     <ResponsiveContainer
                         width="100%"
@@ -101,9 +95,9 @@ function IncomeExpenseChart({
                             }
                             margin={{
                                 top: 10,
-                                right: 10,
-                                left: 10,
-                                bottom: 10
+                                right: 5,
+                                left: 0,
+                                bottom: 5
                             }}
                         >
 
@@ -122,8 +116,9 @@ function IncomeExpenseChart({
 
 
                             <YAxis
+                                width={55}
                                 tick={{
-                                    fontSize: 12
+                                    fontSize: 11
                                 }}
                             />
 
@@ -138,7 +133,11 @@ function IncomeExpenseChart({
                             />
 
 
-                            <Legend />
+                            <Legend
+                                wrapperStyle={{
+                                    fontSize: "12px"
+                                }}
+                            />
 
 
                             <Bar

@@ -10,7 +10,14 @@ function ExpenseBreakdown({
 }) {
 
     return (
-        <Card className="border-0 shadow-sm h-100">
+        <Card
+            className="
+                border-0
+                shadow-sm
+                h-100
+                dashboard-expense-breakdown
+            "
+        >
 
             <Card.Body>
 
@@ -57,16 +64,24 @@ function ExpenseBreakdown({
                                         d-flex
                                         justify-content-between
                                         align-items-center
+                                        gap-3
                                         border-bottom
                                         py-3
+                                        dashboard-expense-row
                                     "
                                 >
 
-                                    <p className="mb-0 fw-medium">
+                                    <p
+                                        className="
+                                            mb-0
+                                            fw-medium
+                                            dashboard-expense-name
+                                        "
+                                    >
                                         {categoryName}
                                     </p>
 
-                                    <strong>
+                                    <strong className="dashboard-expense-amount">
                                         {formatCurrency(amount)}
                                     </strong>
 
