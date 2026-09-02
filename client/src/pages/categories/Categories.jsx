@@ -241,14 +241,7 @@ function Categories() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                    mb-4
-                "
-            >
+            <div className="page-header">
 
                 <div>
 
@@ -311,7 +304,13 @@ function Categories() {
 
             ) : (
 
-                <Card className="border-0 shadow-sm">
+                <Card
+                    className="
+                        border-0
+                        shadow-sm
+                        category-list-card
+                    "
+                >
 
                     <Card.Body className="p-0">
 

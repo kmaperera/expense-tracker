@@ -36,11 +36,20 @@ function CategoryTable({
 
 
     return (
-        <div className="table-responsive">
+        <div
+            className="
+                table-responsive
+                category-table-wrapper
+            "
+        >
 
             <Table
                 hover
-                className="align-middle mb-0"
+                className="
+                    align-middle
+                    mb-0
+                    category-table
+                "
             >
 
                 <thead>
@@ -71,16 +80,21 @@ function CategoryTable({
 
                             <tr key={category.id}>
 
-                                <td>
+                                <td className="category-name-column">
 
-                                    <div className="fw-semibold">
+                                    <div
+                                        className="
+                                            fw-semibold
+                                            category-name
+                                        "
+                                    >
                                         {category.name}
                                     </div>
 
                                 </td>
 
 
-                                <td>
+                                <td className="category-type-column">
 
                                     <Badge
                                         bg={
@@ -97,33 +111,46 @@ function CategoryTable({
                                 </td>
 
 
-                                <td className="text-end">
+                                <td
+                                    className="
+                                        text-end
+                                        category-actions-column
+                                    "
+                                >
 
-                                    <Button
-                                        variant="outline-primary"
-                                        size="sm"
-                                        className="me-2"
-                                        onClick={() =>
-                                            onEdit?.(
-                                                category
-                                            )
-                                        }
+                                    <div
+                                        className="
+                                            category-table-actions
+                                            justify-content-end
+                                        "
                                     >
-                                        Edit
-                                    </Button>
+
+                                        <Button
+                                            variant="outline-primary"
+                                            size="sm"
+                                            onClick={() =>
+                                                onEdit?.(
+                                                    category
+                                                )
+                                            }
+                                        >
+                                            Edit
+                                        </Button>
 
 
-                                    <Button
-                                        variant="outline-danger"
-                                        size="sm"
-                                        onClick={() =>
-                                            onDelete?.(
-                                                category
-                                            )
-                                        }
-                                    >
-                                        Delete
-                                    </Button>
+                                        <Button
+                                            variant="outline-danger"
+                                            size="sm"
+                                            onClick={() =>
+                                                onDelete?.(
+                                                    category
+                                                )
+                                            }
+                                        >
+                                            Delete
+                                        </Button>
+
+                                    </div>
 
                                 </td>
 

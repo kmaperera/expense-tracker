@@ -593,3 +593,117 @@ canvas {
     min-width: 0;
     overflow: hidden;
 }
+
+/* =========================
+   Categories
+========================= */
+
+.category-list-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+
+.category-table-wrapper {
+    width: 100%;
+}
+
+
+.category-table {
+    min-width: 440px;
+}
+
+
+.category-name-column {
+    min-width: 150px;
+    max-width: 320px;
+}
+
+
+.category-name {
+    overflow-wrap: anywhere;
+}
+
+
+.category-type-column {
+    white-space: nowrap;
+}
+
+
+.category-actions-column {
+    white-space: nowrap;
+}
+
+
+.category-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+
+.category-delete-name {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   Category Modals
+========================= */
+
+.category-modal .modal-content {
+    min-width: 0;
+}
+
+
+.category-modal-footer {
+    gap: 0.5rem;
+}
+
+
+/* Mobile */
+@media (max-width: 575.98px) {
+
+    .category-table {
+        min-width: 400px;
+        font-size: 0.875rem;
+    }
+
+
+    .category-table th,
+    .category-table td {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+
+    .category-name-column {
+        min-width: 120px;
+        max-width: 180px;
+    }
+
+
+    .category-table-actions {
+        gap: 0.25rem;
+    }
+
+
+    .category-table-actions .btn {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+
+    .category-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+
+    .category-modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+
+}

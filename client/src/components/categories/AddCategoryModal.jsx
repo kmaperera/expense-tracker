@@ -6,8 +6,7 @@ import {
     Alert,
     Button,
     Form,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -214,6 +213,8 @@ function AddCategoryModal({
             onHide={handleClose}
             centered
             backdrop="static"
+            fullscreen="sm-down"
+            className="category-modal"
         >
 
             <Form
@@ -307,7 +308,7 @@ function AddCategoryModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="category-modal-footer">
 
                     <Button
                         variant="secondary"

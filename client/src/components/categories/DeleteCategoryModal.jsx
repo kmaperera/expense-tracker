@@ -5,8 +5,7 @@ import {
 import {
     Alert,
     Button,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -112,6 +111,8 @@ function DeleteCategoryModal({
             onHide={handleClose}
             centered
             backdrop="static"
+            fullscreen="sm-down"
+            className="category-modal"
         >
 
             <Modal.Header closeButton>
@@ -143,7 +144,12 @@ function DeleteCategoryModal({
 
                     <div className="bg-light rounded p-3">
 
-                        <div className="fw-semibold">
+                        <div
+                            className="
+                                fw-semibold
+                                category-delete-name
+                            "
+                        >
                             {category.name}
                         </div>
 
@@ -167,7 +173,7 @@ function DeleteCategoryModal({
             </Modal.Body>
 
 
-            <Modal.Footer>
+            <Modal.Footer className="category-modal-footer">
 
                 <Button
                     variant="secondary"
