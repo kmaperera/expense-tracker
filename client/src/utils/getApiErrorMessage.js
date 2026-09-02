@@ -3,8 +3,34 @@ export const getApiErrorMessage = (
     fallbackMessage = "Something went wrong."
 ) => {
 
+    if (!error) {
+
+        return fallbackMessage;
+
+    }
+
+
     if (
-        error?.response?.data?.message
+        error.code === "ECONNABORTED"
+    ) {
+
+        return "The request took too long. Please try again.";
+
+    }
+
+
+    if (
+        !error.response &&
+        error.request
+    ) {
+
+        return "Unable to connect to the server. Please check your connection and try again.";
+
+    }
+
+
+    if (
+        error.response?.data?.message
     ) {
 
         return error.response.data.message;
@@ -13,20 +39,10 @@ export const getApiErrorMessage = (
 
 
     if (
-        error?.response?.data?.error
+        error.response?.data?.error
     ) {
 
         return error.response.data.error;
-
-    }
-
-
-    if (
-        error?.message ===
-        "Network Error"
-    ) {
-
-        return "Unable to connect to the server.";
 
     }
 

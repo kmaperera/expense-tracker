@@ -14,6 +14,21 @@ import goalRoutes from "./routes/goal.routes.js";
 import recurringRoutes from "./routes/recurring.routes.js";
 
 const app = express();
+app.disable("etag");
+
+app.use(
+    "/api",
+    (req, res, next) => {
+
+        res.set(
+            "Cache-Control",
+            "no-store"
+        );
+
+        next();
+
+    }
+);
 
 // Security Headers
 app.use(helmet());
