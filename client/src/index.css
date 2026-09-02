@@ -429,3 +429,167 @@ canvas {
     }
 
 }
+
+/* =========================
+   Transactions
+========================= */
+
+.transaction-filter-card {
+    min-width: 0;
+}
+
+
+.transaction-filter-actions {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+
+.transaction-filter-actions .btn {
+    flex: 1;
+}
+
+
+.transaction-pagination {
+    min-width: 0;
+}
+
+
+.transaction-pagination .pagination {
+    flex-wrap: wrap;
+}
+
+
+@media (min-width: 992px) {
+
+    .transaction-filter-actions .btn {
+        flex: 0 0 auto;
+    }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+    .transaction-filter-card .card-body {
+        padding: 1rem;
+    }
+
+
+    .transaction-pagination {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+
+    .transaction-pagination > .text-muted {
+        text-align: center;
+    }
+
+
+    .transaction-pagination .pagination {
+        justify-content: center;
+    }
+
+}
+
+.transaction-table-wrapper {
+    width: 100%;
+}
+
+
+.transaction-table {
+    min-width: 700px;
+}
+
+
+.transaction-date-column {
+    white-space: nowrap;
+}
+
+
+.transaction-title-column {
+    min-width: 150px;
+    max-width: 280px;
+}
+
+
+.transaction-title,
+.transaction-description {
+    overflow-wrap: anywhere;
+}
+
+
+.transaction-amount-column {
+    white-space: nowrap;
+}
+
+
+.transaction-actions-column {
+    white-space: nowrap;
+}
+
+
+.transaction-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+
+/* Tablet */
+@media (max-width: 767.98px) {
+
+    .transaction-table {
+        min-width: 560px;
+    }
+
+
+    .transaction-title-column {
+        min-width: 130px;
+        max-width: 220px;
+    }
+
+}
+
+
+/* Mobile */
+@media (max-width: 575.98px) {
+
+    .transaction-table {
+        min-width: 500px;
+        font-size: 0.875rem;
+    }
+
+
+    .transaction-table th,
+    .transaction-table td {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+
+
+    .transaction-title-column {
+        min-width: 110px;
+        max-width: 160px;
+    }
+
+
+    .transaction-table-actions {
+        gap: 0.25rem;
+    }
+
+
+    .transaction-table-actions .btn {
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+        font-size: 0.75rem;
+    }
+
+}
+
+.transaction-list-card {
+    min-width: 0;
+    overflow: hidden;
+}

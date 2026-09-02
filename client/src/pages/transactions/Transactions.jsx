@@ -7,8 +7,10 @@ import {
     Alert,
     Button,
     Card,
+    Col,
     Form,
-    Pagination
+    Pagination,
+    Row
 } from "react-bootstrap";
 
 import {
@@ -551,14 +553,7 @@ function Transactions() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                    mb-4
-                "
-            >
+            <div className="page-header">
 
                 <div>
 
@@ -611,7 +606,14 @@ function Transactions() {
             )}
 
 
-            <Card className="border-0 shadow-sm mb-3">
+            <Card
+                className="
+                    border-0
+                    shadow-sm
+                    mb-3
+                    transaction-filter-card
+                "
+            >
 
                 <Card.Body>
 
@@ -621,234 +623,317 @@ function Transactions() {
                         }
                     >
 
-                        <div
-                            className="
-                                d-flex
-                                gap-2
-                            "
-                        >
+                        <Row className="g-3 align-items-end">
 
-                            <Form.Control
-                                type="text"
-                                placeholder="Search transactions..."
-                                value={
-                                    search
-                                }
-                                onChange={
-                                    (event) =>
-                                        setSearch(
-                                            event.target.value
-                                        )
-                                }
-                            />
-
-                            <Form.Select
-                                value={
-                                    typeFilter
-                                }
-                                onChange={(event) => {
-                                    setCurrentPage(1);
-                                    setTypeFilter(
-                                        event.target.value
-                                    );
-                                    setCategoryFilter("");
-                                }}
-                                style={{
-                                    maxWidth: "180px"
-                                }}
+                            <Col
+                                xs={12}
+                                lg={4}
                             >
 
-                                <option value="">
-                                    All Types
-                                </option>
+                                <Form.Group>
 
-                                <option value="Income">
-                                    Income
-                                </option>
+                                    <Form.Label className="small text-muted mb-1">
+                                        Search
+                                    </Form.Label>
 
-                                <option value="Expense">
-                                    Expense
-                                </option>
+                                    <Form.Control
+                                        type="text"
+                                        placeholder="Search transactions..."
+                                        value={search}
+                                        onChange={(event) =>
+                                            setSearch(
+                                                event.target.value
+                                            )
+                                        }
+                                    />
 
-                            </Form.Select>
+                                </Form.Group>
 
-                            <Form.Select
-                                value={
-                                    categoryFilter
-                                }
-                                onChange={(event) => {
-                                    setCurrentPage(1);
-                                    setCategoryFilter(
-                                        event.target.value
-                                    );
-                                }}
-                                style={{
-                                    maxWidth: "220px"
-                                }}
+                            </Col>
+
+
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={2}
                             >
 
-                                <option value="">
-                                    All Categories
-                                </option>
+                                <Form.Group>
+
+                                    <Form.Label className="small text-muted mb-1">
+                                        Type
+                                    </Form.Label>
+
+                                    <Form.Select
+                                        value={typeFilter}
+                                        onChange={(event) => {
+
+                                            setCurrentPage(1);
+
+                                            setTypeFilter(
+                                                event.target.value
+                                            );
+
+                                            setCategoryFilter("");
+
+                                        }}
+                                    >
+
+                                        <option value="">
+                                            All Types
+                                        </option>
+
+                                        <option value="Income">
+                                            Income
+                                        </option>
+
+                                        <option value="Expense">
+                                            Expense
+                                        </option>
+
+                                    </Form.Select>
+
+                                </Form.Group>
+
+                            </Col>
 
 
-                                {categories
-                                    .filter(
-                                        (category) =>
-                                            !typeFilter ||
-                                            category.type === typeFilter
-                                    )
-                                    .map(
-                                        (category) => (
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={3}
+                            >
 
-                                            <option
-                                                key={category.id}
-                                                value={category.id}
-                                            >
-                                                {category.name}
-                                                {" - "}
-                                                {category.type}
-                                            </option>
+                                <Form.Group>
 
-                                        )
+                                    <Form.Label className="small text-muted mb-1">
+                                        Category
+                                    </Form.Label>
+
+                                    <Form.Select
+                                        value={categoryFilter}
+                                        onChange={(event) => {
+
+                                            setCurrentPage(1);
+
+                                            setCategoryFilter(
+                                                event.target.value
+                                            );
+
+                                        }}
+                                    >
+
+                                        <option value="">
+                                            All Categories
+                                        </option>
+
+                                        {categories
+                                            .filter(
+                                                (category) =>
+                                                    !typeFilter ||
+                                                    category.type === typeFilter
+                                            )
+                                            .map(
+                                                (category) => (
+
+                                                    <option
+                                                        key={category.id}
+                                                        value={category.id}
+                                                    >
+                                                        {category.name}
+                                                        {" - "}
+                                                        {category.type}
+                                                    </option>
+
+                                                )
+                                            )}
+
+                                    </Form.Select>
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={3}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label className="small text-muted mb-1">
+                                        From Date
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="date"
+                                        value={fromDate}
+                                        onChange={(event) => {
+
+                                            setCurrentPage(1);
+
+                                            setFromDate(
+                                                event.target.value
+                                            );
+
+                                        }}
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={3}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label className="small text-muted mb-1">
+                                        To Date
+                                    </Form.Label>
+
+                                    <Form.Control
+                                        type="date"
+                                        value={toDate}
+                                        onChange={(event) => {
+
+                                            setCurrentPage(1);
+
+                                            setToDate(
+                                                event.target.value
+                                            );
+
+                                        }}
+                                    />
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={3}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label className="small text-muted mb-1">
+                                        Sort By
+                                    </Form.Label>
+
+                                    <Form.Select
+                                        value={sortBy}
+                                        onChange={(event) => {
+
+                                            setCurrentPage(1);
+
+                                            setSortBy(
+                                                event.target.value
+                                            );
+
+                                        }}
+                                    >
+
+                                        <option value="transactionDate">
+                                            Date
+                                        </option>
+
+                                        <option value="amount">
+                                            Amount
+                                        </option>
+
+                                        <option value="title">
+                                            Title
+                                        </option>
+
+                                    </Form.Select>
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            <Col
+                                xs={12}
+                                sm={6}
+                                lg={3}
+                            >
+
+                                <Form.Group>
+
+                                    <Form.Label className="small text-muted mb-1">
+                                        Order
+                                    </Form.Label>
+
+                                    <Form.Select
+                                        value={sortOrder}
+                                        onChange={(event) => {
+
+                                            setCurrentPage(1);
+
+                                            setSortOrder(
+                                                event.target.value
+                                            );
+
+                                        }}
+                                    >
+
+                                        <option value="desc">
+                                            Descending
+                                        </option>
+
+                                        <option value="asc">
+                                            Ascending
+                                        </option>
+
+                                    </Form.Select>
+
+                                </Form.Group>
+
+                            </Col>
+
+
+                            <Col
+                                xs={12}
+                                lg={3}
+                            >
+
+                                <div className="transaction-filter-actions">
+
+                                    <Button
+                                        type="submit"
+                                        variant="primary"
+                                    >
+                                        Search
+                                    </Button>
+
+                                    {hasActiveFilters && (
+
+                                        <Button
+                                            type="button"
+                                            variant="outline-secondary"
+                                            onClick={
+                                                handleResetFilters
+                                            }
+                                        >
+                                            Reset
+                                        </Button>
+
                                     )}
 
-                            </Form.Select>
+                                </div>
 
-                            <Form.Group>
+                            </Col>
 
-                                <Form.Label className="small text-muted mb-1">
-                                    From Date
-                                </Form.Label>
-
-                                <Form.Control
-                                    type="date"
-                                    value={
-                                        fromDate
-                                    }
-                                    onChange={(event) => {
-                                        setCurrentPage(1);
-                                        setFromDate(
-                                            event.target.value
-                                        );
-                                    }}
-                                />
-
-                            </Form.Group>
-
-                            <Form.Group>
-
-                                <Form.Label className="small text-muted mb-1">
-                                    To Date
-                                </Form.Label>
-
-                                <Form.Control
-                                    type="date"
-                                    value={
-                                        toDate
-                                    }
-                                    onChange={(event) => {
-                                        setCurrentPage(1);
-                                        setToDate(
-                                            event.target.value
-                                        );
-                                    }}
-                                />
-
-                            </Form.Group>
-
-
-                            <Form.Group>
-
-                                <Form.Label
-                                    className="small text-muted mb-1"
-                                >
-                                    Sort By
-                                </Form.Label>
-
-                                <Form.Select
-                                    value={
-                                        sortBy
-                                    }
-                                    onChange={(event) => {
-                                        setCurrentPage(1);
-                                        setSortBy(
-                                            event.target.value
-                                        );
-                                    }}
-                                >
-
-                                    <option value="transactionDate">
-                                        Date
-                                    </option>
-
-                                    <option value="amount">
-                                        Amount
-                                    </option>
-
-                                    <option value="title">
-                                        Title
-                                    </option>
-
-                                </Form.Select>
-
-                            </Form.Group>
-
-
-                            <Form.Group>
-
-                                <Form.Label
-                                    className="small text-muted mb-1"
-                                >
-                                    Order
-                                </Form.Label>
-
-                                <Form.Select
-                                    value={
-                                        sortOrder
-                                    }
-                                    onChange={(event) => {
-                                        setCurrentPage(1);
-                                        setSortOrder(
-                                            event.target.value
-                                        );
-                                    }}
-                                >
-
-                                    <option value="desc">
-                                        Descending
-                                    </option>
-
-                                    <option value="asc">
-                                        Ascending
-                                    </option>
-
-                                </Form.Select>
-
-                            </Form.Group>
-
-
-                            <Button
-                                type="submit"
-                                variant="primary"
-                            >
-                                Search
-                            </Button>
-
-                            {hasActiveFilters && (
-                                <Button
-                                    type="button"
-                                    variant="outline-secondary"
-                                    onClick={
-                                        handleResetFilters
-                                    }
-                                >
-                                    Reset
-                                </Button>
-                            )}
-
-
-                        </div>
+                        </Row>
 
                         {filterError && (
 
@@ -935,6 +1020,7 @@ function Transactions() {
                         flex-wrap
                         gap-3
                         mt-3
+                        transaction-pagination
                     "
                 >
 

@@ -8,6 +8,10 @@ import {
     formatCurrency
 } from "../../utils/formatCurrency";
 
+import {
+    formatDate
+} from "../../utils/formatDate";
+
 
 function TransactionTable({
     transactions = [],
@@ -46,30 +50,42 @@ function TransactionTable({
 
 
     return (
-        <div className="table-responsive">
+        <div className="table-responsive transaction-table-wrapper">
 
             <Table
                 hover
-                className="align-middle mb-0"
+                className="
+                    align-middle
+                    mb-0
+                    transaction-table
+                "
             >
 
                 <thead>
 
                     <tr>
 
-                        <th>Date</th>
+                        <th className="transaction-date-column">
+                            Date
+                        </th>
 
-                        <th>Title</th>
+                        <th>
+                            Title
+                        </th>
 
-                        <th>Category</th>
+                        <th className="d-none d-md-table-cell">
+                            Category
+                        </th>
 
-                        <th>Type</th>
+                        <th className="d-none d-sm-table-cell">
+                            Type
+                        </th>
 
-                        <th className="text-end">
+                        <th className="text-end transaction-amount-column">
                             Amount
                         </th>
 
-                        <th className="text-end">
+                        <th className="text-end transaction-actions-column">
                             Actions
                         </th>
 
@@ -89,30 +105,38 @@ function TransactionTable({
                                 }
                             >
 
-                                <td>
+                                <td className="transaction-date-column">
 
                                     {
-                                        transaction.transactionDate
-                                            ? new Date(
-                                                transaction.transactionDate
-                                            ).toLocaleDateString(
-                                                "en-GB"
-                                            )
-                                            : "-"
+                                        formatDate(
+                                            transaction.transactionDate
+                                        )
                                     }
 
                                 </td>
 
 
-                                <td>
+                                <td className="transaction-title-column">
 
-                                    <div className="fw-medium">
+                                    <div
+                                        className="
+                                            fw-medium
+                                            transaction-title
+                                        "
+                                    >
                                         {transaction.title}
                                     </div>
 
                                     {transaction.description && (
 
-                                        <small className="text-muted">
+                                        <small
+                                            className="
+                                                text-muted
+                                                transaction-description
+                                                d-none
+                                                d-lg-block
+                                            "
+                                        >
                                             {transaction.description}
                                         </small>
 
@@ -121,7 +145,7 @@ function TransactionTable({
                                 </td>
 
 
-                                <td>
+                                <td className="d-none d-md-table-cell">
 
                                     {
                                         transaction.category
@@ -132,7 +156,7 @@ function TransactionTable({
                                 </td>
 
 
-                                <td>
+                                <td className="d-none d-sm-table-cell">
 
                                     <Badge
                                         bg={
@@ -159,6 +183,7 @@ function TransactionTable({
                                     className="
                                         text-end
                                         fw-semibold
+                                        transaction-amount-column
                                     "
                                 >
 
@@ -171,46 +196,59 @@ function TransactionTable({
                                 </td>
 
 
-                                <td className="text-end">
+                                <td
+                                    className="
+                                        text-end
+                                        transaction-actions-column
+                                    "
+                                >
 
-                                    <Button
-                                        variant="outline-secondary"
-                                        size="sm"
-                                        className="me-2"
-                                        onClick={() =>
-                                            onView?.(
-                                                transaction
-                                            )
-                                        }
+                                    <div
+                                        className="
+                                            transaction-table-actions
+                                            justify-content-end
+                                        "
                                     >
-                                        View
-                                    </Button>
 
-                                    <Button
-                                        variant="outline-primary"
-                                        size="sm"
-                                        className="me-2"
-                                        onClick={() =>
-                                            onEdit?.(
-                                                transaction
-                                            )
-                                        }
-                                    >
-                                        Edit
-                                    </Button>
+                                        <Button
+                                            variant="outline-secondary"
+                                            size="sm"
+                                            onClick={() =>
+                                                onView?.(
+                                                    transaction
+                                                )
+                                            }
+                                        >
+                                            View
+                                        </Button>
 
 
-                                    <Button
-                                        variant="outline-danger"
-                                        size="sm"
-                                        onClick={() =>
-                                            onDelete?.(
-                                                transaction
-                                            )
-                                        }
-                                    >
-                                        Delete
-                                    </Button>
+                                        <Button
+                                            variant="outline-primary"
+                                            size="sm"
+                                            onClick={() =>
+                                                onEdit?.(
+                                                    transaction
+                                                )
+                                            }
+                                        >
+                                            Edit
+                                        </Button>
+
+
+                                        <Button
+                                            variant="outline-danger"
+                                            size="sm"
+                                            onClick={() =>
+                                                onDelete?.(
+                                                    transaction
+                                                )
+                                            }
+                                        >
+                                            Delete
+                                        </Button>
+
+                                    </div>
 
                                 </td>
 
