@@ -57,6 +57,11 @@ function Budgets() {
     ] = useState(true);
 
     const [
+        refreshing,
+        setRefreshing
+    ] = useState(false);
+
+    const [
         error,
         setError
     ] = useState("");
@@ -127,9 +132,19 @@ function Budgets() {
 
     };
 
+    const handleBudgetCreated = async () => {
+
+        await loadBudgets(
+            true
+        );
+
+    };
+
     const handleBudgetUpdated = async () => {
 
-        await loadBudgets();
+        await loadBudgets(
+            true
+        );
 
     };
 
@@ -149,19 +164,21 @@ function Budgets() {
 
     const handleBudgetDeleted = async () => {
 
-        await loadBudgets();
+        await loadBudgets(
+            true
+        );
 
     };
 
-    const handleBudgetCreated = async () => {
+    const loadBudgets = async (
+        isRefresh = false
+    ) => {
 
-        await loadBudgets();
-
-    };
-
-    const loadBudgets = async () => {
-
-        setLoading(true);
+        if (isRefresh) {
+            setRefreshing(true);
+        } else {
+            setLoading(true);
+        }
         setError("");
 
 
@@ -195,7 +212,11 @@ function Budgets() {
             );
 
 
-            setBudgets([]);
+            if (!isRefresh) {
+
+                setBudgets([]);
+
+            }
 
 
             setBudgetVsActual({
@@ -222,7 +243,15 @@ function Budgets() {
 
         } finally {
 
-            setLoading(false);
+            if (isRefresh) {
+
+                setRefreshing(false);
+
+            } else {
+
+                setLoading(false);
+
+            }
 
         }
 
@@ -427,11 +456,23 @@ function Budgets() {
                     onClick={() =>
                         setShowAddModal(true)
                     }
+                    disabled={
+                        refreshing
+                    }
                 >
                     Add Budget
                 </Button>
 
             </div>
+
+
+            {refreshing && (
+
+                <div className="small text-muted mb-3">
+                    Refreshing budgets...
+                </div>
+
+            )}
 
 
             {error ? (

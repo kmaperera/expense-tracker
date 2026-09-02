@@ -46,6 +46,11 @@ function Categories() {
     ] = useState(true);
 
     const [
+        refreshing,
+        setRefreshing
+    ] = useState(false);
+
+    const [
         error,
         setError
     ] = useState("");
@@ -76,12 +81,21 @@ function Categories() {
     ] = useState(false);
 
 
-    const loadCategories =
-        async () => {
+    const loadCategories = async (
+        isRefresh = false
+    ) => {
 
             try {
 
-                setLoading(true);
+                if (isRefresh) {
+
+                    setRefreshing(true);
+
+                } else {
+
+                    setLoading(true);
+
+                }
 
                 setError("");
 
@@ -106,7 +120,11 @@ function Categories() {
 
                 } else {
 
-                    setCategories([]);
+                    if (!isRefresh) {
+
+                        setCategories([]);
+
+                    }
 
                 }
 
@@ -125,7 +143,15 @@ function Categories() {
 
             } finally {
 
-                setLoading(false);
+                if (isRefresh) {
+
+                    setRefreshing(false);
+
+                } else {
+
+                    setLoading(false);
+
+                }
 
             }
 
@@ -152,7 +178,9 @@ function Categories() {
     const handleCategoryCreated =
         async () => {
 
-            await loadCategories();
+            await loadCategories(
+                true
+            );
 
         };
 
@@ -173,7 +201,9 @@ function Categories() {
     const handleCategoryUpdated =
         async () => {
 
-            await loadCategories();
+            await loadCategories(
+                true
+            );
 
         };
 
@@ -195,7 +225,9 @@ function Categories() {
     const handleCategoryDeleted =
         async () => {
 
-            await loadCategories();
+            await loadCategories(
+                true
+            );
 
         };
 
@@ -226,15 +258,26 @@ function Categories() {
 
 
                 <Button
-                    variant="primary"
                     onClick={() =>
                         setShowAddModal(true)
+                    }
+                    disabled={
+                        refreshing
                     }
                 >
                     Add Category
                 </Button>
 
             </div>
+
+
+            {refreshing && (
+
+                <div className="small text-muted mb-3">
+                    Refreshing categories...
+                </div>
+
+            )}
 
 
             {error && (

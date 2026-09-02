@@ -53,6 +53,11 @@ function Goals() {
     ] = useState(true);
 
     const [
+        refreshing,
+        setRefreshing
+    ] = useState(false);
+
+    const [
         error,
         setError
     ] = useState("");
@@ -95,7 +100,9 @@ function Goals() {
 
     const handleGoalCreated = async () => {
 
-        await loadGoals();
+        await loadGoals(
+            true
+        );
 
     };
 
@@ -130,7 +137,9 @@ function Goals() {
 
     const handleGoalUpdated = async () => {
 
-        await loadGoals();
+        await loadGoals(
+            true
+        );
 
     };
 
@@ -150,13 +159,26 @@ function Goals() {
 
     const handleGoalProgressUpdated = async () => {
 
-        await loadGoals();
+        await loadGoals(
+            true
+        );
 
     };
 
-    const loadGoals = async () => {
+    const loadGoals = async (
+        isRefresh = false
+    ) => {
 
-        setLoading(true);
+        if (isRefresh) {
+
+            setRefreshing(true);
+
+        } else {
+
+            setLoading(true);
+
+        }
+
         setError("");
         setSummaryError("");
 
@@ -198,9 +220,12 @@ function Goals() {
             );
 
 
-            setGoals([]);
+            if (!isRefresh) {
 
-            setGoalSummary(null);
+                setGoals([]);
+                setGoalSummary(null);
+
+            }
 
 
             setError(
@@ -210,7 +235,15 @@ function Goals() {
 
         } finally {
 
-            setLoading(false);
+            if (isRefresh) {
+
+                setRefreshing(false);
+
+            } else {
+
+                setLoading(false);
+
+            }
 
         }
 
@@ -253,7 +286,9 @@ function Goals() {
 
     const handleGoalDeleted = async () => {
 
-        await loadGoals();
+        await loadGoals(
+            true
+        );
 
     };
 
@@ -308,11 +343,23 @@ function Goals() {
                     onClick={() =>
                         setShowAddModal(true)
                     }
+                    disabled={
+                        refreshing
+                    }
                 >
                     Add Goal
                 </Button>
 
             </div>
+
+
+            {refreshing && (
+
+                <div className="small text-muted mb-3">
+                    Refreshing financial goals...
+                </div>
+
+            )}
 
 
             {error ? (

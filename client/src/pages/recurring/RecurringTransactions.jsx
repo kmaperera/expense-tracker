@@ -57,6 +57,12 @@ function RecurringTransactions() {
 
 
     const [
+        refreshing,
+        setRefreshing
+    ] = useState(false);
+
+
+    const [
         error,
         setError
     ] = useState("");
@@ -182,9 +188,19 @@ function RecurringTransactions() {
     };
 
     const loadRecurringTransactions =
-        async () => {
+        async (
+            isRefresh = false
+        ) => {
 
-            setLoading(true);
+            if (isRefresh) {
+
+                setRefreshing(true);
+
+            } else {
+
+                setLoading(true);
+
+            }
 
             setError("");
 
@@ -228,9 +244,12 @@ function RecurringTransactions() {
                 );
 
 
-                setRecurringTransactions([]);
+                if (!isRefresh) {
 
-                setRecurringSummary(null);
+                    setRecurringTransactions([]);
+                    setRecurringSummary(null);
+
+                }
 
 
                 setError(
@@ -240,7 +259,15 @@ function RecurringTransactions() {
 
             } finally {
 
-                setLoading(false);
+                if (isRefresh) {
+
+                    setRefreshing(false);
+
+                } else {
+
+                    setLoading(false);
+
+                }
 
             }
 
@@ -248,13 +275,17 @@ function RecurringTransactions() {
 
     const handleRecurringCreated = async () => {
 
-        await loadRecurringTransactions();
+        await loadRecurringTransactions(
+            true
+        );
 
     };
 
     const handleRecurringUpdated = async () => {
 
-        await loadRecurringTransactions();
+        await loadRecurringTransactions(
+            true
+        );
 
     };
 
@@ -309,7 +340,9 @@ function RecurringTransactions() {
             }
 
 
-            await loadRecurringTransactions();
+            await loadRecurringTransactions(
+                true
+            );
 
         } catch (error) {
 
@@ -334,7 +367,9 @@ function RecurringTransactions() {
 
     const handleRecurringDeleted = async () => {
 
-        await loadRecurringTransactions();
+        await loadRecurringTransactions(
+            true
+        );
 
     };
 
@@ -376,6 +411,7 @@ function RecurringTransactions() {
                     }
                     loadingText="Generating..."
                     disabled={
+                        refreshing ||
                         recurringTransactions.length === 0 ||
                         Boolean(error)
                     }
@@ -389,7 +425,8 @@ function RecurringTransactions() {
                         setShowAddModal(true)
                     }
                     disabled={
-                        generating
+                        generating ||
+                        refreshing
                     }
                 >
                     Add Recurring Transaction
@@ -426,6 +463,20 @@ function RecurringTransactions() {
                 >
                     {generateError}
                 </Alert>
+
+            )}
+
+            {refreshing && (
+
+                <div
+                    className="
+                        small
+                        text-muted
+                        mb-3
+                    "
+                >
+                    Refreshing recurring transactions...
+                </div>
 
             )}
 

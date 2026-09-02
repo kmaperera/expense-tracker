@@ -61,6 +61,11 @@ function Transactions() {
     ] = useState(true);
 
     const [
+        refreshing,
+        setRefreshing
+    ] = useState(false);
+
+    const [
         error,
         setError
     ] = useState("");
@@ -158,7 +163,9 @@ function Transactions() {
     const handleTransactionCreated =
         async () => {
 
-            await loadTransactions();
+            await loadTransactions(
+                true
+            );
 
         };
 
@@ -193,7 +200,9 @@ function Transactions() {
     const handleTransactionUpdated =
     async () => {
 
-        await loadTransactions();
+        await loadTransactions(
+            true
+        );
 
     };
 
@@ -214,7 +223,9 @@ function Transactions() {
     const handleTransactionDeleted =
         async () => {
 
-            await loadTransactions();
+            await loadTransactions(
+                true
+            );
 
         };
 
@@ -306,12 +317,21 @@ function Transactions() {
         sortOrder !== "desc";
 
 
-    const loadTransactions =
-        async () => {
+    const loadTransactions = async (
+        isRefresh = false
+    ) => {
 
             try {
 
-                setLoading(true);
+                if (isRefresh) {
+
+                    setRefreshing(true);
+
+                } else {
+
+                    setLoading(true);
+
+                }
 
                 setError("");
 
@@ -383,7 +403,11 @@ function Transactions() {
 
                 } else {
 
-                    setTransactions([]);
+                    if (!isRefresh) {
+
+                        setTransactions([]);
+
+                    }
 
                     setPagination(null);
 
@@ -404,7 +428,15 @@ function Transactions() {
 
             } finally {
 
-                setLoading(false);
+                if (isRefresh) {
+
+                    setRefreshing(false);
+
+                } else {
+
+                    setLoading(false);
+
+                }
 
             }
 
@@ -536,15 +568,26 @@ function Transactions() {
 
 
                 <Button
-                    variant="primary"
                     onClick={() =>
                         setShowAddModal(true)
+                    }
+                    disabled={
+                        refreshing
                     }
                 >
                     Add Transaction
                 </Button>
 
             </div>
+
+
+            {refreshing && (
+
+                <div className="small text-muted mb-3">
+                    Refreshing transactions...
+                </div>
+
+            )}
 
 
             {error && (
