@@ -1450,3 +1450,143 @@ canvas {
     }
 
 }
+
+/* =========================
+   Profile & Settings
+========================= */
+
+.profile-main-row {
+    min-width: 0;
+}
+
+.profile-identity-card {
+    min-width: 0;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.profile-display-name,
+.profile-display-email {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.profile-info-card {
+    min-width: 0;
+}
+
+.profile-info-value {
+    overflow-wrap: anywhere;
+}
+
+.profile-modal .modal-content {
+    min-width: 0;
+}
+
+.profile-modal-footer {
+    gap: 0.5rem;
+}
+
+.profile-password-card {
+    min-width: 0;
+}
+
+.profile-password-input {
+    min-width: 0;
+}
+
+.profile-password-input .form-control {
+    min-width: 0;
+}
+
+.profile-settings-card {
+    min-width: 0;
+}
+
+.profile-setting-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-setting-row .form-check {
+    flex-shrink: 0;
+}
+
+.profile-account-actions-card {
+    min-width: 0;
+}
+
+.profile-account-action-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+
+    .profile-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .profile-modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+
+    .profile-password-card .card-body {
+        padding: 1rem;
+    }
+
+    .profile-password-actions {
+        width: 100%;
+    }
+
+    .profile-password-actions .btn {
+        width: 100%;
+    }
+
+    .profile-settings-card .card-body {
+        padding: 1rem;
+    }
+
+    .profile-setting-row {
+        align-items: flex-start !important;
+    }
+
+    .profile-account-actions-card .card-body {
+        padding: 1rem;
+    }
+
+    .profile-account-action {
+        align-items: stretch !important;
+    }
+
+    .profile-account-action-content {
+        width: 100%;
+    }
+
+    .profile-account-action .btn {
+        width: 100%;
+    }
+
+    .profile-identity-card .card-body,
+    .profile-info-card .card-body {
+        padding: 1rem;
+    }
+
+    .profile-avatar {
+        width: 76px;
+        height: 76px;
+        font-size: 1.6rem;
+    }
+
+    .profile-display-name {
+        font-size: 1.25rem;
+    }
+
+}

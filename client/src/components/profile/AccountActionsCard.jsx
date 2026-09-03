@@ -54,6 +54,7 @@ function AccountActionsCard() {
                     border-0
                     shadow-sm
                     mt-4
+                    profile-account-actions-card
                 "
             >
 
@@ -83,10 +84,11 @@ function AccountActionsCard() {
                             flex-wrap
                             gap-3
                             mb-0
+                            profile-account-action
                         "
                     >
 
-                        <div>
+                        <div className="profile-account-action-content">
 
                             <div className="fw-semibold">
                                 Sign Out
@@ -117,13 +119,13 @@ function AccountActionsCard() {
 
 
             <Modal
-                show={
-                    showLogoutModal
-                }
+                show={showLogoutModal}
                 onHide={() =>
                     setShowLogoutModal(false)
                 }
                 centered
+                fullscreen="sm-down"
+                className="profile-modal"
             >
 
                 <Modal.Header closeButton>
@@ -143,7 +145,7 @@ function AccountActionsCard() {
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="profile-modal-footer">
 
                     <Button
                         variant="secondary"

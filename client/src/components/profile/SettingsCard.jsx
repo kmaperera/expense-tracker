@@ -154,6 +154,7 @@ function SettingsCard({
                 border-0
                 shadow-sm
                 mt-4
+                profile-settings-card
             "
         >
 
@@ -210,10 +211,11 @@ function SettingsCard({
                         justify-content-between
                         align-items-center
                         gap-3
+                        profile-setting-row
                     "
                 >
 
-                    <div>
+                    <div className="profile-setting-content">
 
                         <div className="fw-semibold">
                             Show Account Details

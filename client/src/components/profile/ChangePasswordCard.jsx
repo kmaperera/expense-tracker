@@ -220,6 +220,7 @@ function ChangePasswordCard() {
                 border-0
                 shadow-sm
                 mt-4
+                profile-password-card
             "
         >
 
@@ -284,7 +285,7 @@ function ChangePasswordCard() {
                         </Form.Label>
 
 
-                        <InputGroup>
+                        <InputGroup className="profile-password-input">
 
                             <Form.Control
                                 type={
@@ -340,7 +341,7 @@ function ChangePasswordCard() {
                         </Form.Label>
 
 
-                        <InputGroup>
+                        <InputGroup className="profile-password-input">
 
                             <Form.Control
                                 type={
@@ -396,7 +397,7 @@ function ChangePasswordCard() {
                         </Form.Label>
 
 
-                        <InputGroup>
+                        <InputGroup className="profile-password-input">
 
                             <Form.Control
                                 type={
@@ -447,6 +448,7 @@ function ChangePasswordCard() {
                         className="
                             d-flex
                             justify-content-end
+                            profile-password-actions
                         "
                     >
 

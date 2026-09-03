@@ -208,13 +208,16 @@ function EditProfileModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="profile-modal"
+            backdrop={
+                submitting
+                    ? "static"
+                    : true
+            }
         >
 
             <Form
@@ -301,7 +304,7 @@ function EditProfileModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="profile-modal-footer">
 
                     <Button
                         variant="secondary"

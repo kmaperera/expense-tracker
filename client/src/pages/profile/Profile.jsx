@@ -201,16 +201,7 @@ function Profile() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                    flex-wrap
-                    gap-3
-                    mb-4
-                "
-            >
+            <div className="page-header">
 
                 <div>
 
@@ -258,7 +249,7 @@ function Profile() {
 
                 <>
 
-                <Row className="g-4">
+                <Row className="g-4 profile-main-row">
 
                     <Col
                         xs={12}
@@ -270,6 +261,7 @@ function Profile() {
                                 border-0
                                 shadow-sm
                                 h-100
+                                profile-identity-card
                             "
                         >
 
@@ -291,12 +283,8 @@ function Profile() {
                                         align-items-center
                                         justify-content-center
                                         mb-3
+                                        profile-avatar
                                     "
-                                    style={{
-                                        width: "90px",
-                                        height: "90px",
-                                        fontSize: "2rem"
-                                    }}
                                 >
 
                                     {
@@ -309,7 +297,7 @@ function Profile() {
                                 </div>
 
 
-                                <h4 className="fw-bold mb-1">
+                                <h4 className="fw-bold mb-1 profile-display-name">
                                     {
                                         profile.name ||
                                         "User"
@@ -317,7 +305,7 @@ function Profile() {
                                 </h4>
 
 
-                                <p className="text-muted mb-0">
+                                <p className="text-muted mb-0 profile-display-name">
                                     {
                                         profile.email ||
                                         "-"
@@ -341,6 +329,7 @@ function Profile() {
                                 border-0
                                 shadow-sm
                                 h-100
+                                profile-info-card
                             "
                         >
 
@@ -356,7 +345,7 @@ function Profile() {
                                 </h5>
 
 
-                                <Row className="g-4">
+                                <Row className="g-4 profile-main-row">
 
                                     <Col
                                         xs={12}
@@ -372,6 +361,7 @@ function Profile() {
                                             className="
                                                 fw-semibold
                                                 mt-1
+                                                profile-info-value
                                             "
                                         >
                                             {
@@ -397,6 +387,7 @@ function Profile() {
                                             className="
                                                 fw-semibold
                                                 mt-1
+                                                profile-info-value
                                             "
                                         >
                                             {
@@ -423,6 +414,7 @@ function Profile() {
                                             className="
                                                 fw-semibold
                                                 mt-1
+                                                profile-info-value
                                             "
                                         >
                                             {
@@ -450,6 +442,7 @@ function Profile() {
                                             className="
                                                 fw-semibold
                                                 mt-1
+                                                profile-info-value
                                             "
                                         >
                                             {formatDate(
@@ -476,6 +469,7 @@ function Profile() {
                                             className="
                                                 fw-semibold
                                                 mt-1
+                                                profile-info-value
                                             "
                                         >
                                             {formatDate(
