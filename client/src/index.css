@@ -15,7 +15,9 @@ body,
 
 body {
     margin: 0;
-    overflow-x: hidden;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #212529;
 }
 
 
@@ -52,16 +54,13 @@ body {
 
 .app-content h2 {
     font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
 }
 
 
 .card {
     border-radius: 12px;
-}
-
-
-.card-body {
-    min-width: 0;
 }
 
 
@@ -74,17 +73,6 @@ canvas {
 
 .row {
     min-width: 0;
-}
-
-
-[class*="col-"] {
-    min-width: 0;
-}
-
-
-.form-control,
-.form-select {
-    max-width: 100%;
 }
 
 
@@ -103,6 +91,175 @@ canvas {
     align-items: center;
     gap: 0.5rem;
     flex-wrap: wrap;
+}
+
+
+/* =========================
+   Global UI Consistency
+========================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.25;
+}
+
+
+p {
+    line-height: 1.6;
+}
+
+
+small,
+.small {
+    line-height: 1.45;
+}
+
+
+/* Page Headers */
+
+.page-header h2 {
+    margin-bottom: 0.25rem;
+}
+
+
+.page-header p {
+    max-width: 720px;
+}
+
+
+/* Cards */
+
+.card-body {
+    min-width: 0;
+    padding: 1.25rem;
+}
+
+
+.card-title,
+.card h5 {
+    line-height: 1.3;
+}
+
+
+/* Forms */
+
+.form-control,
+.form-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+.form-control,
+.form-select,
+.input-group > .form-control,
+.input-group > .form-select {
+    min-height: 42px;
+}
+
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+
+textarea.form-control {
+    min-height: auto;
+}
+
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow:
+        0 0 0 0.2rem
+        rgba(13, 110, 253, 0.15);
+}
+
+
+/* Buttons */
+
+.btn {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+}
+
+
+.btn-sm {
+    min-height: 31px;
+}
+
+
+.btn:disabled,
+.btn.disabled {
+    cursor: not-allowed;
+}
+
+
+/* Tables */
+
+.table {
+    margin-bottom: 0;
+}
+
+
+.table th {
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+
+.table td {
+    vertical-align: middle;
+}
+
+
+/* Badges */
+
+.badge {
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+
+/* Alerts */
+
+.alert {
+    overflow-wrap: anywhere;
+}
+
+
+/* Modals */
+
+.modal-title {
+    line-height: 1.3;
+}
+
+
+.modal-body {
+    overflow-wrap: anywhere;
+}
+
+
+/* Sections */
+
+.page-section {
+    margin-bottom: 1.5rem;
+}
+
+
+.page-section:last-child {
+    margin-bottom: 0;
 }
 
 
