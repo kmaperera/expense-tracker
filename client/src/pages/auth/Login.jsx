@@ -9,9 +9,11 @@ import {
 
 import {
     Alert,
+    Button,
     Card,
     Col,
     Form,
+    InputGroup,
     Row
 } from "react-bootstrap";
 
@@ -53,6 +55,11 @@ function Login() {
 
     const [error, setError] =
         useState("");
+
+    const [
+        showPassword,
+        setShowPassword
+    ] = useState(false);
 
 
     const handleChange = (event) => {
@@ -134,27 +141,57 @@ function Login() {
 
 
     return (
-        <Row className="justify-content-center">
+        <Row
+            className="
+                justify-content-center
+                auth-row
+            "
+        >
 
             <Col
                 xs={12}
                 sm={10}
-                md={7}
-                lg={5}
-                xl={4}
+                md={8}
+                lg={6}
+                xl={5}
+                xxl={4}
             >
 
-                <Card className="border-0 shadow-sm">
+                <Card
+                    className="
+                        border-0
+                        shadow-sm
+                        auth-card
+                    "
+                >
 
-                    <Card.Body className="p-4 p-md-5">
+                    <Card.Body className="auth-card-body">
 
-                        <div className="text-center mb-4">
+                        <div
+                            className="
+                                text-center
+                                mb-4
+                                auth-heading
+                            "
+                        >
 
-                            <h2 className="fw-bold mb-2">
+                            <h2
+                                className="
+                                    fw-bold
+                                    mb-2
+                                    auth-title
+                                "
+                            >
                                 Welcome Back
                             </h2>
 
-                            <p className="text-muted mb-0">
+                            <p
+                                className="
+                                    text-muted
+                                    mb-0
+                                    auth-subtitle
+                                "
+                            >
                                 Sign in to manage your finances
                             </p>
 
@@ -162,7 +199,10 @@ function Login() {
 
 
                         {error && (
-                            <Alert variant="danger">
+                            <Alert
+                                variant="danger"
+                                className="auth-alert"
+                            >
                                 {error}
                             </Alert>
                         )}
@@ -194,6 +234,7 @@ function Login() {
                                     }
                                     placeholder="Enter your email"
                                     required
+                                    disabled={loading}
                                 />
 
                             </Form.Group>
@@ -208,18 +249,46 @@ function Login() {
                                     Password
                                 </Form.Label>
 
-                                <Form.Control
-                                    type="password"
-                                    name="password"
-                                    value={
-                                        formData.password
-                                    }
-                                    onChange={
-                                        handleChange
-                                    }
-                                    placeholder="Enter your password"
-                                    required
-                                />
+                                <InputGroup className="auth-password-input">
+
+                                    <Form.Control
+                                        type={
+                                            showPassword
+                                                ? "text"
+                                                : "password"
+                                        }
+                                        name="password"
+                                        value={
+                                            formData.password
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                        placeholder="Enter your password"
+                                        required
+                                        disabled={loading}
+                                    />
+
+
+                                    <Button
+                                        type="button"
+                                        variant="outline-secondary"
+                                        onClick={() =>
+                                            setShowPassword(
+                                                (previous) =>
+                                                    !previous
+                                            )
+                                        }
+                                        disabled={loading}
+                                    >
+                                        {
+                                            showPassword
+                                                ? "Hide"
+                                                : "Show"
+                                        }
+                                    </Button>
+
+                                </InputGroup>
 
                             </Form.Group>
 
@@ -227,7 +296,7 @@ function Login() {
                             <LoadingButton
                                 type="submit"
                                 variant="primary"
-                                className="w-100 py-2"
+                                className="w-100 auth-submit-button"
                                 loading={loading}
                                 loadingText="Signing In..."
                             >
@@ -237,7 +306,13 @@ function Login() {
                         </Form>
 
 
-                        <div className="text-center mt-4">
+                        <div
+                            className="
+                                text-center
+                                mt-4
+                                auth-footer
+                            "
+                        >
 
                             <span className="text-muted">
                                 Don't have an account?{" "}

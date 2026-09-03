@@ -9,9 +9,11 @@ import {
 
 import {
     Alert,
+    Button,
     Card,
     Col,
     Form,
+    InputGroup,
     Row
 } from "react-bootstrap";
 
@@ -51,6 +53,17 @@ function Register() {
     const [success, setSuccess] =
         useState("");
 
+    const [
+        showPassword,
+        setShowPassword
+    ] = useState(false);
+
+
+    const [
+        showConfirmPassword,
+        setShowConfirmPassword
+    ] = useState(false);
+
 
     const handleChange = (event) => {
 
@@ -78,6 +91,21 @@ function Register() {
 
 
         if (
+            !formData.name.trim() ||
+            !formData.email.trim() ||
+            !formData.password ||
+            !formData.confirmPassword
+        ) {
+
+            setError(
+                "Please complete all required fields."
+            );
+
+            return;
+
+        }
+
+        if (
             formData.password !==
             formData.confirmPassword
         ) {
@@ -97,10 +125,10 @@ function Register() {
             const registrationData = {
 
                 name:
-                    formData.name,
+                    formData.name.trim(),
 
                 email:
-                    formData.email,
+                    formData.email.trim(),
 
                 password:
                     formData.password
@@ -146,27 +174,39 @@ function Register() {
 
 
     return (
-        <Row className="justify-content-center">
+        <Row
+            className="
+                justify-content-center
+                auth-row
+            "
+        >
 
             <Col
                 xs={12}
                 sm={10}
-                md={7}
-                lg={5}
-                xl={4}
+                md={8}
+                lg={6}
+                xl={5}
+                xxl={4}
             >
 
-                <Card className="border-0 shadow-sm">
+                <Card
+                    className="
+                        border-0
+                        shadow-sm
+                        auth-card
+                    "
+                >
 
-                    <Card.Body className="p-4 p-md-5">
+                    <Card.Body className="auth-card-body">
 
-                        <div className="text-center mb-4">
+                        <div className="text-center mb-4 auth-heading">
 
-                            <h2 className="fw-bold mb-2">
+                            <h2 className="fw-bold mb-2 auth-title">
                                 Create Account
                             </h2>
 
-                            <p className="text-muted mb-0">
+                            <p className="text-muted mb-0 auth-subtitle">
                                 Start managing your finances today
                             </p>
 
@@ -174,14 +214,20 @@ function Register() {
 
 
                         {error && (
-                            <Alert variant="danger">
+                            <Alert
+                                variant="danger"
+                                className="auth-alert"
+                            >
                                 {error}
                             </Alert>
                         )}
 
 
                         {success && (
-                            <Alert variant="success">
+                            <Alert
+                                variant="success"
+                                className="auth-alert"
+                            >
                                 {success}
                             </Alert>
                         )}
@@ -212,6 +258,7 @@ function Register() {
                                     }
                                     placeholder="Enter your full name"
                                     required
+                                    disabled={loading}
                                 />
 
                             </Form.Group>
@@ -236,6 +283,7 @@ function Register() {
                                     }
                                     placeholder="Enter your email"
                                     required
+                                    disabled={loading}
                                 />
 
                             </Form.Group>
@@ -249,18 +297,46 @@ function Register() {
                                     Password
                                 </Form.Label>
 
-                                <Form.Control
-                                    type="password"
-                                    name="password"
-                                    value={
-                                        formData.password
-                                    }
-                                    onChange={
-                                        handleChange
-                                    }
-                                    placeholder="Enter your password"
-                                    required
-                                />
+                                <InputGroup className="auth-password-input">
+
+                                    <Form.Control
+                                        type={
+                                            showPassword
+                                                ? "text"
+                                                : "password"
+                                        }
+                                        name="password"
+                                        value={
+                                            formData.password
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                        placeholder="Enter your password"
+                                        required
+                                        disabled={loading}
+                                    />
+
+
+                                    <Button
+                                        type="button"
+                                        variant="outline-secondary"
+                                        onClick={() =>
+                                            setShowPassword(
+                                                (previous) =>
+                                                    !previous
+                                            )
+                                        }
+                                        disabled={loading}
+                                    >
+                                        {
+                                            showPassword
+                                                ? "Hide"
+                                                : "Show"
+                                        }
+                                    </Button>
+
+                                </InputGroup>
 
                             </Form.Group>
 
@@ -273,18 +349,46 @@ function Register() {
                                     Confirm Password
                                 </Form.Label>
 
-                                <Form.Control
-                                    type="password"
-                                    name="confirmPassword"
-                                    value={
-                                        formData.confirmPassword
-                                    }
-                                    onChange={
-                                        handleChange
-                                    }
-                                    placeholder="Confirm your password"
-                                    required
-                                />
+                                <InputGroup className="auth-password-input">
+
+                                    <Form.Control
+                                        type={
+                                            showConfirmPassword
+                                                ? "text"
+                                                : "password"
+                                        }
+                                        name="confirmPassword"
+                                        value={
+                                            formData.confirmPassword
+                                        }
+                                        onChange={
+                                            handleChange
+                                        }
+                                        placeholder="Confirm your password"
+                                        required
+                                        disabled={loading}
+                                    />
+
+
+                                    <Button
+                                        type="button"
+                                        variant="outline-secondary"
+                                        onClick={() =>
+                                            setShowConfirmPassword(
+                                                (previous) =>
+                                                    !previous
+                                            )
+                                        }
+                                        disabled={loading}
+                                    >
+                                        {
+                                            showConfirmPassword
+                                                ? "Hide"
+                                                : "Show"
+                                        }
+                                    </Button>
+
+                                </InputGroup>
 
                             </Form.Group>
 
@@ -292,7 +396,7 @@ function Register() {
                             <LoadingButton
                                 type="submit"
                                 variant="primary"
-                                className="w-100 py-2"
+                                className="w-100 auth-submit-button"
                                 loading={loading}
                                 loadingText="Creating Account..."
                             >

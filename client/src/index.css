@@ -1590,3 +1590,172 @@ canvas {
     }
 
 }
+
+
+/* =========================
+   Authentication
+========================= */
+
+.auth-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bs-light);
+
+    padding: 2rem 1rem;
+}
+
+
+.auth-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+
+.auth-row {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+.auth-card {
+    min-width: 0;
+    border-radius: 1rem;
+}
+
+
+.auth-card-body {
+    padding: 2.5rem;
+}
+
+
+.auth-title {
+    line-height: 1.2;
+}
+
+
+.auth-subtitle {
+    line-height: 1.5;
+}
+
+
+.auth-alert {
+    overflow-wrap: anywhere;
+}
+
+
+.auth-password-input {
+    min-width: 0;
+}
+
+
+.auth-password-input .form-control {
+    min-width: 0;
+}
+
+
+.auth-password-input .btn {
+    min-width: 68px;
+}
+
+
+.auth-submit-button {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+
+.auth-footer {
+    line-height: 1.6;
+}
+
+
+/* Tablet */
+
+@media (max-width: 767.98px) {
+
+    .auth-layout {
+        align-items: flex-start;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+
+    .auth-card-body {
+        padding: 2rem;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+
+    .auth-layout {
+        padding:
+            1rem
+            0.75rem;
+    }
+
+
+    .auth-card {
+        border-radius: 0.85rem;
+    }
+
+
+    .auth-card-body {
+        padding: 1.5rem;
+    }
+
+
+    .auth-title {
+        font-size: 1.6rem;
+    }
+
+
+    .auth-subtitle {
+        font-size: 0.925rem;
+    }
+
+
+    .auth-password-input .btn {
+        min-width: 62px;
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+
+
+    .auth-footer {
+        font-size: 0.925rem;
+    }
+
+}
+
+
+/* Very small phones */
+
+@media (max-width: 359.98px) {
+
+    .auth-layout {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+
+    .auth-card-body {
+        padding: 1.25rem;
+    }
+
+
+    .auth-title {
+        font-size: 1.45rem;
+    }
+
+}
