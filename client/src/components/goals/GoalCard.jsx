@@ -158,6 +158,7 @@ function GoalCard({
                 h-100
                 border-0
                 shadow-sm
+                goal-card
             "
         >
 
@@ -170,15 +171,17 @@ function GoalCard({
                         align-items-start
                         gap-2
                         mb-3
+                        goal-card-header
                     "
                 >
 
-                    <div>
+                    <div className="goal-card-heading">
 
                         <h5
                             className="
                                 fw-semibold
                                 mb-1
+                                goal-card-title
                             "
                         >
                             {goal.title}
@@ -196,6 +199,7 @@ function GoalCard({
 
 
                     <Badge
+                        className="goal-status-badge"
                         bg={
                             getStatusVariant(
                                 goal.status
@@ -219,6 +223,7 @@ function GoalCard({
                             text-muted
                             small
                             mb-3
+                            goal-description
                         "
                     >
                         {goal.description}
@@ -233,7 +238,7 @@ function GoalCard({
                         Target Amount
                     </small>
 
-                    <div className="fw-semibold">
+                    <div className="fw-semibold goal-amount-value">
                         {formatCurrency(
                             goal.targetAmount
                         )}
@@ -271,7 +276,7 @@ function GoalCard({
 
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-4 goal-progress-section">
 
                     <div
                         className="
@@ -329,6 +334,7 @@ function GoalCard({
                         gap-2
                         mt-3
                         flex-wrap
+                        goal-card-actions
                     "
                 >
 

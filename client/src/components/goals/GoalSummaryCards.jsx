@@ -93,6 +93,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -109,7 +110,7 @@ function GoalSummaryCards({
                             </p>
 
 
-                            <h4 className="fw-bold mb-1">
+                            <h4 className="fw-bold mb-1 goal-summary-value">
                                 {totalGoals}
                             </h4>
 
@@ -136,6 +137,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -157,6 +159,7 @@ function GoalSummaryCards({
                                     fw-bold
                                     text-success
                                     mb-1
+                                    goal-summary-value
                                 "
                             >
                                 {completedGoals}
@@ -185,6 +188,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -206,6 +210,7 @@ function GoalSummaryCards({
                                     fw-bold
                                     text-primary
                                     mb-1
+                                    goal-summary-value
                                 "
                             >
                                 {inProgressGoals}
@@ -234,6 +239,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -255,6 +261,7 @@ function GoalSummaryCards({
                                     `
                                     fw-bold
                                     mb-1
+                                    goal-summary-value
                                     ${
                                         overdueGoals > 0
                                             ? "text-danger"
@@ -292,6 +299,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -308,7 +316,7 @@ function GoalSummaryCards({
                             </p>
 
 
-                            <h5 className="fw-bold mb-0">
+                            <h5 className="fw-bold mb-0 goal-summary-value">
                                 {formatCurrency(
                                     totalTargetAmount
                                 )}
@@ -331,6 +339,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -352,6 +361,7 @@ function GoalSummaryCards({
                                     fw-bold
                                     text-success
                                     mb-0
+                                    goal-summary-value
                                 "
                             >
                                 {formatCurrency(
@@ -376,6 +386,7 @@ function GoalSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            goal-summary-card
                         "
                     >
 
@@ -392,7 +403,7 @@ function GoalSummaryCards({
                             </p>
 
 
-                            <h5 className="fw-bold mb-0">
+                            <h5 className="fw-bold mb-0 goal-summary-value">
                                 {formatCurrency(
                                     totalRemainingAmount
                                 )}
@@ -412,6 +423,7 @@ function GoalSummaryCards({
                     border-0
                     shadow-sm
                     mt-3
+                    goal-overall-progress-card
                 "
             >
 
@@ -423,6 +435,7 @@ function GoalSummaryCards({
                             justify-content-between
                             align-items-center
                             mb-2
+                            goal-overall-progress-header
                         "
                     >
 
@@ -446,7 +459,7 @@ function GoalSummaryCards({
                         </div>
 
 
-                        <h5 className="fw-bold mb-0">
+                        <h5 className="fw-bold mb-0 goal-summary-value">
                             {
                                 overallProgressPercentage.toFixed(
                                     1

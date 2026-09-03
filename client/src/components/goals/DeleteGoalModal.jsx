@@ -5,8 +5,7 @@ import {
 import {
     Alert,
     Button,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -110,13 +109,16 @@ function DeleteGoalModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="goal-modal"
+            backdrop={
+                deleting
+                    ? "static"
+                    : true
+            }
         >
 
             <Modal.Header
@@ -156,6 +158,7 @@ function DeleteGoalModal({
                             bg-light
                             rounded
                             p-3
+                            goal-modal-summary
                         "
                     >
 
@@ -163,6 +166,7 @@ function DeleteGoalModal({
                             className="
                                 fw-semibold
                                 mb-2
+                                goal-modal-title
                             "
                         >
                             {goal.title}
@@ -213,7 +217,7 @@ function DeleteGoalModal({
             </Modal.Body>
 
 
-            <Modal.Footer>
+            <Modal.Footer className="goal-modal-footer">
 
                 <Button
                     variant="secondary"
@@ -229,13 +233,17 @@ function DeleteGoalModal({
 
 
                 <LoadingButton
-                    type="submit"
+                    type="button"
+                    variant="danger"
+                    onClick={
+                        handleDelete
+                    }
                     loading={
                         deleting
                     }
-                    loadingText="Updating..."
+                    loadingText="Deleting..."
                 >
-                    Save Changes
+                    Delete Goal
                 </LoadingButton>
 
             </Modal.Footer>

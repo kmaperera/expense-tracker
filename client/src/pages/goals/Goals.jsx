@@ -322,16 +322,7 @@ function Goals() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                    flex-wrap
-                    gap-3
-                    mb-4
-                "
-            >
+            <div className="page-header">
 
                 <div>
 
@@ -417,7 +408,12 @@ function Goals() {
 
                     ) : goalSummary ? (
 
-                        <div className="mb-4">
+                        <div
+                            className="
+                                mb-4
+                                goal-summary-section
+                            "
+                        >
 
                             <GoalSummaryCards
                                 summary={goalSummary}

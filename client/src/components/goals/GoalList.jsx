@@ -51,7 +51,7 @@ function GoalList({
 
 
     return (
-        <Row className="g-3">
+        <Row className="g-3 goal-list">
 
             {goals.map(
                 (goal) => (

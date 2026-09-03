@@ -187,13 +187,16 @@ function UpdateGoalProgressModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="goal-modal"
+            backdrop={
+                submitting
+                    ? "static"
+                    : true
+            }
         >
 
             <Form
@@ -232,6 +235,7 @@ function UpdateGoalProgressModal({
                             rounded
                             p-3
                             mb-3
+                            goal-modal-summary
                         "
                     >
 
@@ -239,6 +243,7 @@ function UpdateGoalProgressModal({
                             className="
                                 fw-semibold
                                 mb-2
+                                goal-modal-title
                             "
                         >
                             {goal.title}
@@ -326,7 +331,7 @@ function UpdateGoalProgressModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="goal-modal-footer">
 
                     <Button
                         variant="secondary"

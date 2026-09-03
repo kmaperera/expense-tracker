@@ -7,8 +7,7 @@ import {
     Alert,
     Button,
     Form,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -272,13 +271,16 @@ function EditGoalModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="goal-modal"
+            backdrop={
+                submitting
+                    ? "static"
+                    : true
+            }
         >
 
             <Form
@@ -446,7 +448,7 @@ function EditGoalModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="goal-modal-footer">
 
                     <Button
                         variant="secondary"

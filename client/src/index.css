@@ -1208,3 +1208,137 @@ canvas {
     }
 
 }
+
+/* =========================
+        Goals
+========================= */
+
+.goal-summary-section {
+    min-width: 0;
+}
+
+.goal-summary-card,
+.goal-overall-progress-card {
+    min-width: 0;
+}
+
+.goal-summary-value {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+
+.goal-list {
+    min-width: 0;
+}
+
+.goal-card {
+    min-width: 0;
+}
+
+
+.goal-card-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+
+.goal-card-title {
+    overflow-wrap: anywhere;
+}
+
+
+.goal-status-badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+.goal-description {
+    overflow-wrap: anywhere;
+}
+
+
+.goal-amount-value {
+    overflow-wrap: anywhere;
+}
+
+
+.goal-progress-section {
+    min-width: 0;
+}
+
+/* Goals Modals */
+
+.goal-modal .modal-content {
+    min-width: 0;
+}
+
+
+.goal-modal-footer {
+    gap: 0.5rem;
+}
+
+
+.goal-modal-title {
+    overflow-wrap: anywhere;
+}
+
+
+.goal-modal-summary {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 575.98px) {
+
+    .goal-summary-card .card-body,
+    .goal-overall-progress-card .card-body {
+        padding: 1rem;
+    }
+
+
+    .goal-summary-value {
+        font-size: 1.2rem;
+    }
+
+
+    .goal-overall-progress-header {
+        align-items: flex-start !important;
+        gap: 1rem;
+    }
+
+    .goal-card .card-body {
+        padding: 1rem;
+    }
+
+
+    .goal-card-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+
+    .goal-card-actions {
+        width: 100%;
+    }
+
+
+    .goal-card-actions .btn {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .goal-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+
+    .goal-modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+
+}
