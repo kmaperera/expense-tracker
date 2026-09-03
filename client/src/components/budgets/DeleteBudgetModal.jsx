@@ -5,8 +5,7 @@ import {
 import {
     Alert,
     Button,
-    Modal,
-    Spinner
+    Modal
 } from "react-bootstrap";
 
 import {
@@ -118,6 +117,8 @@ function DeleteBudgetModal({
             show={show}
             onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="budget-modal"
             backdrop={
                 deleting
                     ? "static"
@@ -168,7 +169,12 @@ function DeleteBudgetModal({
                                 Category
                             </span>
 
-                            <div className="fw-semibold">
+                            <div
+                                className="
+                                    fw-semibold
+                                    budget-modal-category-name
+                                "
+                            >
                                 {
                                     budget.category
                                         ?.name ||
@@ -185,7 +191,7 @@ function DeleteBudgetModal({
                                 Budget Amount
                             </span>
 
-                            <div className="fw-semibold">
+                            <div className="fw-semibold budget-modal-amount">
                                 {
                                     formatCurrency(
                                         budget.amount
@@ -214,7 +220,7 @@ function DeleteBudgetModal({
             </Modal.Body>
 
 
-            <Modal.Footer>
+            <Modal.Footer className="budget-modal-footer">
 
                 <Button
                     variant="secondary"

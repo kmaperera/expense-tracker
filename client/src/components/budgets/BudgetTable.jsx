@@ -91,16 +91,23 @@ function BudgetTable({
                 rounded
                 shadow-sm
                 p-3
+                budget-table-card
             "
         >
 
-            <div className="table-responsive">
+            <div
+                className="
+                    table-responsive
+                    budget-table-wrapper
+                "
+            >
 
                 <Table
                     hover
                     className="
                         align-middle
                         mb-0
+                        budget-table
                     "
                 >
 
@@ -120,15 +127,11 @@ function BudgetTable({
                                 Progress
                             </th>
 
-                            <th>
-                                Start Date
+                            <th className="d-none d-md-table-cell">
+                                Period
                             </th>
 
-                            <th>
-                                End Date
-                            </th>
-
-                            <th>
+                            <th className="d-none d-lg-table-cell">
                                 Type
                             </th>
 
@@ -194,7 +197,7 @@ function BudgetTable({
                                         }
                                     >
 
-                                    <td>
+                                    <td className="budget-category-column budget-category-name">
 
                                         <span className="fw-semibold">
                                             {
@@ -207,7 +210,7 @@ function BudgetTable({
                                     </td>
 
 
-                                    <td>
+                                    <td className="budget-amount-column">
 
                                         <span className="fw-semibold">
                                             {formatCurrency(
@@ -218,11 +221,7 @@ function BudgetTable({
                                     </td>
 
 
-                                    <td
-                                        style={{
-                                            minWidth: "200px"
-                                        }}
-                                    >
+                                    <td className="budget-progress-column">
 
                                         {spending ? (
 
@@ -291,21 +290,24 @@ function BudgetTable({
                                     </td>
 
 
-                                    <td>
-                                        {formatDate(
-                                            budget.startDate
-                                        )}
+                                    <td className="d-none d-md-table-cell budget-period-column">
+
+                                        <div className="small">
+                                            {formatDate(
+                                                budget.startDate
+                                            )}
+
+                                            {" - "}
+
+                                            {formatDate(
+                                                budget.endDate
+                                            )}
+                                        </div>
+
                                     </td>
 
 
-                                    <td>
-                                        {formatDate(
-                                            budget.endDate
-                                        )}
-                                    </td>
-
-
-                                    <td>
+                                    <td className="d-none d-lg-table-cell">
 
                                         <Badge bg="danger">
                                             {
@@ -318,13 +320,19 @@ function BudgetTable({
                                     </td>
 
 
-                                    <td className="text-end">
+                                    <td
+                                        className="
+                                            text-end
+                                            budget-actions-column
+                                        "
+                                    >
 
                                         <div
                                             className="
                                                 d-flex
                                                 justify-content-end
                                                 gap-2
+                                                budget-table-actions
                                             "
                                         >
 

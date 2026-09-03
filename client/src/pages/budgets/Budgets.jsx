@@ -433,16 +433,7 @@ function Budgets() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                    flex-wrap
-                    gap-3
-                    mb-4
-                "
-            >
+            <div className="page-header">
 
                 <div>
 
@@ -528,7 +519,12 @@ function Budgets() {
 
                     ) : (
 
-                        <div className="mb-4">
+                        <div
+                            className="
+                                mb-4
+                                budget-section
+                            "
+                        >
 
                             <BudgetSummaryCards
                                 summary={
@@ -560,7 +556,12 @@ function Budgets() {
 
                     ) : (
 
-                        <div className="mb-4">
+                        <div
+                            className="
+                                mb-4
+                                budget-section
+                            "
+                        >
 
                             <SpendingAlerts
                                 data={
@@ -590,7 +591,12 @@ function Budgets() {
 
                     {!budgetVsActualError && (
 
-                        <div className="mt-4">
+                        <div
+                            className="
+                                mb-4
+                                budget-section
+                            "
+                        >
 
                             <BudgetVsActualTable
                                 budgets={

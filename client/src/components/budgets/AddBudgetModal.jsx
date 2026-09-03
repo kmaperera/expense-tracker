@@ -296,6 +296,8 @@ function AddBudgetModal({
             show={show}
             onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="budget-modal"
             backdrop={
                 submitting
                     ? "static"
@@ -361,6 +363,7 @@ function AddBudgetModal({
                                     handleChange
                                 }
                                 required
+                                disabled={submitting}
                             >
 
                                 <option value="">
@@ -413,6 +416,7 @@ function AddBudgetModal({
                             }
                             placeholder="Enter budget amount"
                             required
+                            disabled={submitting}
                         />
 
                     </Form.Group>
@@ -434,6 +438,7 @@ function AddBudgetModal({
                                 handleChange
                             }
                             required
+                            disabled={submitting}
                         />
 
                     </Form.Group>
@@ -459,6 +464,7 @@ function AddBudgetModal({
                                 undefined
                             }
                             required
+                            disabled={submitting}
                         />
 
                     </Form.Group>
@@ -466,7 +472,7 @@ function AddBudgetModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="budget-modal-footer">
 
                     <Button
                         variant="secondary"

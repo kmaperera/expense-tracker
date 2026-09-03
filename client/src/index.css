@@ -946,3 +946,265 @@ canvas {
     }
 
 }
+
+/* =========================
+   Budgets
+========================= */
+
+.budget-section {
+    min-width: 0;
+}
+
+.budget-summary-card {
+    min-width: 0;
+}
+
+
+.budget-summary-value {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.budget-alerts {
+    min-width: 0;
+}
+
+
+.budget-alert-content {
+    min-width: 0;
+    flex: 1 1 240px;
+    overflow-wrap: anywhere;
+}
+
+
+.budget-alert-details {
+    overflow-wrap: anywhere;
+}
+
+.budget-table-card {
+    min-width: 0;
+}
+
+
+.budget-table-wrapper {
+    width: 100%;
+}
+
+
+.budget-table {
+    min-width: 780px;
+}
+
+
+.budget-category-column {
+    min-width: 140px;
+    max-width: 240px;
+}
+
+
+.budget-category-name {
+    overflow-wrap: anywhere;
+}
+
+
+.budget-amount-column,
+.budget-period-column,
+.budget-actions-column {
+    white-space: nowrap;
+}
+
+
+.budget-progress-column {
+    min-width: 190px;
+}
+
+
+.budget-table-actions {
+    gap: 0.4rem;
+}
+
+.budget-vs-card {
+    min-width: 0;
+}
+
+
+.budget-vs-table-wrapper {
+    width: 100%;
+}
+
+
+.budget-vs-table {
+    min-width: 820px;
+}
+
+
+.budget-vs-utilization-column {
+    min-width: 170px;
+}
+
+
+.budget-vs-currency-column {
+    white-space: nowrap;
+}
+
+
+/* Budget Modals */
+
+.budget-modal .modal-content {
+    min-width: 0;
+}
+
+
+.budget-modal-footer {
+    gap: 0.5rem;
+}
+
+
+.budget-modal-category-name {
+    overflow-wrap: anywhere;
+}
+
+
+.budget-modal-amount {
+    overflow-wrap: anywhere;
+}
+
+
+@media (max-width: 991.98px) {
+
+    .budget-table {
+        min-width: 680px;
+    }
+
+    .budget-vs-table {
+        min-width: 670px;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .budget-table {
+        min-width: 600px;
+    }
+
+    .budget-vs-table {
+        min-width: 600px;
+    }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+    .budget-section {
+        width: 100%;
+    }
+
+    .budget-summary-card .card-body {
+        padding: 1rem;
+    }
+
+
+    .budget-summary-value {
+        font-size: 1.2rem;
+    }
+
+    .budget-alerts-header {
+        align-items: stretch !important;
+    }
+
+
+    .budget-alert-summary {
+        width: 100%;
+    }
+
+
+    .budget-alert-summary .badge {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.5rem;
+    }
+
+
+    .budget-alert-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .budget-table-card {
+        padding: 0.75rem !important;
+    }
+
+
+    .budget-table {
+        min-width: 560px;
+        font-size: 0.875rem;
+    }
+
+
+    .budget-table th,
+    .budget-table td {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+
+
+    .budget-category-column {
+        min-width: 105px;
+        max-width: 150px;
+    }
+
+
+    .budget-progress-column {
+        min-width: 160px;
+    }
+
+
+    .budget-table-actions {
+        gap: 0.25rem;
+    }
+
+
+    .budget-table-actions .btn {
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+        font-size: 0.75rem;
+    }
+
+    .budget-vs-card {
+        padding: 0.75rem !important;
+    }
+
+
+    .budget-vs-table {
+        min-width: 550px;
+        font-size: 0.875rem;
+    }
+
+
+    .budget-vs-table th,
+    .budget-vs-table td {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+
+
+    .budget-vs-utilization-column {
+        min-width: 145px;
+    }
+
+    .budget-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+
+    .budget-modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+
+}

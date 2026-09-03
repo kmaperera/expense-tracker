@@ -84,6 +84,7 @@ function BudgetSummaryCards({
                         h-100
                         border-0
                         shadow-sm
+                        budget-summary-card
                     "
                 >
 
@@ -104,6 +105,7 @@ function BudgetSummaryCards({
                             className="
                                 fw-bold
                                 mb-0
+                                budget-summary-value
                             "
                         >
                             {formatCurrency(
@@ -129,6 +131,7 @@ function BudgetSummaryCards({
                         h-100
                         border-0
                         shadow-sm
+                        budget-summary-card
                     "
                 >
 
@@ -149,6 +152,7 @@ function BudgetSummaryCards({
                             className="
                                 fw-bold
                                 mb-0
+                                budget-summary-value
                             "
                         >
                             {formatCurrency(
@@ -174,6 +178,7 @@ function BudgetSummaryCards({
                         h-100
                         border-0
                         shadow-sm
+                        budget-summary-card
                     "
                 >
 
@@ -195,6 +200,7 @@ function BudgetSummaryCards({
                                 `
                                 fw-bold
                                 mb-1
+                                budget-summary-value
                                 ${
                                     totalVariance >= 0
                                         ? "text-success"
@@ -235,6 +241,7 @@ function BudgetSummaryCards({
                         h-100
                         border-0
                         shadow-sm
+                        budget-summary-card
                     "
                 >
 
@@ -264,6 +271,7 @@ function BudgetSummaryCards({
                                 className="
                                     fw-bold
                                     mb-0
+                                    budget-summary-value
                                 "
                             >
                                 {

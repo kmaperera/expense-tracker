@@ -104,7 +104,7 @@ function SpendingAlerts({
 
 
     return (
-        <div>
+        <div className="budget-alerts">
 
             <div
                 className="
@@ -114,6 +114,7 @@ function SpendingAlerts({
                     flex-wrap
                     gap-2
                     mb-3
+                    budget-alerts-header
                 "
             >
 
@@ -136,6 +137,7 @@ function SpendingAlerts({
                         d-flex
                         gap-2
                         flex-wrap
+                        budget-alert-summary
                     "
                 >
 
@@ -186,6 +188,7 @@ function SpendingAlerts({
                                 align-items-start
                                 flex-wrap
                                 gap-2
+                                budget-alert-content
                             "
                         >
 
@@ -212,7 +215,7 @@ function SpendingAlerts({
                                 </div>
 
 
-                                <div className="small">
+                                <div className="small budget-alert-details">
 
                                     Budgeted:{" "}
                                     <strong>

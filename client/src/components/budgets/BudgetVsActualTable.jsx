@@ -108,6 +108,7 @@ function BudgetVsActualTable({
                 rounded
                 shadow-sm
                 p-3
+                budget-vs-card
             "
         >
 
@@ -132,6 +133,7 @@ function BudgetVsActualTable({
                     className="
                         align-middle
                         mb-0
+                        budget-vs-table
                     "
                 >
 
@@ -143,27 +145,23 @@ function BudgetVsActualTable({
                                 Category
                             </th>
 
-                            <th>
+                            <th className="d-none d-lg-table-cell">
                                 Period
                             </th>
 
-                            <th>
+                            <th className="budget-vs-currency-column">
                                 Budgeted
                             </th>
 
-                            <th>
+                            <th className="budget-vs-currency-column">
                                 Actual
                             </th>
 
-                            <th>
+                            <th className="d-none d-md-table-cell">
                                 Variance
                             </th>
 
-                            <th
-                                style={{
-                                    minWidth: "180px"
-                                }}
-                            >
+                            <th className="budget-vs-utilization-column">
                                 Utilization
                             </th>
 
@@ -222,7 +220,7 @@ function BudgetVsActualTable({
                                         </td>
 
 
-                                        <td>
+                                        <td className="d-none d-lg-table-cell budget-period-column">
 
                                             <div className="small">
 
@@ -241,7 +239,7 @@ function BudgetVsActualTable({
                                         </td>
 
 
-                                        <td>
+                                        <td className="budget-vs-currency-column">
 
                                             {formatCurrency(
                                                 budget.budgeted
@@ -250,7 +248,7 @@ function BudgetVsActualTable({
                                         </td>
 
 
-                                        <td>
+                                        <td className="budget-vs-currency-column">
 
                                             {formatCurrency(
                                                 budget.actual
@@ -259,7 +257,7 @@ function BudgetVsActualTable({
                                         </td>
 
 
-                                        <td>
+                                        <td className="d-none d-md-table-cell">
 
                                             <span
                                                 className={
@@ -280,7 +278,7 @@ function BudgetVsActualTable({
                                         </td>
 
 
-                                        <td>
+                                        <td className="budget-vs-utilization-column">
 
                                             <div
                                                 className="
