@@ -1342,3 +1342,111 @@ canvas {
     }
 
 }
+
+/* =========================
+    Recurring Transactions
+========================= */
+.recurring-summary-section {
+    min-width: 0;
+}
+
+.recurring-summary-card {
+    min-width: 0;
+}
+
+.recurring-summary-value {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.recurring-transaction-list {
+    min-width: 0;
+}
+
+.recurring-card {
+    min-width: 0;
+}
+
+.recurring-card-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.recurring-card-title,
+.recurring-category-name,
+.recurring-description,
+.recurring-status-message {
+    overflow-wrap: anywhere;
+}
+
+.recurring-card-amount {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.recurring-date-value {
+    overflow-wrap: anywhere;
+}
+
+.recurring-modal .modal-content {
+    min-width: 0;
+}
+
+
+.recurring-modal-title,
+.recurring-modal-summary {
+    overflow-wrap: anywhere;
+}
+
+
+.recurring-modal-footer {
+    gap: 0.5rem;
+}
+
+
+@media (max-width: 575.98px) {
+
+    .recurring-summary-card .card-body {
+        padding: 1rem;
+    }
+
+    .recurring-summary-value {
+        font-size: 1.2rem;
+    }
+
+    .recurring-card .card-body {
+        padding: 1rem;
+    }
+
+    .recurring-card-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .recurring-card-amount {
+        text-align: start !important;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .recurring-card-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .recurring-card-actions .btn {
+        width: 100%;
+    }
+
+    .recurring-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+
+    .recurring-modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+
+}

@@ -380,13 +380,16 @@ function EditRecurringTransactionModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="recurring-modal"
+            backdrop={
+                submitting
+                    ? "static"
+                    : true
+            }
         >
 
             <Form
@@ -614,6 +617,14 @@ function EditRecurringTransactionModal({
                             onChange={
                                 handleChange
                             }
+                            min={
+                                formData.startDate ||
+                                undefined
+                            }
+                            max={
+                                formData.endDate ||
+                                undefined
+                            }
                             disabled={
                                 submitting
                             }
@@ -639,6 +650,10 @@ function EditRecurringTransactionModal({
                             }
                             onChange={
                                 handleChange
+                            }
+                            min={
+                                formData.startDate ||
+                                undefined
                             }
                             disabled={
                                 submitting
@@ -706,7 +721,7 @@ function EditRecurringTransactionModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="recurring-modal-footer">
 
                     <Button
                         variant="secondary"

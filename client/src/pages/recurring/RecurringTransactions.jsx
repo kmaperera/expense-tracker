@@ -403,13 +403,7 @@ function RecurringTransactions() {
     return (
         <div>
 
-            <div
-                className="
-                    d-flex
-                    gap-2
-                    flex-wrap
-                "
-            >
+            <div className="page-header">
 
                 <LoadingButton
                     variant="outline-success"
@@ -505,7 +499,12 @@ function RecurringTransactions() {
 
                     ) : recurringSummary ? (
 
-                        <div className="mb-4">
+                        <div
+                            className="
+                                mb-4
+                                recurring-summary-section
+                            "
+                        >
 
                             <RecurringSummaryCards
                                 summary={

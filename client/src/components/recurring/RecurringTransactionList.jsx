@@ -50,7 +50,7 @@ function RecurringTransactionList({
 
 
     return (
-        <Row className="g-3">
+        <Row className="g-3 recurring-transaction-list">
 
             {recurringTransactions.map(
                 (recurring) => (

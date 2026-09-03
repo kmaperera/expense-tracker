@@ -85,6 +85,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -101,7 +102,7 @@ function RecurringSummaryCards({
                             </p>
 
 
-                            <h4 className="fw-bold mb-1">
+                            <h4 className="fw-bold mb-1 recurring-summary-value">
                                 {
                                     totalRecurringTransactions
                                 }
@@ -130,6 +131,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -151,6 +153,7 @@ function RecurringSummaryCards({
                                     fw-bold
                                     text-success
                                     mb-1
+                                    recurring-summary-value
                                 "
                             >
                                 {
@@ -181,6 +184,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -202,6 +206,7 @@ function RecurringSummaryCards({
                                     `
                                     fw-bold
                                     mb-1
+                                    recurring-summary-value
                                     ${
                                         dueRecurringTransactions > 0
                                             ? "text-danger"
@@ -238,6 +243,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -259,6 +265,7 @@ function RecurringSummaryCards({
                                     fw-bold
                                     text-primary
                                     mb-1
+                                    recurring-summary-value
                                 "
                             >
                                 {
@@ -293,6 +300,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -309,7 +317,7 @@ function RecurringSummaryCards({
                             </p>
 
 
-                            <h5 className="fw-bold mb-1">
+                            <h5 className="fw-bold mb-1 recurring-summary-value">
                                 {
                                     inactiveRecurringTransactions
                                 }
@@ -338,6 +346,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -354,7 +363,7 @@ function RecurringSummaryCards({
                             </p>
 
 
-                            <h5 className="fw-bold mb-1">
+                            <h5 className="fw-bold mb-1 recurring-summary-value">
                                 {
                                     endedRecurringTransactions
                                 }
@@ -383,6 +392,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -404,6 +414,7 @@ function RecurringSummaryCards({
                                     fw-bold
                                     text-success
                                     mb-1
+                                    recurring-summary-value
                                 "
                             >
                                 {formatCurrency(
@@ -434,6 +445,7 @@ function RecurringSummaryCards({
                             h-100
                             border-0
                             shadow-sm
+                            recurring-summary-card
                         "
                     >
 
@@ -455,6 +467,7 @@ function RecurringSummaryCards({
                                     fw-bold
                                     text-danger
                                     mb-1
+                                    recurring-summary-value
                                 "
                             >
                                 {formatCurrency(

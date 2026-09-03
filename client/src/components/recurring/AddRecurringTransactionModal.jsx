@@ -352,13 +352,16 @@ function AddRecurringTransactionModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="recurring-modal"
+            backdrop={
+                submitting
+                    ? "static"
+                    : true
+            }
         >
 
             <Form
@@ -582,15 +585,17 @@ function AddRecurringTransactionModal({
                         <Form.Control
                             type="date"
                             name="nextRunDate"
-                            value={
-                                formData.nextRunDate
+                            value={formData.nextRunDate}
+                            onChange={handleChange}
+                            min={
+                                formData.startDate ||
+                                undefined
                             }
-                            onChange={
-                                handleChange
+                            max={
+                                formData.endDate ||
+                                undefined
                             }
-                            disabled={
-                                submitting
-                            }
+                            disabled={submitting}
                         />
 
                     </Form.Group>
@@ -613,6 +618,10 @@ function AddRecurringTransactionModal({
                             }
                             onChange={
                                 handleChange
+                            }
+                            min={
+                                formData.startDate ||
+                                undefined
                             }
                             disabled={
                                 submitting
@@ -681,7 +690,7 @@ function AddRecurringTransactionModal({
                 </Modal.Body>
 
 
-                <Modal.Footer>
+                <Modal.Footer className="recurring-modal-footer">
 
                     <Button
                         variant="secondary"

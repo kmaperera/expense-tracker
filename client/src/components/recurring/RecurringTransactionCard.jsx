@@ -131,6 +131,7 @@ function RecurringTransactionCard({
                 h-100
                 border-0
                 shadow-sm
+                recurring-card
             "
         >
 
@@ -143,15 +144,17 @@ function RecurringTransactionCard({
                         align-items-start
                         gap-2
                         mb-3
+                        recurring-card-header
                     "
                 >
 
-                    <div>
+                    <div className="recurring-card-heading">
 
                         <h5
                             className="
                                 fw-semibold
                                 mb-1
+                                recurring-card-title
                             "
                         >
                             {recurring.title}
@@ -163,6 +166,7 @@ function RecurringTransactionCard({
                                 d-flex
                                 gap-2
                                 flex-wrap
+                                recurring-card-badges
                             "
                         >
 
@@ -203,6 +207,7 @@ function RecurringTransactionCard({
                         className="
                             text-end
                             fw-bold
+                            recurring-card-amount
                         "
                     >
                         {formatCurrency(
@@ -219,7 +224,12 @@ function RecurringTransactionCard({
                         Category
                     </small>
 
-                    <div className="fw-semibold">
+                    <div
+                        className="
+                            fw-semibold
+                            recurring-category-name
+                        "
+                    >
                         {
                             recurring.category?.name ||
                             "-"
@@ -251,7 +261,12 @@ function RecurringTransactionCard({
                         Start Date
                     </small>
 
-                    <div className="fw-semibold">
+                    <div
+                        className="
+                            fw-semibold
+                            recurring-date-value
+                        "
+                    >
                         {formatDate(
                             recurring.startDate
                         )}
@@ -271,6 +286,7 @@ function RecurringTransactionCard({
                         className={
                             `
                             fw-semibold
+                            recurring-date-value
                             ${
                                 recurring.status === "DUE"
                                     ? "text-danger"
@@ -313,6 +329,7 @@ function RecurringTransactionCard({
                                 small
                                 text-muted
                                 mb-2
+                                recurring-status-message
                             "
                         >
                             This recurring transaction is currently disabled.
@@ -327,6 +344,7 @@ function RecurringTransactionCard({
                                 small
                                 text-muted
                                 mb-2
+                                recurring-status-message
                             "
                         >
                             This recurring schedule has ended.
@@ -343,7 +361,12 @@ function RecurringTransactionCard({
                         End Date
                     </small>
 
-                    <div className="fw-semibold">
+                    <div
+                        className="
+                            fw-semibold
+                            recurring-date-value
+                        "
+                    >
                         {
                             recurring.endDate
                                 ? formatDate(
@@ -368,6 +391,7 @@ function RecurringTransactionCard({
                             className="
                                 small
                                 mb-0
+                                recurring-description
                             "
                         >
                             {
@@ -385,6 +409,7 @@ function RecurringTransactionCard({
                         justify-content-end
                         gap-2
                         mt-3
+                        recurring-card-actions
                     "
                 >
 

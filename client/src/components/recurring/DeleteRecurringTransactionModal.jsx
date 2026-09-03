@@ -110,13 +110,16 @@ function DeleteRecurringTransactionModal({
 
     return (
         <Modal
-            show={
-                show
-            }
-            onHide={
-                handleClose
-            }
+            show={show}
+            onHide={handleClose}
             centered
+            fullscreen="sm-down"
+            className="recurring-modal"
+            backdrop={
+                deleting
+                    ? "static"
+                    : true
+            }
         >
 
             <Modal.Header
@@ -156,6 +159,7 @@ function DeleteRecurringTransactionModal({
                             bg-light
                             rounded
                             p-3
+                            recurring-modal-summary
                         "
                     >
 
@@ -163,6 +167,7 @@ function DeleteRecurringTransactionModal({
                             className="
                                 fw-semibold
                                 mb-2
+                                recurring-modal-title
                             "
                         >
                             {recurring.title}
@@ -228,7 +233,7 @@ function DeleteRecurringTransactionModal({
             </Modal.Body>
 
 
-            <Modal.Footer>
+            <Modal.Footer className="recurring-modal-footer">
 
                 <Button
                     variant="secondary"
