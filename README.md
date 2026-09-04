@@ -4,35 +4,19 @@ A full-stack personal finance management application built with React, Node.js, 
 
 The application helps users manage income and expenses, organize categories, monitor budgets, track financial goals, create recurring transactions, and generate financial reports and analytics.
 
-## Live Deployment
+## Live Demo
 
 Frontend:
 
-```text
-Vercel
-```
+[Open Expense Tracker](https://expense-tracker-ochre-eta-86.vercel.app)
 
 Backend API:
 
-```text
-https://expense-tracker.dockhosting.dev
-```
+[Expense Tracker API](https://expense-tracker.dockhosting.dev)
 
-Production API Base URL:
+API Documentation:
 
-```text
-https://expense-tracker.dockhosting.dev/api
-```
-
-Database:
-
-```text
-Aiven MySQL
-```
-
-> Replace the frontend placeholder above with the final Vercel URL before the last GitHub cleanup if it is not already added.
-
----
+[View API Documentation](API_DOCUMENTATION.md)
 
 ## Features
 
@@ -65,6 +49,41 @@ Aiven MySQL
 - Production deployment with separate frontend, backend, and database services
 
 ---
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Transactions
+
+![Transactions](screenshots/transactions.png)
+
+### Reports & Analytics
+
+![Reports](screenshots/reports.png)
+
+### Budget Management
+
+![Budgets](screenshots/budgets.png)
+
+### Financial Goals
+
+![Financial Goals](screenshots/goals.png)
+
+### Recurring Transactions
+
+![Recurring Transactions](screenshots/recurring-transactions.png)
+
+### Profile & Settings
+
+![Profile](screenshots/profile.png)
+
+### Authentication
+
+![Login](screenshots/login.png)
+
 
 ## Technology Stack
 
